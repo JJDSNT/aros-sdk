@@ -33,6 +33,20 @@ Vale para todo agente (Claude, Codex) e para **todo trabalho de AROS nesta máqu
 - **Ao terminar:** volte a worktree base para a master. Atualizar a master é `git pull` + `make` incremental.
 - **Worktree e build separadas só se justificam** para trabalho simultâneo no mesmo alvo pelo mesmo agente. Registre-as e apague-as quando o trabalho for mesclado.
 
+## Antes de abrir ou atualizar um PR no upstream do AROS
+
+O upstream barra o PR no Codacy (cppcheck e flawfinder). Rode a verificação na worktree da branch, contra a base do PR, antes de **cada** push:
+
+```
+cd <worktree> && bash ~/aros-sdk/tools/precodacy.sh <base> HEAD
+```
+
+- **Saída vazia = limpo.** Leia a saída direto: filtrada por `grep`, o hook do rtk já engoliu as linhas dos achados.
+- **Árvore certa.** O script analisa o repositório git do diretório atual (ou o de `AROS_SRC`), nunca outra árvore. Uma análise que demora minutos indica uma base errada, ou seja, um diff enorme.
+- **Ferramentas:** cppcheck 2.22, compilado em `~/tools-src/cppcheck-2.22.0` (o 2.13 do Ubuntu deixa passar achados que o Codacy pega), e flawfinder (`apt install flawfinder`).
+- **O que o Codacy barra:** `strcpy`/`strncpy`/`strlen` sem limite (use `snprintf(dst, size, "%.*s", n, src)` e `strnlen()`) e condições constantes. Os commits e o teste ficam como em [POLICY.md](POLICY.md).
+- **Autoteste depois de mudar o script:** rode-o num commit que o Codacy já recusou e confira que ele reporta os mesmos achados.
+
 ## Quando algo ainda não existe: como criar
 
 Siga a ordem. Cada passo só começa depois que o anterior existe e está registrado em [WORKSPACES.md](WORKSPACES.md).
