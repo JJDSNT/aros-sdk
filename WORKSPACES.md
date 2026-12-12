@@ -21,6 +21,7 @@ Atualizado: 2026-12-12 (Claude).
 
 | Dono | Caminho | Trabalho | Remover quando |
 |---|---|---|---|
+| claude | `~/AROS-b32` | branch do #2451 (`review/arostcp-timers-test`, aberta aqui) | o #2451 ser mesclado ou fechado; preservada também pela auditoria de disco |
 | codex | `~/AROS-*-codex`, `~/aros-build-*-codex` (e os symlinks `*-cache-*`) | mDNS/DNS-SD, UDP6 | o Codex ou o usuário decidir |
 
 ## Recursos do host em uso
