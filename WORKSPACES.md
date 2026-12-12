@@ -15,7 +15,7 @@ Atualizado: 2026-12-12 (Claude).
 
 | Dono | Alvo | Worktree | Build | Branch agora | Observação |
 |---|---|---|---|---|---|
-| claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | `review/arostcp-timers-test` (PR #2451) | base de trabalho do Claude (gerou o par `current-image`); só `make` de alvos de módulo |
+| claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | destacada em `39cef95f15` (#2451 rebaseado; branch na `~/AROS-b32`) | base de trabalho do Claude (gerou o par `current-image`); só `make` de alvos de módulo |
 
 ## Worktrees e builds temporárias
 
@@ -36,4 +36,3 @@ Os demais `~/AROS-*`, `~/aros-build-*` e prefixos antigos serão classificados p
 ## Removidos (2026-12-12, auditoria de disco, grupo G1: PR mesclado)
 
 Worktrees removidas (as branches ficam em `~/AROS`): AROS-b46, -b79, -b80, -b81, -build, -pr2218, -pr2258, -b29, -reopen, -tw13, -dnsans, -net, -ipv6, aros-xstate. Builds removidas: aros-build-b46-*, -b79-*, -b80-m68k, -b81-hosted, -nomesa-hosted, -b30*, -pr2218-hosted, -pr2258-hosted, -ipv6-m68k-claude, aros-xstate-build. De `aros-build-ipv6-hosted` e `aros-build-ipv6-hosted-claude` resta só `bin/Sources`, um link para `~/aros-sdk/ports-sources`, porque outras configurações ainda citam esse caminho.
-| claude | TAPs `aros0`, `aros1` | suíte cunit-net do #2451 | 2026-12-12 |
