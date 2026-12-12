@@ -15,7 +15,7 @@ Atualizado: 2026-12-12 (Claude).
 
 | Dono | Alvo | Worktree | Build | Branch agora | Observação |
 |---|---|---|---|---|---|
-| claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | `review/bluetooth-hostname` (#2709 v2); também `review/bluetooth-name-storage` (PR novo) | base de trabalho do Claude (gerou o par `current-image`); só `make` de alvos de módulo |
+| claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | `review/arostcp-rx-recovery` (B3, local; sobre `upstream/master` `bf15aedc01`); as branches do #2709 e do #2712 estão publicadas | base de trabalho do Claude (gerou o par `current-image`); só `make` de alvos de módulo |
 
 ## Worktrees e builds temporárias
 
@@ -28,7 +28,7 @@ Atualizado: 2026-12-12 (Claude).
 
 | Recurso | Dono | Desde | Para quê |
 |---|---|---|---|
-| (nenhum) | | | |
+| TAP `aros0` (192.168.166.0/24), portas 7000-7002 do convidado | claude | 2026-12-12 | B3: qualificação de `review/arostcp-rx-recovery` (antes/depois); liberar ao fim |
 
 ## Ainda sem classificação
 
