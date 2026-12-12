@@ -14,3 +14,6 @@
 !/*/*/bin/*-g++
 !/*/*/bin/*-c++
 !/*/*/bin/*-cpp
+
+# ports source downloads (cache shared by the builds; not versioned)
+/ports-sources/
