@@ -28,7 +28,7 @@ Atualizado: 2026-12-12 (Claude).
 
 | Recurso | Dono | Desde | Para quê |
 |---|---|---|---|
-| TAP `aros0` (192.168.166.0/24), portas 7000-7002 do convidado | claude | 2026-12-12 | B3: qualificação de `review/arostcp-rx-recovery` (antes/depois); liberar ao fim |
+| TAPs `aros0` e `aros1` (192.168.166-167.0/24), portas 7000-7002 do convidado | claude | 2026-12-12 | B3: qualificação de `review/arostcp-rx-recovery` (banco e suíte CUnit); liberar ao fim |
 
 ## Ainda sem classificação
 
