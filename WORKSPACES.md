@@ -15,7 +15,7 @@ Atualizado: 2026-12-12 (Claude).
 
 | Dono | Alvo | Worktree | Build | Branch agora | Observação |
 |---|---|---|---|---|---|
-| claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | `review/arostcp-rx-recovery` (B3, local; sobre `upstream/master` `bf15aedc01`); as branches do #2709 e do #2712 estão publicadas | base de trabalho do Claude (gerou o par `current-image`); só `make` de alvos de módulo |
+| claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | `review/arostcp-rx-recovery` (B3, publicada no PR #2717; sobre `upstream/master` `bf15aedc01`); as branches do #2709 e do #2712 estão publicadas | base de trabalho do Claude (gerou o par `current-image`); só `make` de alvos de módulo |
 
 ## Worktrees e builds temporárias
 
