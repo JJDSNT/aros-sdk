@@ -37,3 +37,4 @@ Os demais `~/AROS-*`, `~/aros-build-*` e prefixos antigos serão classificados p
 ## Removidos (2026-12-12, auditoria de disco, grupo G1: PR mesclado)
 
 Worktrees removidas (as branches ficam em `~/AROS`): AROS-b46, -b79, -b80, -b81, -build, -pr2218, -pr2258, -b29, -reopen, -tw13, -dnsans, -net, -ipv6, aros-xstate. Builds removidas: aros-build-b46-*, -b79-*, -b80-m68k, -b81-hosted, -nomesa-hosted, -b30*, -pr2218-hosted, -pr2258-hosted, -ipv6-m68k-claude, aros-xstate-build. De `aros-build-ipv6-hosted` e `aros-build-ipv6-hosted-claude` resta só `bin/Sources`, um link para `~/aros-sdk/ports-sources`, porque outras configurações ainda citam esse caminho.
+| claude | TAPs `aros0`, `aros1` | diagnóstico do B3 (ISSUE-0015) | 2026-12-12 |
