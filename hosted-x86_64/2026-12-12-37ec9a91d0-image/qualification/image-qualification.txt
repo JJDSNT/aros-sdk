@@ -1,0 +1,9 @@
+Pair: hosted-x86_64 image use
+AROS source: 37ec9a91d0 (37ec9a91d0019d6b86d0e383377b3b87d8c6763e)
+Configure: /home/jaime/AROS-sdk-37ec9a9/configure --target=linux-x86_64 --with-aros-toolchain-install=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/crosstools --with-portssources=/home/jaime/aros-build-ipv6-hosted-claude/bin/Sources
+Compiler: x86_64-aros-gcc (GCC) 10.5.0; GNU assembler (GNU Binutils) 2.32
+Build: make -j8, rc=0 (2026-12-12)
+Boot (Xvfb, tools/hosted-run.sh): finished, script ran and shut down
+Kickstart 51.51, Workbench 40.0
+bluetooth.library 45.25
+Link check: tests/bluetooth/btname.c with crosstools gcc and --sysroot=guest Developer: 0 warnings (-Wall -Wextra), ran in the guest

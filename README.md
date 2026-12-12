@@ -13,7 +13,8 @@ Pasta central e agnóstica de projeto. Todo trabalho de AROS nesta máquina, em 
 ```
 ~/aros-sdk/
   <alvo>/                      hosted-x86_64, amiga-m68k, emu68-m68k, raspi-aarch64, ...
-    current -> <versão>        o par ativo qualificado (muda só depois de qualificar)
+    current -> <versão>        o par ativo qualificado para aplicações (muda só depois de qualificar)
+    current-image -> <versão>  o par ativo qualificado para gerar imagem, quando é outro
     <versão>/                  AAAA-MM-DD-<toolchain ou revisão>-<uso>, nunca alterado depois de qualificado
       README.md                fontes (revisões), uso qualificado e como usar
       crosstools/ ou gcc/ + binutils/   o toolchain (fora do git)
@@ -29,6 +30,6 @@ O caminho tem caminhos absolutos embutidos: um par é qualificado no diretório 
 | Alvo | Versão | Uso | Estado |
 |---|---|---|---|
 | hosted-x86_64 | `2026-12-10-gcc10.5` (`current`) | aplicações | qualificado |
-| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | geração de imagem | em geração, ainda não qualificado |
+| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` (`current-image`) | geração de imagem e testes contra `guest/` | qualificado 2026-12-12 |
 
 Antes de 2026-12-12 o histórico da regularização ficava no aros-matter (`AI_context/evidence/sdk-maintenance/`).
