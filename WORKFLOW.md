@@ -33,6 +33,26 @@ Vale para todo agente (Claude, Codex) e para **todo trabalho de AROS nesta máqu
 - **Ao terminar:** volte a worktree base para a master. Atualizar a master é `git pull` + `make` incremental.
 - **Worktree e build separadas só se justificam** para trabalho simultâneo no mesmo alvo pelo mesmo agente. Registre-as e apague-as quando o trabalho for mesclado.
 
+## Antes de rebase, commit ou push: conferir onde se está
+
+Toda operação git que muda o histórico ou publica algo (`rebase`, `commit`, `commit --amend`, `reset`, `push`) só roda depois de confirmar três coisas. Se uma etapa anterior falhou, as que dependem dela não rodam.
+
+1. **A worktree** é a sua e a certa para o trabalho. Confira com `git rev-parse --show-toplevel`.
+2. **A branch** é a esperada. Confira com `git branch --show-current`; vazio é HEAD destacada.
+3. **A troca deu certo.** O `git switch` (ou `checkout`) precisa ter terminado com sucesso. Ele falha, por exemplo, quando a branch já está em outra worktree. Depois dele, a branch e o commit (`git rev-parse HEAD`) têm que ser os esperados.
+
+Nos comandos, ligue as etapas com `&&` e nunca com `;` ou com uma quebra de linha, para que uma falha interrompa o resto. Num roteiro, use `set -e` e confira a branch antes de agir:
+
+```
+cd <worktree> && git switch <branch> &&
+  [ "$(git branch --show-current)" = <branch> ] &&
+  git rebase <base>
+```
+
+Uma branch que está aberta em outra worktree é trabalhada nessa worktree, se ela for sua, ou num checkout destacado do commit dela. Nunca se força a troca.
+
+**Por quê (2026-12-12):** um `git switch` falhou porque a branch estava aberta em outra worktree, e o `git rebase` seguinte, separado por `;`, rebaseou a branch de outro PR. Só a cópia local foi afetada, e ela foi restaurada.
+
 ## Antes de abrir ou atualizar um PR no upstream do AROS
 
 O upstream barra o PR no Codacy (cppcheck e flawfinder). Rode a verificação na worktree da branch, contra a base do PR, antes de **cada** push:
