@@ -28,7 +28,7 @@ Atualizado: 2026-12-12 (Claude).
 
 | Recurso | Dono | Desde | Para quê |
 |---|---|---|---|
-| TAP `aros0` (192.168.166.0/24), portas 7000-7002 do convidado | claude | 2026-12-12 | B3, questão 1 da ISSUE-0015 (dados em ordem não lidos); liberar ao fim |
+| (nenhum) | | | |
 
 ## Ainda sem classificação
 
