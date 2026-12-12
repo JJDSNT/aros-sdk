@@ -15,7 +15,7 @@ Atualizado: 2026-12-12 (Claude).
 
 | Dono | Alvo | Worktree | Build | Branch agora | Observação |
 |---|---|---|---|---|---|
-| claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | destacada em `39cef95f15` (#2451 rebaseado; branch na `~/AROS-b32`) | base de trabalho do Claude (gerou o par `current-image`); só `make` de alvos de módulo |
+| claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | `review/bluetooth-hostname` (#2709 v2); também `review/bluetooth-name-storage` (PR novo) | base de trabalho do Claude (gerou o par `current-image`); só `make` de alvos de módulo |
 
 ## Worktrees e builds temporárias
 
