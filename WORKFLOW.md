@@ -33,6 +33,56 @@ Vale para todo agente (Claude, Codex) e para **todo trabalho de AROS nesta máqu
 - **Ao terminar:** volte a worktree base para a master. Atualizar a master é `git pull` + `make` incremental.
 - **Worktree e build separadas só se justificam** para trabalho simultâneo no mesmo alvo pelo mesmo agente. Registre-as e apague-as quando o trabalho for mesclado.
 
+## Quando algo ainda não existe: como criar
+
+Siga a ordem. Cada passo só começa depois que o anterior existe e está registrado em [WORKSPACES.md](WORKSPACES.md).
+
+### 1. Não há par qualificado para o alvo e o uso (imagem ou aplicações)
+
+1. Escolha a revisão: a HEAD da `upstream/master`, depois de um `git fetch`. Crie uma worktree limpa nessa revisão, inicialize os submódulos (`git submodule update --init --recursive`) e registre-a.
+2. Crie o diretório versionado do par, `~/aros-sdk/<alvo>/AAAA-MM-DD-<revisão curta>-<uso>/`, e a build que vai gerá-lo. O toolchain é compilado uma única vez, por essa build, e instalado no par:
+
+   ```
+   <worktree>/configure --target=<alvo> \
+       --with-aros-toolchain-install=$HOME/aros-sdk/<alvo>/<versão>/crosstools \
+       --with-portssources=<cache de fontes>
+   make -j<n>
+   ```
+
+   **Não** passe `--with-aros-toolchain=yes` nesta build: essa opção supõe um toolchain já instalado e falha logo na sondagem de features ("C compiler cannot create executables").
+3. Qualifique no diretório definitivo, porque o par embute caminhos absolutos. Para uso imagem, a imagem precisa inicializar (no hosted, em Xvfb). Para uso aplicações, siga os controles da [política](POLICY.md): compilação, link e execução, e os contratos C++.
+4. Copie a imagem limpa e o Developer para `<par>/guest/`. A cópia é a imagem de referência, somente leitura.
+5. Escreva `<par>/README.md` (fontes e revisões, uso qualificado, como usar) e guarde as evidências em `<par>/qualification/`. Só então aponte `current` para o par, se ele for o novo par ativo. Faça o commit em `~/aros-sdk` e atualize a tabela de pares no [README](README.md).
+6. A build que gerou o par vira a build base do agente para esse alvo (passo 2 abaixo). Ela não deve ser apagada enquanto for a base.
+
+### 2. O agente não tem worktree e build base para o alvo
+
+Se a build que gerou o par existe e é do agente, ela é a base. Caso contrário:
+
+```
+git -C ~/AROS worktree add --detach ~/AROS-base-<alvo>-<agente> upstream/master
+git -C ~/AROS-base-<alvo>-<agente> submodule update --init --recursive
+mkdir ~/aros-build-base-<alvo>-<agente> && cd ~/aros-build-base-<alvo>-<agente>
+~/AROS-base-<alvo>-<agente>/configure --target=<alvo> --with-aros-toolchain=yes \
+    --with-aros-toolchain-install=$HOME/aros-sdk/<alvo>/current/crosstools \
+    --disable-crosstools --with-portssources=<cache de fontes>
+make -j<n>
+```
+
+Esse é o único build completo da base, e ele não recompila o toolchain. Registre a worktree e a build em [WORKSPACES.md](WORKSPACES.md).
+
+### 3. Um repositório de AROS ainda não segue este fluxo
+
+Crie ou complete o `AGENTS.md` na raiz do repositório com um parágrafo que aponte para cá, sem copiar as regras:
+
+> AROS toolchains, SDKs and working rules live in `~/aros-sdk` (own git repository). Follow `~/aros-sdk/POLICY.md` and `~/aros-sdk/WORKFLOW.md`; read and update `~/aros-sdk/WORKSPACES.md` before creating, switching, building in, testing with or deleting any AROS worktree, build, image or shared host resource. Work only in directories your agent owns.
+
+Se o repositório também tem `CLAUDE.md`, ele importa o `AGENTS.md` (`@AGENTS.md`). Regras próprias do projeto continuam no `AGENTS.md` dele, mas não podem contradizer este fluxo. Se houver conflito, por exemplo um prefixo de toolchain local ou builds dentro do repositório, avise o usuário e não escolha sozinho. O tracker operacional do projeto fica no `AI_context/` dele.
+
+### 4. Não há imagem de referência para testar
+
+Os testes usam uma cópia de `<par>/guest/`. Se o par ainda não tem `guest/`, ele não está qualificado para uso imagem: volte ao passo 1.
+
 ## Ao concluir um trabalho
 
 Guarde as evidências e o que for preciso para reproduzir o trabalho no repositório do projeto (o `AI_context` dele); as de um par central ficam no próprio par (`qualification/`). Quando o PR for mesclado ou fechado, remova a branch local e os diretórios temporários do trabalho e atualize o registro. Plano de limpeza em andamento: `/home/jaime/aros-matter/AI_context/research/2026-12-12-disk-audit-lean-workflow.md`.
