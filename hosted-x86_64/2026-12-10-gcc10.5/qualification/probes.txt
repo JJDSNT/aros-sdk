@@ -1,0 +1,8 @@
+pthread_cond=264 cpp_cond=264 cpp_align=8 constructor_extent=264
+constructor bounds passed
+joined
+destruction passed
+before exception chain
+value=17 destruction-and-catch-order=LMCR
+cross-function unwind, rethrow and RAII passed
+Qualified pair recorded in /home/jaime/aros-sdk/hosted-x86_64/2026-12-10-gcc10.5/qualification/qualified-pair.json

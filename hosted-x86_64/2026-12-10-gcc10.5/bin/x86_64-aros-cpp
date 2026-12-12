@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -P -- "$(dirname -- "$0")/.." && pwd)
+sdk="$root/guest/Developer"
+next=false
+check_sysroot() {
+    if [ "$(realpath -e -- "$1")" != "$sdk" ]; then
+        printf 'This compiler is paired with %s\n' "$sdk" >&2
+        exit 2
+    fi
+}
+for argument do
+    if $next; then
+        check_sysroot "$argument"
+        next=false
+    else
+        case "$argument" in
+            --sysroot) next=true ;;
+            --sysroot=*) check_sysroot "${argument#--sysroot=}" ;;
+        esac
+    fi
+done
+if $next; then
+    printf 'Missing argument for --sysroot\n' >&2
+    exit 2
+fi
+exec "$root/gcc/bin/${0##*/}" --sysroot="$sdk" "$@"

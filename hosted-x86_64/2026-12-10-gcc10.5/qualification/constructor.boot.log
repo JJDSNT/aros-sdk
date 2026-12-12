@@ -1,0 +1,3 @@
+[Bootstrap] RAM memory block allocated: 0x4024a000 - 0x5024a000 (268435456 bytes)
+[Bootstrap] Entering kernel at 0x5024a000...
+[KRN] Protecting host process stack (0x00007ffd40588260 - 0x00007ffd40592260)

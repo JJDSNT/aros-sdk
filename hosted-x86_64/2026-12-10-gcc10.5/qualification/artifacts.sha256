@@ -1,0 +1,10 @@
+f6f0b7ec1e8937596256a80a851acb25a723776b2bbcc690af6c4153c90fffa5  gcc/bin/x86_64-aros-gcc
+1dffd78e285e559b6d6330c80a075f6694208e0bb05475549ce5d6c2e6835a84  gcc/bin/x86_64-aros-g++
+f9438592a573f1f0b9a2299acaaa6bdefbf699e3f0ae87a8dbdac11014bf081c  gcc/lib/gcc/x86_64-aros/10.5.0/libgcc.a
+f0b31131ffe1a97fb25e4f0199e5d2e27a1f13b042bfef383d649e9443969e48  gcc/lib/gcc/x86_64-aros/10.5.0/libstdc++.a
+76f99b4ad987b3206fec95e22ce10e7db155cefa9475c1b714479f5334688f7d  gcc/x86_64-aros/bin/collect-aros
+43ae9df011fefb1bf8b5b2188b99ac4514982e20b373d63ace22ffce67f25a68  binutils/bin/x86_64-aros-as
+866cc1f1a3ca5b420efe99da5219178ca66ba9d65aafd02c168a8c14d43603d3  binutils/bin/x86_64-aros-ld
+5bdbcea330cd6c3af5cc01a9b21be04876c553f5e37f486061a2ffaab1a427b5  guest/Developer/lib/libpthread.a
+74215e21e65cef85288eb14c7d0bd70329dd4822da8fd0c0ede7a8ebbf98dedc  guest/boot/linux/AROSBootstrap
+8243593a68994c575525420ed2e8b246e73d1e0c40f1476e17cf57769eafb9b1  guest/boot/linux/kernel

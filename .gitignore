@@ -1,0 +1,16 @@
+# Versioned here: the policy, the workflow, the registry, each pair's README,
+# wrappers and qualification text. The payloads (binaries, images) are not.
+/*/*/crosstools/
+/*/*/gcc/
+/*/*/binutils/
+/*/*/guest/
+/*/*/qualification/*
+!/*/*/qualification/*.txt
+!/*/*/qualification/*.log
+!/*/*/qualification/*.json
+!/*/*/qualification/*.sha256
+/*/*/bin/*
+!/*/*/bin/*-gcc
+!/*/*/bin/*-g++
+!/*/*/bin/*-c++
+!/*/*/bin/*-cpp
