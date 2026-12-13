@@ -56,7 +56,7 @@ Before starting a qualification, record in the candidate's README the selected r
 
 ## 3. Toolchain evolution
 
-Prefer modern, maintained toolchain versions when the target has adequate upstream support and compatibility is demonstrated. Do not stay on an old version by inertia, and do not adopt an experimental or incompatible toolchain only to be newer. The default is the version that AROS upstream selects for the target; moving off it is a separate evaluation (benefits, dependencies, risks, qualification effort) and a separate candidate, never a change folded into another qualification. Current state: [toolchain survey](notes/2026-12-13-toolchain-survey.md).
+Prefer modern, maintained toolchain versions when the target has adequate upstream support and compatibility is demonstrated. Do not stay on an old version by inertia, and do not adopt an experimental or incompatible toolchain only to be newer. Each pair uses the toolchain that the selected upstream revision configures by default for the target (`arch/<cpu>-all/gcc_def`, `config/gcc_def`, `config/binutils_def`). The environment modernizes when upstream moves that default. Departing from it needs a concrete technical need, a separate evaluation (benefits, dependencies, risks, qualification effort), the user's approval and a separate candidate, never a change folded into another qualification. Current state: [toolchain survey](notes/2026-12-13-toolchain-survey.md).
 
 ## 4. Integrated qualification
 
