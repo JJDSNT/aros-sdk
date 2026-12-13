@@ -13,11 +13,11 @@ Pasta central e agnóstica de projeto. Todo trabalho de AROS nesta máquina, em 
 ```
 ~/aros-sdk/
   <alvo>/                      hosted-x86_64, amiga-m68k, emu68-m68k, raspi-aarch64, ...
-    current -> <versão>        o par ativo qualificado para aplicações (muda só depois de qualificar)
-    current-image -> <versão>  o par ativo qualificado para gerar imagem, quando é outro
-    <versão>/                  AAAA-MM-DD-<toolchain ou revisão>-<uso>, nunca alterado depois de qualificado
-      README.md                fontes (revisões), uso qualificado e como usar
-      crosstools/ ou gcc/ + binutils/   o toolchain (fora do git)
+    current -> <versão>        o único par ativo: constrói o AROS e serve às aplicações
+                               (muda só depois da qualificação integrada e da aprovação)
+    <versão>/                  AAAA-MM-DD-<revisão>[-<sufixo>], nunca alterado depois de qualificado
+      README.md                fontes (revisões), usos qualificados e como usar
+      crosstools/              o toolchain (fora do git); o par 2026-12-10 usa gcc/ + binutils/
       bin/                     entradas do compilador; wrappers que fixam o SDK (no git)
       guest/                   imagem de referência e Developer (SDK) do par (fora do git; somente leitura)
       qualification/           evidências: logs, hashes, qualified-pair.json (texto no git)
@@ -30,6 +30,8 @@ O caminho tem caminhos absolutos embutidos: um par é qualificado no diretório 
 | Alvo | Versão | Uso | Estado |
 |---|---|---|---|
 | hosted-x86_64 | `2026-12-10-gcc10.5` (`current`) | aplicações | qualificado |
-| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` (`current-image`) | geração de imagem e testes contra `guest/` | qualificado 2026-12-12 |
+| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` (`current-image`) | geração de imagem e testes contra `guest/`; candidato a `current` | imagem qualificada 2026-12-12; qualificação integrada em andamento (contratos C++ passaram 2026-12-13) |
+
+`current-image` é transitório: aponta para o par que gera imagem enquanto o par integrado não é promovido a `current` (ver [POLICY.md](POLICY.md)). Pares anteriores ficam para reprodução e rollback.
 
 Antes de 2026-12-12 o histórico da regularização ficava no aros-matter (`AI_context/evidence/sdk-maintenance/`).

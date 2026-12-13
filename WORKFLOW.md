@@ -17,7 +17,7 @@ Vale para todo agente (Claude, Codex) e para **todo trabalho de AROS nesta máqu
 
 ## Receita de build (por agente e por alvo)
 
-- **Um par central qualificado por alvo**, conforme a política. Hosted x86_64, uso imagem: `~/aros-sdk/hosted-x86_64/current-image` (`crosstools/` e `guest/`).
+- **Um par central qualificado por alvo**, `current`, para construir o AROS e para aplicações, conforme a política. Até a promoção do par integrado do hosted x86_64, builds do AROS usam `~/aros-sdk/hosted-x86_64/current-image` (`crosstools/` e `guest/`), um alias transitório.
 - **Uma worktree base e uma build base por agente e por alvo.** Configure a build com o par:
 
   ```
@@ -86,7 +86,7 @@ Siga a ordem. Cada passo só começa depois que o anterior existe e está regist
    **Não** passe `--with-aros-toolchain=yes` nesta build: essa opção supõe um toolchain já instalado e falha logo na sondagem de features ("C compiler cannot create executables").
 3. Qualifique no diretório definitivo, porque o par embute caminhos absolutos. Para uso imagem, a imagem precisa inicializar (no hosted, em Xvfb). Para uso aplicações, siga os controles da [política](POLICY.md): compilação, link e execução, e os contratos C++.
 4. Copie a imagem limpa e o Developer para `<par>/guest/`. A cópia é a imagem de referência, somente leitura.
-5. Escreva `<par>/README.md` (fontes e revisões, uso qualificado, como usar) e guarde as evidências em `<par>/qualification/`. Só então aponte o link do uso para o par, se ele for o novo par ativo: `current` para aplicações, `current-image` para gerar imagem. Faça o commit em `~/aros-sdk` e atualize a tabela de pares no [README](README.md).
+5. Escreva `<par>/README.md` (fontes e revisões, usos qualificados, como usar) e guarde as evidências em `<par>/qualification/`, cobrindo todos os critérios da qualificação integrada da [política](POLICY.md). Apresente os resultados e peça aprovação ao usuário. Só depois dela aponte `current` para o par. Faça o commit em `~/aros-sdk`, atualize a tabela de pares no [README](README.md) e o registro, e avise os consumidores que mantêm caches ou builds ligados ao par anterior.
 6. A build que gerou o par vira a build base do agente para esse alvo (passo 2 abaixo). Ela não deve ser apagada enquanto for a base.
 
 ### 2. O agente não tem worktree e build base para o alvo
@@ -98,12 +98,12 @@ git -C ~/AROS worktree add --detach ~/AROS-base-<alvo>-<agente> upstream/master
 git -C ~/AROS-base-<alvo>-<agente> submodule update --init --recursive
 mkdir ~/aros-build-base-<alvo>-<agente> && cd ~/aros-build-base-<alvo>-<agente>
 ~/AROS-base-<alvo>-<agente>/configure --target=<alvo> --with-aros-toolchain=yes \
-    --with-aros-toolchain-install=$HOME/aros-sdk/<alvo>/current-image/crosstools \
+    --with-aros-toolchain-install=$HOME/aros-sdk/<alvo>/current/crosstools \
     --disable-crosstools --with-portssources=<cache de fontes>
 make -j<n>
 ```
 
-Esse é o único build completo da base, e ele não recompila o toolchain. Registre a worktree e a build em [WORKSPACES.md](WORKSPACES.md).
+Esse é o único build completo da base, e ele não recompila o toolchain. No hosted x86_64, até a promoção do par integrado, use `current-image/crosstools`. Registre a worktree e a build em [WORKSPACES.md](WORKSPACES.md).
 
 ### 3. Um repositório de AROS ainda não segue este fluxo
 
