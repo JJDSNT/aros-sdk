@@ -52,4 +52,8 @@ Other targets have no qualified pair yet; hosted x86_64 is the operational prior
 
 Until the candidate is promoted, `current-image` points at it, so that AROS builds have a pair with `crosstools/`. This alias is a migration condition, not part of the architecture. After promotion it points at the same pair as `current`, and it is removed once no consumer refers to it.
 
+## Future initiatives
+
+- Toolchain modernization (GCC 16.2, binutils 2.47) and why upstream keeps GCC 10.5 for x86_64: registered, not started. See the [toolchain survey](notes/2026-12-13-toolchain-survey.md#future-initiative-toolchain-modernization-registered-2026-12-13-not-started).
+
 Before 2026-12-12 the regularization history lived in aros-matter (`AI_context/evidence/sdk-maintenance/`).

@@ -37,3 +37,12 @@ Since `37ec9a91d0`, upstream changed nothing in crosstools, the C runtime or the
 **Qualification effort.** A full candidate pair: one toolchain and AROS build (hours), boot, the C and C++ contracts, the AROS hosted test suite where available, and consumer regressions, for example the inference matrix (which rebuilds ONNX Runtime and llama.cpp, about an hour). Any failure needs triage between upstream defect, AROS patch and consumer code.
 
 **Decision (user, 2026-12-13).** Keep the toolchain that upstream HEAD configures by default for the target, currently GCC 10.5.0 and binutils 2.32 for x86_64. The environment moves to a newer GCC when upstream changes that default. The assessment above stays as reference for that moment, or for a concrete need that would justify a separate candidate.
+
+## Future initiative: toolchain modernization (registered 2026-12-13, not started)
+
+Independent of any pair qualification in progress; it adds no variable to one. When it is taken up:
+
+1. Find out why x86_64 stays on GCC 10.5 upstream: the history of `arch/x86_64-all/gcc_def` (`925a29576b`, `777debf3f8`), related issues, PRs and mailing-list threads, and the maintainers' view; whether known x86_64 or hosted problems with newer GCC exist.
+2. Start from the newest versions upstream already patches: GCC 16.2.0 and binutils 2.47 (then 2.45 or 15.2 as fallbacks). Build in a scratch build, outside the central pairs; the hosted image must boot and pass the C and C++ contracts.
+3. Report the findings and the assessment above (benefits, dependencies, risks, effort) to the user, and propose upstream discussion of the x86_64 default if the results justify it.
+4. Only with the user's approval, prepare a separate candidate pair under the policy.
