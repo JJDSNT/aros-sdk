@@ -2,14 +2,14 @@
 
 Registro **de toda a máquina**, para todos os repositórios e diretórios do AROS, não só o aros-matter. Regras: [WORKFLOW.md](WORKFLOW.md). Atualize este registro **antes** de criar, trocar de branch, compilar, testar ou apagar. Dono: `claude`, `codex` ou `usuário`. Um diretório fora desta lista não tem dono conhecido: não use nem apague sem perguntar ao usuário.
 
-Atualizado: 2026-12-12 (Claude).
+Atualizado: 2026-12-13 (Claude).
 
 ## Pares centrais (somente leitura depois de qualificados)
 
 | Caminho | Uso | Estado |
 |---|---|---|
 | `~/aros-sdk/hosted-x86_64/2026-12-10-gcc10.5` (`current`) | aplicações hosted x86_64 | qualificado |
-| `~/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image` (`current-image`) | imagem hosted x86_64, HEAD `37ec9a91d0`; `guest/` = imagem de referência | qualificado 2026-12-12 |
+| `~/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image` (`current-image`) | imagem hosted x86_64, HEAD `37ec9a91d0`; `guest/` = imagem de referência | qualificado 2026-12-12 para imagem; Claude qualifica o uso aplicações (2026-12-13): só acrescenta `bin/` com wrappers e `qualification/applications/`, sem alterar binários; `current` não muda sem o usuário |
 
 ## Worktrees e builds base
 
