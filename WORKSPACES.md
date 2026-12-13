@@ -9,7 +9,7 @@ Updated: 2026-12-13 (Claude), after the hosted x86_64 promotion.
 | Path | Role | State |
 |---|---|---|
 | `~/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image` (`current`) | the one active pair for hosted x86_64: building AROS and applications; `guest/` is the reference image | qualified and promoted 2026-12-13 |
-| `~/aros-sdk/hosted-x86_64/2026-12-10-gcc10.5` | legacy, rollback target | kept temporarily (POLICY.md section 5); no new work |
+| `~/aros-sdk/hosted-x86_64/2026-12-10-gcc10.5` | legacy | no new work. Active consumers verified on the new pair (aros-inference full matrix, aros-kitt); no build is configured against it; removal of its binaries proposed to the user (2026-12-13) |
 
 ## Base worktrees and builds
 
@@ -26,7 +26,7 @@ Updated: 2026-12-13 (Claude), after the hosted x86_64 promotion.
 
 ## Notices
 
-- **2026-12-13: hosted x86_64 `current` changed** from `2026-12-10-gcc10.5` to `2026-12-12-37ec9a91d0-image` (AROS `37ec9a91d0`, same GCC 10.5.0 and binutils 2.32, new SDK and runtimes). `current-image` was removed; use `current`. Consumers: reconfigure builds and clear caches that are not keyed on the pair's identity; the kernel XSAVE (#2659) and AHI ALSA (#2620) overlays are no longer needed. Rollback target: `2026-12-10-gcc10.5`.
+- **2026-12-13: hosted x86_64 `current` changed** from `2026-12-10-gcc10.5` to `2026-12-12-37ec9a91d0-image` (AROS `37ec9a91d0`, same GCC 10.5.0 and binutils 2.32, new SDK and runtimes). `current-image` was removed; use `current`. Consumers: reconfigure builds and clear caches that are not keyed on the pair's identity; the kernel XSAVE (#2659) and AHI ALSA (#2620) overlays are no longer needed. The previous pair is legacy and will be removed when no need remains (POLICY.md section 5).
 
 ## Host resources in use
 

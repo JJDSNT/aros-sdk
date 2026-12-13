@@ -1,6 +1,6 @@
 # AROS hosted x86_64, GCC 10.5.0 (legacy)
 
-**Legacy pair, not active.** Replaced as `current` on 2026-12-13 by `2026-12-12-37ec9a91d0-image`. Kept temporarily as the rollback target and to reproduce evidence obtained with it; remove its binaries under POLICY.md section 5 once neither need remains. Do not start new work on it. It was qualified for applications only; it never built AROS.
+**Legacy pair, not active.** Replaced as `current` on 2026-12-13 by `2026-12-12-37ec9a91d0-image`. Its binaries are removed under POLICY.md section 5 when no consumer, technical dependency or justified reproduction need remains; this README, the wrappers and `qualification/` stay in git. Do not start new work on it. It was qualified for applications only; it never built AROS.
 
 - Toolchain source base: 79f9976d5b1ae5303d9dc292329456253b0acae1
 - Guest image and Developer SDK source: cf305037adbc34dbe47cc1777f2a560eda58232d

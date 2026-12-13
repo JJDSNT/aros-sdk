@@ -27,7 +27,7 @@ Both agents edit the same working copy of this repository, so registry edits mus
 
 ## Build recipe (per agent and target)
 
-- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link.
+- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link. Start every new cycle, build or qualification on the `current` in force; work already started may finish on its pair. After a promotion, migrate as the [policy](POLICY.md#migration-of-consumers) says, and record any exception with its reason and end condition in the registry.
 - **One base worktree and one base build per agent and target.** Configure the build with the pair:
 
   ```
@@ -97,7 +97,7 @@ Follow the order. Each step starts only after the previous one exists and is rec
    **Do not** pass `--with-aros-toolchain=yes` to this build: it assumes an installed toolchain and fails at the feature probe ("C compiler cannot create executables").
 3. Copy the clean image and the Developer SDK to `<pair>/guest/` (the read-only reference image), and add the `bin/` wrappers that bind the compiler to `guest/Developer`.
 4. Qualify in the definitive directory against every criterion of the integrated qualification in the [policy](POLICY.md): AROS build, boot, applications with the C and C++ contracts, artifact coherence, and representative consumer regressions. Write `pair.json` and keep the evidence in `<pair>/qualification/`.
-5. Present the results and ask the user for approval. Only then promote `current` atomically, commit in `~/aros-sdk`, update the pairs table in the [README](README.md) and the registry, and notify consumers that keep caches or builds tied to the previous pair.
+5. Present the results and ask the user for approval. Only then promote `current` atomically, commit in `~/aros-sdk`, update the pairs table in the [README](README.md) and the registry, and add a notice for consumers in the registry. When the active consumers have been verified on the new pair and no other need remains, remove the earlier pair's binaries as the policy says.
 6. The build that produced the pair becomes the agent's base build for the target (step 2 below). Do not delete it while it is the base.
 
 ### 2. The agent has no base worktree and build for the target

@@ -70,14 +70,27 @@ Qualify in the definitive directory, because GCC, collect-aros and the SDK embed
 
 Keep testing proportional to the changes that motivated the update. Each use keeps its own criteria and evidence even when the binaries are shared. Targets differ in how they execute (for example `amiga-m68k` and `emu68-m68k`); their criteria are defined when they are qualified.
 
-## 5. Promotion, migration and rollback
+## 5. Promotion, rollback and migration
 
 1. **Approval.** Present the results; promote only with the user's explicit approval.
 2. **Atomic promotion.** Replace the link in one rename: `ln -s <pair> current.new && mv -T current.new current`. Never remove and recreate it.
 3. **Pinned paths.** A build or qualification resolves `current` once, when it is configured or started, and keeps the versioned path. A promotion therefore never changes a build in progress.
-4. **Consumers.** Inventory the consumers, generated configurations, links, scripts and dependencies of the previous pair. Notify those that keep caches or builds tied to it. Caches that depend on the toolchain are keyed on the pair's identity; a consumer whose keys do not cover the toolchain must clear them.
-5. **Reconfiguration.** Reconfigure each consumer with its original options and the new pair; rerun its relevant checks before resuming work.
-6. **Rollback.** Point `current` back at the previous pair with the same atomic rename, record why in the registry and in the failed pair's README, and notify consumers as for a promotion.
-7. **Retention and cleanup.** Keep a previous pair while it is the rollback target, while a consumer still uses it, or while evidence depends on reproducing it. Then remove the binaries and regenerable intermediates; git keeps the README, metadata, recipes, hashes and evidence. Temporary retention needs a verifiable reason.
+4. **Consumers.** Inventory the consumers, generated configurations, links, scripts and dependencies of the previous pair, and notify them (a notice in the registry). Caches that depend on the toolchain are keyed on the pair's identity; a consumer whose keys do not cover the toolchain must clear them.
+5. **Rollback.** If the new pair proves defective, point `current` back at the previous pair with the same atomic rename while it still exists, record why in the registry and in the defective pair's README, and notify consumers as for a promotion. If it no longer exists, fix forward with a new pair.
+
+### Migration of consumers
+
+A promotion triggers the migration of every consumer of that target:
+
+- **Work in progress** — builds, qualifications and development cycles already started — may finish on the versioned pair it started with.
+- **New work** — every new development cycle, build or qualification — uses the `current` in force when it starts.
+- **Inactive projects** are not rebuilt because of a promotion; they adopt `current` when they resume.
+- **Exceptions** need a verifiable technical justification and an objective condition that ends them, both recorded in the registry. "Not migrated yet" is not a justification.
+
+To migrate, reconfigure with the original options and the new pair, and rerun the consumer's relevant checks before resuming work.
+
+### Retention and removal of earlier pairs
+
+Removal follows from migration. An earlier pair is kept only while a concrete need exists: a consumer still on it (work in progress or a registered exception), a technical dependency, or a justified need to reproduce evidence with its binaries. Being a rollback target is not a reason on its own; it is a need only while the active consumers have not yet been verified on the new pair. When no need remains, remove the pair's binaries and regenerable intermediates and record the removal in the registry. Git keeps the README, `pair.json`, recipes, revisions, hashes and evidence, from which the pair can be rebuilt if ever needed.
 
 Inventory and regularization state up to 2026-12-12: `/home/jaime/aros-matter/AI_context/evidence/sdk-maintenance/README.md`. The C++ control that rejected the incompatible pair behind this policy is `/home/jaime/aros-matter/tests/sdk-cxx/`.
