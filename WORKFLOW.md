@@ -27,7 +27,7 @@ Both agents edit the same working copy of this repository, so registry edits mus
 
 ## Build recipe (per agent and target)
 
-- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link. During the hosted x86_64 migration, AROS builds use `current-image` until the candidate is promoted.
+- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link.
 - **One base worktree and one base build per agent and target.** Configure the build with the pair:
 
   ```

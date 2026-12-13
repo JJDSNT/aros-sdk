@@ -43,14 +43,10 @@ Principles: one shared infrastructure; immutable qualified pairs; read-only refe
 
 | Target | Pair | Role | State |
 |---|---|---|---|
-| hosted-x86_64 | `2026-12-10-gcc10.5` | `current` | Qualified for applications only: toolchain from AROS `79f9976d5b`, SDK and image from `cf305037ad`. Older internal layout (`gcc/` + `binutils/`) |
-| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | candidate for `current` | AROS `37ec9a91d0`, GCC 10.5.0, binutils 2.32. Built AROS and its image (2026-12-12); integrated qualification in progress (C++ contracts passed 2026-12-13) |
+| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | `current` (since 2026-12-13) | AROS `37ec9a91d0`, GCC 10.5.0, binutils 2.32. Integrated qualification complete: AROS build, boot, C and C++ contracts, artifact coherence, consumer regressions |
+| hosted-x86_64 | `2026-12-10-gcc10.5` | legacy, rollback target | Applications only: toolchain from AROS `79f9976d5b`, SDK and image from `cf305037ad`. Older layout (`gcc/` + `binutils/`) |
 
-Other targets have no qualified pair yet; hosted x86_64 is the operational priority.
-
-### Migration in progress (hosted x86_64)
-
-Until the candidate is promoted, `current-image` points at it, so that AROS builds have a pair with `crosstools/`. This alias is a migration condition, not part of the architecture. After promotion it points at the same pair as `current`, and it is removed once no consumer refers to it.
+Other targets have no qualified pair yet; hosted x86_64 is the operational priority. The suffix `-image` in the active pair's name comes from the earlier convention and is kept because its artifacts embed the path.
 
 ## Future initiatives
 
