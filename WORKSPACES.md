@@ -27,6 +27,7 @@ Updated: 2026-12-13 (Claude), after the hosted x86_64 promotion.
 
 | Resource | Owner | Since | For |
 |---|---|---|---|
+| PulseAudio RDPSink / RDPSource (WSLg audio), and the temporary null sinks `aros_virtual_mic` (full-duplex route check) and `aros_test_sink` (voice regressions off the RDP route) | claude | 2026-12-13 | aros-inference hosted voice checks and owner mic sessions (steps B–D, hands-free and full duplex) |
 
 ## Not yet classified
 
