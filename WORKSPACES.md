@@ -2,7 +2,7 @@
 
 Registry for **the whole machine**: every AROS repository and directory, not only one project. Rules, including how to edit this file without overlapping another agent: [WORKFLOW.md](WORKFLOW.md). Update it **before** creating, switching branches, building, testing or deleting. Owner: `claude`, `codex` or `user`. A directory missing from this list has no known owner: do not use or delete it without asking the user.
 
-Updated: 2026-12-13 (Claude), ISSUE-0029 branch in the aros-inference E2 worktree.
+Updated: 2026-12-13 (Claude), aros-inference worktree for ISSUE-0030 (test storage).
 
 ## Central pairs (read-only once qualified)
 
@@ -24,6 +24,7 @@ Updated: 2026-12-13 (Claude), ISSUE-0029 branch in the aros-inference E2 worktre
 | claude | `~/AROS-b32` | branch of #2451 (`review/arostcp-timers-test`, open here) | #2451 is merged or closed; also kept by the disk audit |
 | codex | `~/AROS-*-codex`, `~/aros-build-*-codex` (and the `*-cache-*` links) | mDNS/DNS-SD, UDP6 | Codex or the user decides |
 | claude | `~/aros-inference-e2-claude` (own `.inference-build/`, downloads hard-linked from `~/aros-inference`) | Passarela Express E2: model query in inference.library, branch `e2-model-query` from `main`; then branch `issue-0029-crt-context` (from `e2-model-query`): inference.library's own C runtime context (ISSUE-0029) | the branch is merged or dropped by the user |
+| claude | `~/aros-inference-storage-claude` (no build of its own; checks use the storage-free overlay guests) | ISSUE-0030: test guests as overlays of the shared read-only image and models, removal of superseded work directories, free-space checks (POLICY section 6); branch `issue-0030-test-storage` from `origin/main` | the branch is merged or dropped by the user |
 | claude | `~/aros-inference-passarela-claude`, `~/aros-sapience-passarela-claude` | documentation-only worktrees on branch `passarela-rename` (from `main`): references to ModelHub renamed to Passarela | the branches are merged or dropped by the user |
 
 ## Host resources in use
