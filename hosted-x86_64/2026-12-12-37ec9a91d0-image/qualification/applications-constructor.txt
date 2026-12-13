@@ -1,0 +1,2 @@
+pthread_cond=264 cpp_cond=264 cpp_align=8 constructor_extent=264
+constructor bounds passed

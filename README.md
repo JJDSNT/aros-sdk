@@ -1,37 +1,55 @@
-# ~/aros-sdk: toolchains, SDKs e regras de trabalho do AROS
+# aros-sdk: shared AROS engineering infrastructure
 
-Pasta central e agnóstica de projeto. Todo trabalho de AROS nesta máquina, em qualquer repositório e por qualquer agente (Claude, Codex) ou pessoa, usa os compiladores e SDKs daqui e segue as regras daqui. Este repositório git versiona só texto: regras, receitas, READMEs, wrappers e evidências de qualificação. Binários e imagens ficam fora (`.gitignore`).
+`~/aros-sdk` is the central AROS engineering infrastructure of this workstation. Every AROS project, developer and agent (Claude, Codex) on this machine builds and tests against it. It is project-agnostic: no consumer project defines its rules, and no rule here makes a consumer mandatory.
 
-| Arquivo | Conteúdo |
+It is responsible for:
+
+- the toolchains and SDKs, and the reference images built with them;
+- qualifying and updating that environment, and keeping builds and tests reproducible;
+- governing shared workspaces and host resources, so that agents can work side by side safely;
+- keeping processing and storage lean: incremental builds, no duplicate environments, responsible cleanup.
+
+This git repository versions text only: policy, workflow, the registry, each pair's README and metadata, wrappers and qualification evidence. Binaries and images stay out of git (`.gitignore`).
+
+| Document | Content |
 |---|---|
-| [POLICY.md](POLICY.md) | política de toolchains e SDKs: um conjunto ativo por alvo, qualificação, migração e descarte |
-| [WORKFLOW.md](WORKFLOW.md) | fluxo de trabalho: build incremental, uma base por agente e alvo, convivência entre agentes |
-| [WORKSPACES.md](WORKSPACES.md) | registro de quem usa cada worktree, build, imagem e recurso do host. **Consulte e atualize antes de agir.** |
+| [POLICY.md](POLICY.md) | The environment: one active pair per target, update triggers, toolchain evolution, integrated qualification, promotion, migration and rollback |
+| [WORKFLOW.md](WORKFLOW.md) | How agents work: isolation, incremental builds, git safety, PR checks, creating what does not exist yet |
+| [WORKSPACES.md](WORKSPACES.md) | Who uses each worktree, build, image and host resource. **Read and update it before acting.** |
+| [notes/](notes/) | Surveys and evaluations that inform the policy, such as the [toolchain survey](notes/2026-12-13-toolchain-survey.md) |
 
-## Estrutura
+## Architecture
+
+Each target has exactly **one active pair**, `current`. A pair is one integrated environment: a toolchain, the AROS revision it built, and the reference image and SDK (`Developer`) from that same build. The same pair builds AROS, generates the reference image, provides the SDK, compiles and runs applications, and supports the consumer projects' tests. Each of these uses has its own qualification criteria and evidence; none has its own reference.
 
 ```
 ~/aros-sdk/
-  <alvo>/                      hosted-x86_64, amiga-m68k, emu68-m68k, raspi-aarch64, ...
-    current -> <versão>        o único par ativo: constrói o AROS e serve às aplicações
-                               (muda só depois da qualificação integrada e da aprovação)
-    <versão>/                  AAAA-MM-DD-<revisão>[-<sufixo>], nunca alterado depois de qualificado
-      README.md                fontes (revisões), usos qualificados e como usar
-      crosstools/              o toolchain (fora do git); o par 2026-12-10 usa gcc/ + binutils/
-      bin/                     entradas do compilador; wrappers que fixam o SDK (no git)
-      guest/                   imagem de referência e Developer (SDK) do par (fora do git; somente leitura)
-      qualification/           evidências: logs, hashes, qualified-pair.json (texto no git)
+  <target>/                    hosted-x86_64, amiga-m68k, emu68-m68k, raspi-aarch64, ...
+    current -> <pair>          the one active pair; changes only by approved promotion
+    <pair>/                    never modified once qualified; never moved (absolute paths)
+      README.md                sources, revisions, qualified uses, how to use it
+      pair.json                machine-readable identity (see POLICY.md)
+      bin/                     compiler entry points: wrappers that bind the pair's SDK
+      crosstools/              the toolchain, for configuring AROS builds
+      guest/                   reference image and Developer SDK, read-only
+      qualification/           evidence: logs, hashes, results
 ```
 
-O caminho tem caminhos absolutos embutidos: um par é qualificado no diretório definitivo e nunca é movido.
+Consumers rely only on the contract `bin/`, `crosstools/` and `guest/`. New pairs are named `YYYY-MM-DD-<AROS revision, 10 hex digits>-gcc<major.minor>`, for example `2026-12-20-7cb8a16db5-gcc10.5`: the name identifies the environment, not a use. Existing pairs keep their names, because their artifacts embed their paths.
 
-## Pares
+Principles: one shared infrastructure; immutable qualified pairs; read-only reference images, tested only through copies; isolated agent workspaces; incremental builds; registered shared resources; git operations only after checking worktree and branch; checks before publishing upstream PRs; evidence preserved, regenerable artifacts removed.
 
-| Alvo | Versão | Uso | Estado |
+## Pairs
+
+| Target | Pair | Role | State |
 |---|---|---|---|
-| hosted-x86_64 | `2026-12-10-gcc10.5` (`current`) | aplicações | qualificado |
-| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` (`current-image`) | geração de imagem e testes contra `guest/`; candidato a `current` | imagem qualificada 2026-12-12; qualificação integrada em andamento (contratos C++ passaram 2026-12-13) |
+| hosted-x86_64 | `2026-12-10-gcc10.5` | `current` | Qualified for applications only: toolchain from AROS `79f9976d5b`, SDK and image from `cf305037ad`. Older internal layout (`gcc/` + `binutils/`) |
+| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | candidate for `current` | AROS `37ec9a91d0`, GCC 10.5.0, binutils 2.32. Built AROS and its image (2026-12-12); integrated qualification in progress (C++ contracts passed 2026-12-13) |
 
-`current-image` é transitório: aponta para o par que gera imagem enquanto o par integrado não é promovido a `current` (ver [POLICY.md](POLICY.md)). Pares anteriores ficam para reprodução e rollback.
+Other targets have no qualified pair yet; hosted x86_64 is the operational priority.
 
-Antes de 2026-12-12 o histórico da regularização ficava no aros-matter (`AI_context/evidence/sdk-maintenance/`).
+### Migration in progress (hosted x86_64)
+
+Until the candidate is promoted, `current-image` points at it, so that AROS builds have a pair with `crosstools/`. This alias is a migration condition, not part of the architecture. After promotion it points at the same pair as `current`, and it is removed once no consumer refers to it.
+
+Before 2026-12-12 the regularization history lived in aros-matter (`AI_context/evidence/sdk-maintenance/`).

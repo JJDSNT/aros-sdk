@@ -1,47 +1,58 @@
-# Fluxo de trabalho dos agentes (Claude e Codex)
+# Agent workflow (Claude and Codex)
 
-Vale para todo agente (Claude, Codex) e para **todo trabalho de AROS nesta máquina**, não só para o aros-matter. Isso inclui a árvore do AROS e as worktrees (`~/AROS*`), as builds (`~/aros-build-*`), os pares centrais (`~/aros-sdk`), as imagens hosted e os repositórios ligados ao AROS: aros-midihub, aros-mcp, aros-websockets, aros-inference, aros-agents, aros-pestinha, aros-bluzing e os demais. As instruções globais dos agentes (`~/.claude/CLAUDE.md` e `~/.codex/AGENTS.md`) e os `AGENTS.md` dos repositórios apontam para este documento, versionado em `~/aros-sdk` junto com a política e o registro. Objetivos: não refazer builds grandes sem necessidade e evitar que o trabalho de um agente contamine o do outro. Toolchain e SDK seguem a [política de toolchains](POLICY.md).
+Applies to every agent (Claude, Codex) and to **all AROS work on this machine**: the AROS tree and its worktrees (`~/AROS*`), builds (`~/aros-build-*`), the central pairs (`~/aros-sdk`), hosted images and the AROS-related repositories (aros-matter, aros-midihub, aros-mcp, aros-websockets, aros-inference, aros-agents, aros-kitt, aros-pestinha, aros-bluzing and the others). The agents' global instructions (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) and each repository's `AGENTS.md` point here instead of copying these rules. Goals: never redo large builds without need, and never let one agent's work contaminate another's. The environment itself follows the [policy](POLICY.md).
 
-## Registro de espaços de trabalho
+## Workspace registry
 
-[`WORKSPACES.md`](WORKSPACES.md) lista cada worktree, build, imagem e recurso compartilhado do host, com o dono e o uso de cada um. **Consulte e atualize o registro antes de criar, trocar de branch, compilar, testar ou apagar.** Um diretório que não está no registro não tem dono conhecido: não o use e não o apague. Pergunte ao usuário.
+[`WORKSPACES.md`](WORKSPACES.md) lists each worktree, build, image and shared host resource, with its owner and use. **Read and update it before creating, switching branches, building, testing or deleting.** A directory that is not in the registry has no known owner: do not use or delete it; ask the user.
 
-## Regras de convivência
+Both agents edit the same working copy of this repository, so registry edits must not overlap:
 
-1. **Cada agente trabalha só nos próprios diretórios.** Nunca troque de branch numa worktree de outro agente nem rode `make` na build dele. O make aproveita um `.o` mais novo e pula o seu fonte: dois trabalhos se misturam sem nenhum aviso, como aconteceu em 2026-10-30, quando um `.o` do Codex entrou numa validação do Claude.
-2. **O par central em `~/aros-sdk/<alvo>/<versão>` é somente leitura para todos.** Um par qualificado não muda mais. Um par novo ganha um diretório versionado novo, e `current` só muda depois da qualificação, com evidência no repositório.
-3. **A imagem de referência (`<par>/guest/`) também é somente leitura.** Teste sempre sobre uma cópia, por exemplo com `tools/hosted-run.sh WORKDIR ...`, num `WORKDIR` próprio. O boot escreve no disco da imagem.
-4. **As worktrees compartilham o `.git` de `~/AROS`.** Não apague branches, worktrees ou refs de outro agente e não rode `git worktree prune` nem `git gc --prune` sem conferir o registro. Os nomes de branch são livres, porque aparecem no upstream: o dono de cada branch fica no registro.
-5. **Os recursos do host são exclusivos enquanto estão em uso.** Isso vale para as TAPs `aros0`/`aros1`, as portas fixas e o Xvfb com display fixo. Marque o recurso no registro antes de usá-lo e libere ao terminar.
-6. **Diretórios novos levam o sufixo do agente:** `~/AROS-<nome>-claude`, `~/aros-build-<nome>-codex` etc. Os diretórios antigos sem sufixo valem pelo registro.
-
-## Receita de build (por agente e por alvo)
-
-- **Um par central qualificado por alvo**, `current`, para construir o AROS e para aplicações, conforme a política. Até a promoção do par integrado do hosted x86_64, builds do AROS usam `~/aros-sdk/hosted-x86_64/current-image` (`crosstools/` e `guest/`), um alias transitório.
-- **Uma worktree base e uma build base por agente e por alvo.** Configure a build com o par:
+- Start only if `git -C ~/aros-sdk status --short WORKSPACES.md` is empty. A modified registry means another agent is mid-edit: wait, or ask the user.
+- Edit and commit in one step, under a lock, and never leave a registry edit uncommitted:
 
   ```
-  <worktree>/configure --target=<alvo> --with-aros-toolchain=yes \
-      --with-aros-toolchain-install=<par>/crosstools --disable-crosstools \
-      --with-portssources=<cache de fontes>
+  flock ~/aros-sdk/.git/workspaces.lock sh -c '<edit WORKSPACES.md> &&
+      git -C ~/aros-sdk commit -q -m "WORKSPACES: <what>" WORKSPACES.md'
   ```
 
-  O toolchain nunca é recompilado numa build de trabalho.
-- **Cada trabalho entra na worktree base como branch** (`git switch <branch>`). Compile só o alvo do módulo alterado (`make kernel-bluetooth`, `make workbench-devs-AHI-...`, o alvo do teste). O make é incremental e recompila só o que difere da branch anterior.
-- **Branch criada sobre uma master antiga:** para testar, aplique os commits sobre a base atual numa branch temporária. Publique só os commits novos, sem rebase, a menos que haja conflito.
-- **Teste:** use uma cópia de `guest/`, com os binários do módulo copiados por cima. Não gere uma imagem nova por PR.
-- **Ao terminar:** volte a worktree base para a master. Atualizar a master é `git pull` + `make` incremental.
-- **Worktree e build separadas só se justificam** para trabalho simultâneo no mesmo alvo pelo mesmo agente. Registre-as e apague-as quando o trabalho for mesclado.
+## Coexistence rules
 
-## Antes de rebase, commit ou push: conferir onde se está
+1. **Each agent works only in its own directories.** Never switch branches in another agent's worktree or run `make` in its build. Make reuses a newer `.o` and skips your source, so two pieces of work mix without warning, as on 2026-10-30, when a Codex `.o` entered a Claude validation.
+2. **Central pairs in `~/aros-sdk/<target>/<pair>` are read-only for everyone.** A qualified pair never changes. A new pair gets a new versioned directory, and `current` changes only by approved promotion, with evidence in this repository.
+3. **The reference image (`<pair>/guest/`) is read-only too.** Always test on a copy, in a working directory of your own: booting writes to the image's disk.
+4. **Worktrees share the `.git` of `~/AROS`.** Do not delete another agent's branches, worktrees or refs, and do not run `git worktree prune` or `git gc --prune` without checking the registry. Branch names are free, because they appear upstream; the registry records each branch's owner.
+5. **Host resources are exclusive while in use.** This covers the TAPs `aros0`/`aros1`, fixed ports and an Xvfb on a fixed display. Mark the resource in the registry before using it and release it when done. `xvfb-run -a` picks a free display and needs no entry.
+6. **New directories carry the agent suffix:** `~/AROS-<name>-claude`, `~/aros-build-<name>-codex` and so on. Older directories without a suffix are owned as the registry says.
 
-Toda operação git que muda o histórico ou publica algo (`rebase`, `commit`, `commit --amend`, `reset`, `push`) só roda depois de confirmar três coisas. Se uma etapa anterior falhou, as que dependem dela não rodam.
+## Build recipe (per agent and target)
 
-1. **A worktree** é a sua e a certa para o trabalho. Confira com `git rev-parse --show-toplevel`.
-2. **A branch** é a esperada. Confira com `git branch --show-current`; vazio é HEAD destacada.
-3. **A troca deu certo.** O `git switch` (ou `checkout`) precisa ter terminado com sucesso. Ele falha, por exemplo, quando a branch já está em outra worktree. Depois dele, a branch e o commit (`git rev-parse HEAD`) têm que ser os esperados.
+- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link. During the hosted x86_64 migration, AROS builds use `current-image` until the candidate is promoted.
+- **One base worktree and one base build per agent and target.** Configure the build with the pair:
 
-Nos comandos, ligue as etapas com `&&` e nunca com `;` ou com uma quebra de linha, para que uma falha interrompa o resto. Num roteiro, use `set -e` e confira a branch antes de agir:
+  ```
+  pair=$(realpath ~/aros-sdk/<target>/current)
+  <worktree>/configure --target=<target> --with-aros-toolchain=yes \
+      --with-aros-toolchain-install=$pair/crosstools --disable-crosstools \
+      --with-portssources=<sources cache>
+  ```
+
+  A working build never rebuilds the toolchain.
+- **Each piece of work enters the base worktree as a branch** (`git switch <branch>`). Build only the changed module's targets (`make kernel-bluetooth`, `make workbench-devs-AHI-...`, the test's target). Make is incremental and rebuilds only what differs from the previous branch.
+- **A branch based on an old master:** to test it, apply its commits onto the current base in a temporary branch. Publish only the new commits, without rebasing, unless there is a conflict.
+- **Testing:** use a copy of `guest/` with the module's binaries copied over it. Do not generate a new image per PR.
+- **When done:** return the base worktree to master. Updating master is `git pull` plus an incremental `make`.
+- **A separate worktree and build are justified only** for simultaneous work on the same target by the same agent. Register them, and delete them when the work is merged.
+
+## Before rebase, commit or push: check where you are
+
+Every git operation that rewrites history or publishes (`rebase`, `commit`, `commit --amend`, `reset`, `push`) runs only after confirming three things. If an earlier step failed, the steps that depend on it do not run.
+
+1. **The worktree** is yours and the right one for the work: `git rev-parse --show-toplevel`.
+2. **The branch** is the expected one: `git branch --show-current` (empty means a detached HEAD).
+3. **The switch succeeded.** `git switch` (or `checkout`) must have finished successfully; it fails, for example, when the branch is open in another worktree. Afterwards the branch and commit (`git rev-parse HEAD`) must be the expected ones.
+
+Chain the steps with `&&`, never with `;` or a line break, so that a failure stops the rest. In a script, use `set -e` and check the branch before acting:
 
 ```
 cd <worktree> && git switch <branch> &&
@@ -49,74 +60,75 @@ cd <worktree> && git switch <branch> &&
   git rebase <base>
 ```
 
-Uma branch que está aberta em outra worktree é trabalhada nessa worktree, se ela for sua, ou num checkout destacado do commit dela. Nunca se força a troca.
+A branch open in another worktree is worked on in that worktree, if it is yours, or in a detached checkout of its commit. Never force the switch.
 
-**Por quê (2026-12-12):** um `git switch` falhou porque a branch estava aberta em outra worktree, e o `git rebase` seguinte, separado por `;`, rebaseou a branch de outro PR. Só a cópia local foi afetada, e ela foi restaurada.
+**Why (2026-12-12):** a `git switch` failed because the branch was open in another worktree, and the following `git rebase`, separated by `;`, rebased another PR's branch. Only the local copy was affected, and it was restored.
 
-## Antes de abrir ou atualizar um PR no upstream do AROS
+## Before opening or updating an upstream AROS PR
 
-O upstream barra o PR no Codacy (cppcheck e flawfinder). Rode a verificação na worktree da branch, contra a base do PR, antes de **cada** push:
+Upstream gates PRs on Codacy (cppcheck and flawfinder). Run the check in the branch's worktree, against the PR base, before **every** push:
 
 ```
 cd <worktree> && bash ~/aros-sdk/tools/precodacy.sh <base> HEAD
 ```
 
-- **Saída vazia = limpo.** Leia a saída direto: filtrada por `grep`, o hook do rtk já engoliu as linhas dos achados.
-- **Árvore certa.** O script analisa o repositório git do diretório atual (ou o de `AROS_SRC`), nunca outra árvore. Uma análise que demora minutos indica uma base errada, ou seja, um diff enorme.
-- **Ferramentas:** cppcheck 2.22, compilado em `~/tools-src/cppcheck-2.22.0` (o 2.13 do Ubuntu deixa passar achados que o Codacy pega), e flawfinder (`apt install flawfinder`).
-- **O que o Codacy barra:** `strcpy`/`strncpy`/`strlen` sem limite (use `snprintf(dst, size, "%.*s", n, src)` e `strnlen()`) e condições constantes. Os commits e o teste ficam como em [POLICY.md](POLICY.md).
-- **Autoteste depois de mudar o script:** rode-o num commit que o Codacy já recusou e confira que ele reporta os mesmos achados.
+- **Empty output means clean.** Read the output directly: filtered through `grep`, the rtk hook has already swallowed the finding lines.
+- **The right tree.** The script analyses the git repository of the current directory (or `AROS_SRC`), never another tree. An analysis that takes minutes means a wrong base, that is, a huge diff.
+- **Tools:** cppcheck 2.22, built in `~/tools-src/cppcheck-2.22.0` (Ubuntu's 2.13 misses findings that Codacy reports), and flawfinder (`apt install flawfinder`).
+- **What Codacy rejects:** unbounded `strcpy`/`strncpy`/`strlen` (use `snprintf(dst, size, "%.*s", n, src)` and `strnlen()`) and constant conditions.
+- **Self-test after changing the script:** run it on a commit Codacy already rejected and confirm it reports the same findings.
 
-## Quando algo ainda não existe: como criar
+## When something does not exist yet
 
-Siga a ordem. Cada passo só começa depois que o anterior existe e está registrado em [WORKSPACES.md](WORKSPACES.md).
+Follow the order. Each step starts only after the previous one exists and is recorded in [WORKSPACES.md](WORKSPACES.md).
 
-### 1. Não há par qualificado para o alvo e o uso (imagem ou aplicações)
+### 1. A target has no qualified pair, or a new pair is due
 
-1. Escolha a revisão: a HEAD da `upstream/master`, depois de um `git fetch`. Crie uma worktree limpa nessa revisão, inicialize os submódulos (`git submodule update --init --recursive`) e registre-a.
-2. Crie o diretório versionado do par, `~/aros-sdk/<alvo>/AAAA-MM-DD-<revisão curta>-<uso>/`, e a build que vai gerá-lo. O toolchain é compilado uma única vez, por essa build, e instalado no par:
+1. Decide that a pair is due (policy, section 2) and choose the revision: the head of `upstream/master` after a `git fetch`, unless a specific revision is justified. Create a clean worktree at that revision, initialize submodules (`git submodule update --init --recursive`) and register it.
+2. Create the pair directory `~/aros-sdk/<target>/YYYY-MM-DD-<revision>-gcc<major.minor>/` with a README that records the revision, the triggering events and the expected benefits. Create the build that will produce it. The toolchain is built once, by this build, and installed into the pair:
 
    ```
-   <worktree>/configure --target=<alvo> \
-       --with-aros-toolchain-install=$HOME/aros-sdk/<alvo>/<versão>/crosstools \
-       --with-portssources=<cache de fontes>
+   <worktree>/configure --target=<target> \
+       --with-aros-toolchain-install=$HOME/aros-sdk/<target>/<pair>/crosstools \
+       --with-portssources=<sources cache>
    make -j<n>
    ```
 
-   **Não** passe `--with-aros-toolchain=yes` nesta build: essa opção supõe um toolchain já instalado e falha logo na sondagem de features ("C compiler cannot create executables").
-3. Qualifique no diretório definitivo, porque o par embute caminhos absolutos. Para uso imagem, a imagem precisa inicializar (no hosted, em Xvfb). Para uso aplicações, siga os controles da [política](POLICY.md): compilação, link e execução, e os contratos C++.
-4. Copie a imagem limpa e o Developer para `<par>/guest/`. A cópia é a imagem de referência, somente leitura.
-5. Escreva `<par>/README.md` (fontes e revisões, usos qualificados, como usar) e guarde as evidências em `<par>/qualification/`, cobrindo todos os critérios da qualificação integrada da [política](POLICY.md). Apresente os resultados e peça aprovação ao usuário. Só depois dela aponte `current` para o par. Faça o commit em `~/aros-sdk`, atualize a tabela de pares no [README](README.md) e o registro, e avise os consumidores que mantêm caches ou builds ligados ao par anterior.
-6. A build que gerou o par vira a build base do agente para esse alvo (passo 2 abaixo). Ela não deve ser apagada enquanto for a base.
+   **Do not** pass `--with-aros-toolchain=yes` to this build: it assumes an installed toolchain and fails at the feature probe ("C compiler cannot create executables").
+3. Copy the clean image and the Developer SDK to `<pair>/guest/` (the read-only reference image), and add the `bin/` wrappers that bind the compiler to `guest/Developer`.
+4. Qualify in the definitive directory against every criterion of the integrated qualification in the [policy](POLICY.md): AROS build, boot, applications with the C and C++ contracts, artifact coherence, and representative consumer regressions. Write `pair.json` and keep the evidence in `<pair>/qualification/`.
+5. Present the results and ask the user for approval. Only then promote `current` atomically, commit in `~/aros-sdk`, update the pairs table in the [README](README.md) and the registry, and notify consumers that keep caches or builds tied to the previous pair.
+6. The build that produced the pair becomes the agent's base build for the target (step 2 below). Do not delete it while it is the base.
 
-### 2. O agente não tem worktree e build base para o alvo
+### 2. The agent has no base worktree and build for the target
 
-Se a build que gerou o par existe e é do agente, ela é a base. Caso contrário:
+If the build that produced the pair exists and belongs to the agent, it is the base. Otherwise:
 
 ```
-git -C ~/AROS worktree add --detach ~/AROS-base-<alvo>-<agente> upstream/master
-git -C ~/AROS-base-<alvo>-<agente> submodule update --init --recursive
-mkdir ~/aros-build-base-<alvo>-<agente> && cd ~/aros-build-base-<alvo>-<agente>
-~/AROS-base-<alvo>-<agente>/configure --target=<alvo> --with-aros-toolchain=yes \
-    --with-aros-toolchain-install=$HOME/aros-sdk/<alvo>/current/crosstools \
-    --disable-crosstools --with-portssources=<cache de fontes>
+pair=$(realpath ~/aros-sdk/<target>/current)
+git -C ~/AROS worktree add --detach ~/AROS-base-<target>-<agent> upstream/master
+git -C ~/AROS-base-<target>-<agent> submodule update --init --recursive
+mkdir ~/aros-build-base-<target>-<agent> && cd ~/aros-build-base-<target>-<agent>
+~/AROS-base-<target>-<agent>/configure --target=<target> --with-aros-toolchain=yes \
+    --with-aros-toolchain-install=$pair/crosstools \
+    --disable-crosstools --with-portssources=<sources cache>
 make -j<n>
 ```
 
-Esse é o único build completo da base, e ele não recompila o toolchain. No hosted x86_64, até a promoção do par integrado, use `current-image/crosstools`. Registre a worktree e a build em [WORKSPACES.md](WORKSPACES.md).
+This is the base's only full build, and it does not rebuild the toolchain. Register the worktree and the build in [WORKSPACES.md](WORKSPACES.md).
 
-### 3. Um repositório de AROS ainda não segue este fluxo
+### 3. An AROS repository does not follow this workflow yet
 
-Crie ou complete o `AGENTS.md` na raiz do repositório com um parágrafo que aponte para cá, sem copiar as regras:
+Create or complete the `AGENTS.md` at the repository root with a paragraph that points here, without copying the rules:
 
 > AROS toolchains, SDKs and working rules live in `~/aros-sdk` (own git repository). Follow `~/aros-sdk/POLICY.md` and `~/aros-sdk/WORKFLOW.md`; read and update `~/aros-sdk/WORKSPACES.md` before creating, switching, building in, testing with or deleting any AROS worktree, build, image or shared host resource. Work only in directories your agent owns.
 
-Se o repositório também tem `CLAUDE.md`, ele importa o `AGENTS.md` (`@AGENTS.md`). Regras próprias do projeto continuam no `AGENTS.md` dele, mas não podem contradizer este fluxo. Se houver conflito, por exemplo um prefixo de toolchain local ou builds dentro do repositório, avise o usuário e não escolha sozinho. O tracker operacional do projeto fica no `AI_context/` dele.
+If the repository also has a `CLAUDE.md`, it imports `AGENTS.md` (`@AGENTS.md`). Project rules stay in the project's `AGENTS.md` but must not contradict this workflow. On a conflict, for example a local toolchain prefix or builds inside the repository, tell the user instead of choosing alone. The project's operational tracker lives in its own `AI_context/`.
 
-### 4. Não há imagem de referência para testar
+### 4. There is no reference image to test with
 
-Os testes usam uma cópia de `<par>/guest/`. Se o par ainda não tem `guest/`, ele não está qualificado para uso imagem: volte ao passo 1.
+Tests use a copy of `<pair>/guest/`. A pair without `guest/` is not integrated and cannot be qualified: go back to step 1.
 
-## Ao concluir um trabalho
+## When a piece of work is finished
 
-Guarde as evidências e o que for preciso para reproduzir o trabalho no repositório do projeto (o `AI_context` dele); as de um par central ficam no próprio par (`qualification/`). Quando o PR for mesclado ou fechado, remova a branch local e os diretórios temporários do trabalho e atualize o registro. Plano de limpeza em andamento: `/home/jaime/aros-matter/AI_context/research/2026-12-12-disk-audit-lean-workflow.md`.
+Keep the evidence and what is needed to reproduce the work in the project's repository (its `AI_context/`); a central pair's evidence stays in the pair (`qualification/`). When the PR is merged or closed, remove the local branch and the work's temporary directories and update the registry. Cleanup plan in progress: `/home/jaime/aros-matter/AI_context/research/2026-12-12-disk-audit-lean-workflow.md`.

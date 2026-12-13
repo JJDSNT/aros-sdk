@@ -1,0 +1,30 @@
+{
+  "compiler": {
+    "path": "/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/bin/x86_64-aros-g++",
+    "sha256": "53f7b15a1af5bf4cc957eea84e2da4c93599def07949a3c6efff098d6fdedd52"
+  },
+  "libgcc": {
+    "path": "/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/crosstools/lib/gcc/x86_64-aros/10.5.0/libgcc.a",
+    "sha256": "ff6a708765ce1f61f70d2ea496b3cdd6040861efad2525ce90501b0ac63ea236"
+  },
+  "libstdc++": {
+    "path": "/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/crosstools/lib/gcc/x86_64-aros/10.5.0/libstdc++.a",
+    "sha256": "9186845d09b288ca2618fc430f96e4aa7c7fb73145211938a7113ed3ac3e5767"
+  },
+  "libpthread": {
+    "path": "/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/guest/Developer/lib/libpthread.a",
+    "sha256": "22fbf7165051cfd99b66e372c02203051f5597f38993993e6e6c2c94cbba442f"
+  },
+  "pthread.h": {
+    "path": "/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/guest/Developer/include/pthread.h",
+    "sha256": "f9f326aa701868e72d0790e9af044bc001f978252de38f12747b19ad2b1070c8"
+  },
+  "spinlock_s.h": {
+    "path": "/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/guest/Developer/include/aros/types/spinlock_s.h",
+    "sha256": "fa49e8a3b79c85138bcd7e04d2990947b43b972a0624eb4a17d9a2375d6d8880"
+  },
+  "bootstrap": {
+    "path": "/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/guest/boot/linux/AROSBootstrap",
+    "sha256": "d0cc726d29c802e9dbd5fff597cd28e2be00d2d2a6d775794ab3d0e943507180"
+  }
+}

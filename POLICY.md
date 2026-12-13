@@ -1,29 +1,83 @@
-# Política de manutenção de toolchains e SDKs AROS
+# AROS environment policy
 
-## Um conjunto ativo por arquitetura e target
+Applies to every target, project and agent on this workstation. How agents carry it out: [WORKFLOW.md](WORKFLOW.md).
 
-A pasta dedicada é a fonte compartilhada de compiladores e SDKs para toda a engenharia AROS desta estação, não só para um projeto. Na estação atual ela é `~/aros-sdk`. Cada target tem um único `current`, o par ativo, qualificado ao mesmo tempo para construir o AROS e para desenvolver e executar aplicações. A distinção entre esses usos fica nos critérios e nas evidências de qualificação, não em referências correntes separadas. Pares anteriores ficam disponíveis para reproduzir evidências e para rollback, mas não são ambientes paralelos de desenvolvimento corrente. Pares candidatos existem só durante a qualificação.
+## 1. One active pair per target
 
-Os consumidores usam o contrato do par: `bin/` (entradas do compilador, que fixam o SDK), `crosstools/` (o toolchain, para configurar builds do AROS) e `guest/` (imagem de referência e Developer). Não dependem de outros caminhos internos.
+Each target has one `current`: the active pair, qualified both to build AROS and to develop and run applications. The difference between those uses lies in the qualification criteria and evidence, never in separate current references. Earlier pairs stay available to reproduce evidence and to roll back; they are not parallel development environments. Candidate pairs exist only while being qualified.
 
-`current-image` é uma condição transitória (2026-12): existiu porque o par de aplicações (`2026-12-10-gcc10.5`) não gerava imagem. Na promoção do par integrado ele passa a apontar para o mesmo par que `current`, e é removido quando nenhum consumidor o citar. Registre a revisão do AROS e da toolchain, as versões, os hashes, os comandos de construção, os caminhos efetivamente selecionados pelo driver e o resultado dos controles. Use o diretório da revisão para identificar cada build.
+A pair is integrated: its toolchain built the AROS revision whose image and SDK it ships. Consumers use only its contract:
 
-Acompanhe a master upstream. Prepare cada substituição com upstream confirmado e fontes verificadas. Qualifique no destino definitivo antes de promover, pois GCC, collect-aros e SDK podem conter caminhos absolutos. A qualificação é integrada: um par só vira `current` depois de demonstrar, com evidência em `<par>/qualification/`:
+- `bin/` — compiler entry points, wrappers that fix `--sysroot` to the pair's own SDK;
+- `crosstools/` — the toolchain, to configure AROS builds (`--with-aros-toolchain-install`);
+- `guest/` — the reference image and its `Developer` SDK, read-only.
 
-1. Construção do próprio AROS com o toolchain do par, gerando headers, runtimes e a imagem de `guest/`.
-2. Inicialização da imagem gerada.
-3. Compilação, link e execução de aplicações no alvo, com os contratos C e C++ disponíveis.
-4. Coerência entre toolchain, SDK, headers e runtimes (hashes dos artefatos que o driver seleciona).
-5. Regressões representativas dos projetos consumidores. São evidência complementar: nenhum projeto vira dependência obrigatória da política.
-6. Aprovação explícita do usuário para a promoção, depois de apresentados os resultados.
+Track upstream continuously; update the environment selectively (section 2).
 
-Cada uso tem critérios e evidências próprios mesmo quando os binários são os mesmos. Os targets `amiga-m68k` e `emu68-m68k` têm critérios de execução diferentes.
+### Identity
 
-## Migração e descarte
+New pairs are named `YYYY-MM-DD-<AROS revision, 10 hex>-gcc<major.minor>` and carry a `pair.json` with:
 
-1. Levante consumidores, configurações geradas, symlinks, scripts e dependências do prefixo anterior.
-2. Reconfigure cada consumidor que tenha substituto qualificado. Use as opções originais de configuração e o prefixo novo. Refaça a análise de dependências e os controles relevantes antes de retomar trabalho.
-3. Atualize `current` após validação e aprovação. Use o caminho versionado na configuração da build. Um refresh de headers deve ser acompanhado dos runtimes correspondentes.
-4. Quando não houver consumidores ou dependências técnicas, remova as cópias substituídas e os intermediários regeneráveis. Preserve em Git as referências, receitas, hashes e evidências. Uma retenção temporária requer motivo verificável, como dependência ativa ou substituição ainda sem qualificação.
+- target; AROS upstream revision; configure command and options;
+- toolchain: GCC and binutils versions, the AROS crosstools patches applied (file names and SHA-256), collect-aros;
+- relevant component versions (GMP, MPFR, MPC, ISL; runtimes libgcc and libstdc++);
+- SHA-256 of the artifacts the driver selects: compilers, assembler, linker, collect-aros, libgcc, libstdc++, libpthread, libautoinit, key headers, kernel and bootstrap;
+- the reference image identity and the qualification evidence index.
 
-O perfil de aplicação hosted x86_64 está em `~/aros-sdk/hosted-x86_64/current`. O controle em `/home/jaime/aros-matter/tests/sdk-cxx/` rejeita o par incompatível que motivou esta política. Os demais targets seguem o mesmo procedimento de promoção. Inventário e estado da regularização até 2026-12-12: `/home/jaime/aros-matter/AI_context/evidence/sdk-maintenance/README.md`. Fluxo de trabalho dos agentes: [WORKFLOW.md](WORKFLOW.md).
+Existing pairs keep their names and layout; never rename or move a pair whose artifacts embed absolute paths.
+
+## 2. When to prepare a new pair
+
+Following upstream is continuous; preparing a pair is a decision driven by technical impact.
+
+Priority triggers:
+
+- relevant security fixes;
+- fixes for memory or data corruption, or for system instability;
+- changes to the ABI or to system contracts;
+- relevant toolchain updates; changes in the CRT, libm or the C/C++ runtimes;
+- kernel fixes that affect how applications run;
+- relevant changes to public headers and interfaces;
+- new libraries, APIs or features that consumers need;
+- fixes and improvements in drivers that projects use.
+
+Planned-update triggers:
+
+- significant performance improvements;
+- an accumulation of relevant upstream changes;
+- new official AROS releases;
+- upstream merges of fixes that were previously tested as overlays;
+- evolving technical needs of consumer projects;
+- obsolescence of toolchain components.
+
+A trigger does not imply an immediate update. Weigh the relevance to the target, the expected benefits, the risk of staying on the current pair, the cost of rebuilding and qualifying, and the work in progress. Documentation, cosmetic or otherwise environment-neutral changes never justify a new pair on their own. Group non-urgent changes into one update.
+
+Before starting a qualification, record in the candidate's README the selected revision, the triggering events and the expected benefits.
+
+## 3. Toolchain evolution
+
+Prefer modern, maintained toolchain versions when the target has adequate upstream support and compatibility is demonstrated. Do not stay on an old version by inertia, and do not adopt an experimental or incompatible toolchain only to be newer. The default is the version that AROS upstream selects for the target; moving off it is a separate evaluation (benefits, dependencies, risks, qualification effort) and a separate candidate, never a change folded into another qualification. Current state: [toolchain survey](notes/2026-12-13-toolchain-survey.md).
+
+## 4. Integrated qualification
+
+Qualify in the definitive directory, because GCC, collect-aros and the SDK embed absolute paths. A candidate becomes `current` only after it demonstrates, with evidence in `<pair>/qualification/`:
+
+1. AROS builds with the pair's toolchain, producing headers, runtimes and the image in `guest/`;
+2. the produced image boots;
+3. applications compile, link and run on the target, including the available C and C++ contracts;
+4. toolchain, SDK, headers and runtimes are coherent (hashes of the artifacts the driver selects);
+5. representative regressions of consumer projects pass. These are supporting evidence: no specific consumer becomes a permanent or mandatory part of this policy.
+
+Keep testing proportional to the changes that motivated the update. Each use keeps its own criteria and evidence even when the binaries are shared. Targets differ in how they execute (for example `amiga-m68k` and `emu68-m68k`); their criteria are defined when they are qualified.
+
+## 5. Promotion, migration and rollback
+
+1. **Approval.** Present the results; promote only with the user's explicit approval.
+2. **Atomic promotion.** Replace the link in one rename: `ln -s <pair> current.new && mv -T current.new current`. Never remove and recreate it.
+3. **Pinned paths.** A build or qualification resolves `current` once, when it is configured or started, and keeps the versioned path. A promotion therefore never changes a build in progress.
+4. **Consumers.** Inventory the consumers, generated configurations, links, scripts and dependencies of the previous pair. Notify those that keep caches or builds tied to it. Caches that depend on the toolchain are keyed on the pair's identity; a consumer whose keys do not cover the toolchain must clear them.
+5. **Reconfiguration.** Reconfigure each consumer with its original options and the new pair; rerun its relevant checks before resuming work.
+6. **Rollback.** Point `current` back at the previous pair with the same atomic rename, record why in the registry and in the failed pair's README, and notify consumers as for a promotion.
+7. **Retention and cleanup.** Keep a previous pair while it is the rollback target, while a consumer still uses it, or while evidence depends on reproducing it. Then remove the binaries and regenerable intermediates; git keeps the README, metadata, recipes, hashes and evidence. Temporary retention needs a verifiable reason.
+
+Inventory and regularization state up to 2026-12-12: `/home/jaime/aros-matter/AI_context/evidence/sdk-maintenance/README.md`. The C++ control that rejected the incompatible pair behind this policy is `/home/jaime/aros-matter/tests/sdk-cxx/`.
