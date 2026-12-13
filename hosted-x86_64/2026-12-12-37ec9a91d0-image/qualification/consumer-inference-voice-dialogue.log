@@ -1,0 +1,28 @@
+python3 build_support/driver.py hosted-x86_64-language
+Up to date: hosted-x86_64 language
+Artifacts: /home/jaime/aros-inference/.inference-build/hosted-x86_64/language
+python3 build_support/driver.py hosted-x86_64-voice-dialogue
+Artifacts: /home/jaime/aros-inference/.inference-build/hosted-x86_64/dialogue-stt
+Artifacts: /home/jaime/aros-inference/.inference-build/hosted-x86_64/voice-dialogue
+python3 tests/hosted.py voice-dialogue
+Native test evidence: /home/jaime/aros-inference/.inference-build/work/checks/voice-dialogue-y83v_7zs
+Guest kernel SHA-256: 8e76fe85608f499966496d43ce699b38c297526069135f8beea43871628c8596
+guest_free_before_load=321282112 largest=301054864
+model_load_status=0
+session_open_status=0
+guest_free_before=321282112 guest_free_loaded=137438368 startup_wall_seconds=0.784996
+generation_submitted
+reply=Meu nome é Ana.
+history_turns=0
+generated_tokens=32 request_wall_seconds=10.725030
+generation_submitted
+reply=Qual é o meu nome?
+history_turns=1
+generated_tokens=32 request_wall_seconds=10.529971
+history=reset
+generation_submitted
+reply=Você é um nome.
+history_turns=0
+generated_tokens=32 request_wall_seconds=6.580004
+dialogue_closed=pass guest_free_released=332352176
+PASS hosted-x86_64 voice-dialogue

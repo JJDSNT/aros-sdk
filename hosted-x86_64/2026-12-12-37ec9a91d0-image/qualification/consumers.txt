@@ -1,0 +1,28 @@
+Consumer regressions on hosted-x86_64/2026-12-12-37ec9a91d0-image, 2026-12-13.
+No overrides: AROS_TEST_KERNEL, AROS_TEST_AHI_DEVICE and AROS_TEST_AHI_DRIVER point at this pair's own guest/ files.
+kernel 8e76fe85608f499966496d43ce699b38c297526069135f8beea43871628c8596
+
+aros-inference 2979786316 (branch qualify-sdk-37ec9a91d0; the run used the working tree that became this commit), full rebuild with this pair (new cache keys). Step, exit code, seconds, marker:
+  smoke-all rc=0 1357s PASS hosted-x86_64 jvscribe-frontend
+  stt rc=0 241s PASS hosted-x86_64 stt
+  tts rc=0 180s PASS hosted-x86_64 tts
+  language-admission rc=0 64s PASS hosted-x86_64 language-admission
+  language-reuse rc=0 54s PASS hosted-x86_64 language-reuse
+  avx2-language rc=0 174s PASS hosted-x86_64 language
+  avx2-admission rc=0 66s PASS hosted-x86_64 language-admission
+  avx2-reuse rc=0 27s PASS hosted-x86_64 language-reuse
+  voice-dialogue rc=0 40s PASS hosted-x86_64 voice-dialogue
+  voice-dialogue-ptbr rc=0 72s PASS hosted-x86_64 voice-dialogue-ptbr
+  spoken-build rc=0 188s 
+  spoken-dialogue rc=0 115s PASS hosted-x86_64 spoken-dialogue
+  dialogue-stop rc=0 22s PASS hosted-x86_64 dialogue-stop
+  live-dialogue rc=0 146s PASS hosted-x86_64 live-dialogue
+  automatic-dialogue rc=0 141s PASS hosted-x86_64 automatic-dialogue
+  worker-control rc=0 203s PASS hosted-x86_64 worker-control
+  matrix_done
+  worker-control lifetimes: delta -277408 and -183952 bytes (limit 1 MiB)
+
+aros-kitt 2d103acc2e (branch k1-class): make check AROS_SDK=<this pair>
+  geometry=pass kitt_check=pass kitt_demo=pass; 40 cycles: rectangles 17616 bytes, kitt 17600 bytes
+
+Logs: consumer-inference-*.log, consumer-kitt-*.log

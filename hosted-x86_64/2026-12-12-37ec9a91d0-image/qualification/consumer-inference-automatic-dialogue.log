@@ -1,0 +1,142 @@
+Native test evidence: /home/jaime/aros-inference/.inference-build/work/checks/automatic-dialogue-zbcjolmi
+Guest kernel SHA-256: 8e76fe85608f499966496d43ce699b38c297526069135f8beea43871628c8596
+Dialogue model: qwen-ptbr
+Devs/ahi.device SHA-256: 325494f1b15f9057d8baf38e2596c3d5f1ddefbcd7eba211a9b9b29da97084a4
+Devs/AHI/alsa.audio SHA-256: d5dc2af82f2cd5894f486cdcbeebcf31743d4a2b794a5a28176a2799464c9e19
+Using CPython 3.11.15
+Creating virtual environment at: .inference-build/work/checks/automatic-dialogue-zbcjolmi/venv
+Activate with: source .inference-build/work/checks/automatic-dialogue-zbcjolmi/venv/bin/activate
+Using Python 3.11.15 environment at: .inference-build/work/checks/automatic-dialogue-zbcjolmi/venv
+Resolved 12 packages in 1.64s
+Installed 12 packages in 1.48s
+ + coloredlogs==15.0.1
+ + flatbuffers==25.12.19
+ + humanfriendly==10.1
+ + kaldi-native-fbank==1.22.3
+ + mpmath==1.3.0
+ + numpy==2.2.6
+ + onnx==1.17.0
+ + onnxruntime==1.22.1
+ + packaging==26.4
+ + piper-tts==1.3.0
+ + protobuf==7.36.2
+ + sympy==1.14.0
+2026-12-13 01:13:15,656 ort_format_model.utils [INFO] - Created config in /home/jaime/aros-inference/.inference-build/work/checks/automatic-dialogue-zbcjolmi/pt_BR-faber-medium.required_operators_and_types.basic.config
+Converting models with optimization style 'Fixed' and level 'basic'
+Converting optimized ONNX model /home/jaime/aros-inference/.inference-build/downloads/test-fixtures/pt_BR-faber-medium.onnx to ORT format model /home/jaime/aros-inference/.inference-build/work/checks/automatic-dialogue-zbcjolmi/pt_BR-faber-medium.basic.ort
+Converted 1/1 models successfully.
+Generating config file from ORT format models with optimization style 'Fixed' and level 'basic'
+ort_package_sha256=c7ba1027fc1c84c56aaa8a4cabd99f0cd4f1918f0770057d61168c5f0f687b28
+2026-12-13 01:13:19,945 ort_format_model.utils [INFO] - Created config in /home/jaime/aros-inference/.inference-build/work/checks/automatic-dialogue-zbcjolmi/jvscribe.required_operators_and_types.basic.config
+Converting models with optimization style 'Fixed' and level 'basic'
+Converting optimized ONNX model /home/jaime/aros-inference/.inference-build/downloads/test-fixtures/jvscribe.onnx to ORT format model /home/jaime/aros-inference/.inference-build/work/checks/automatic-dialogue-zbcjolmi/jvscribe.basic.ort
+Converted 1/1 models successfully.
+Generating config file from ORT format models with optimization style 'Fixed' and level 'basic'
+ort_package_sha256=3184f5aa7c663f2ba82ee832a0c53eb8c2f464d269aed32ea6ea2cf0205b223a
+turn=1 monitor_input_to_reply_seconds=48.200 monitor_reply_span_seconds=3.680
+turn=2 monitor_input_to_reply_seconds=41.360 monitor_reply_span_seconds=4.780
+dialogue_task=14
+guest_free_before_load=1047703232 largest=509818528
+model_load_status=0
+session_open_status=0
+guest_free_before=1047703232 guest_free_loaded=438841696 startup_wall_seconds=2.890010
+capture_attempt=1 guest_free=438667520
+ahi_capture_rate=16000 start=0
+vad_endpoint=17.680054 vad_hangover_seconds=0.160013 sample=38400
+ahi_stop=0 interrupted=0 blocks=120 dropped=0 invalid=0 after_stop=0
+capture_closed=pass
+samples=36800 frames=230 feature_bytes=73600 frontend_us=5000
+guest_free_before=433824800 guest_free_with_features=432849952
+guest_free_before=432103248
+setup_wall_seconds=2.424924 guest_free_loaded=334657344
+inference_wall_seconds=0.229999
+native_transcript=meu nome é helena e mal em recife
+feature_frames=230 allocated_score_frames=56 valid_score_frames=56 short_buffer_atomic=pass library=pass
+stt_session_closed=1 guest_free_released=430306096
+stt_wall_seconds=3.889804 guest_free=436215344
+capture_workspace_removed=1
+submitted_context_begin
+<|im_start|>system
+Você é o assistente. A mensagem do usuário é uma transcrição. Responda diretamente em português brasileiro. Não repita a pergunta. Na dúvida, peça uma confirmação breve.<|im_end|>
+<|im_start|>user
+meu nome é helena e mal em recife<|im_end|>
+<|im_start|>assistant
+
+submitted_context_end
+generation_guest_free=436486704
+generation_submitted
+reply=Olá Helena! É um prazer conhecer você. Como posso ajudar você hoje?
+history_turns=0
+generated_tokens=20 request_wall_seconds=38.195004
+binding=RAM:voice-000000004179ce20/reply-1.in tokens=29
+binding=RAM:voice-000000004179ce20/reply-2.in tokens=63
+binding=RAM:voice-000000004179ce20/reply-3.in tokens=67
+sentences=3 unknown_codepoints=0
+phonemize_seconds=0.354983
+guest_free_before=430085984
+setup_wall_seconds=4.385001 guest_free_loaded=356181856
+pcm=RAM:voice-000000004179ce20/audio tokens=29 scale=1.00 samples=16896 inference_wall_seconds=0.160007 rtf=0.2088 guest_free_after_run=356143536
+pcm=RAM:voice-000000004179ce20/audio tokens=63 scale=1.00 samples=34816 inference_wall_seconds=0.325002 rtf=0.2058 guest_free_after_run=356075952
+pcm=RAM:voice-000000004179ce20/audio tokens=67 scale=1.00 samples=34304 inference_wall_seconds=0.335012 rtf=0.2153 guest_free_after_run=356008368
+piper_session_closed=pass guest_free_released=429917024
+synthesis_seconds=5.235001
+audio_submit_wall_seconds=43.796196 guest_free=432683328
+ahi_playback=0 bytes=172032
+playback_seconds=3.923895
+ahi_closed=pass
+spoken_workspace_removed=1
+capture_attempt=2 guest_free=433959344
+ahi_capture_rate=16000 start=0
+vad_endpoint=71.295162 vad_hangover_seconds=0.179930 sample=29760
+ahi_stop=0 interrupted=0 blocks=94 dropped=0 invalid=0 after_stop=0
+capture_closed=pass
+samples=27840 frames=174 feature_bytes=55680 frontend_us=5000
+guest_free_before=429392512 guest_free_with_features=428475008
+guest_free_before=427691440
+setup_wall_seconds=2.165003 guest_free_loaded=331638160
+inference_wall_seconds=0.179999
+native_transcript=homem o nome onde eu moro
+feature_frames=174 allocated_score_frames=42 valid_score_frames=42 short_buffer_atomic=pass library=pass
+stt_session_closed=1 guest_free_released=427599280
+stt_wall_seconds=3.464690 guest_free=433508528
+capture_workspace_removed=1
+submitted_context_begin
+<|im_start|>system
+Você é o assistente. A mensagem do usuário é uma transcrição. Responda diretamente em português brasileiro. Não repita a pergunta. Na dúvida, peça uma confirmação breve.<|im_end|>
+<|im_start|>user
+meu nome é helena e mal em recife<|im_end|>
+<|im_start|>assistant
+Olá Helena! É um prazer conhecer você. Como posso ajudar você hoje?<|im_end|>
+<|im_start|>user
+homem o nome onde eu moro<|im_end|>
+<|im_start|>assistant
+
+submitted_context_end
+generation_guest_free=433715376
+generation_submitted
+reply=Olá Helena! Você mora em Recife, no estado de Pernambuco, Brasil. Como posso te ajudar hoje?
+history_turns=1
+generated_tokens=29 request_wall_seconds=31.570058
+binding=RAM:voice-000000004179ce20/reply-1.in tokens=29
+binding=RAM:voice-000000004179ce20/reply-2.in tokens=137
+binding=RAM:voice-000000004179ce20/reply-3.in tokens=63
+sentences=3 unknown_codepoints=0
+phonemize_seconds=0.380001
+guest_free_before=429672368
+setup_wall_seconds=4.325004 guest_free_loaded=355768240
+pcm=RAM:voice-000000004179ce20/audio tokens=29 scale=1.00 samples=16896 inference_wall_seconds=0.165001 rtf=0.2153 guest_free_after_run=355729904
+pcm=RAM:voice-000000004179ce20/audio tokens=137 scale=1.00 samples=64000 inference_wall_seconds=0.595000 rtf=0.2050 guest_free_after_run=355597808
+pcm=RAM:voice-000000004179ce20/audio tokens=63 scale=1.00 samples=29184 inference_wall_seconds=0.280001 rtf=0.2116 guest_free_after_run=355537392
+piper_session_closed=pass guest_free_released=429446064
+synthesis_seconds=5.389999
+audio_submit_wall_seconds=37.350565 guest_free=432212384
+ahi_playback=0 bytes=220160
+playback_seconds=5.004522
+ahi_closed=pass
+spoken_workspace_removed=1
+spoken_turn_limit=complete
+dialogue_handles_released
+dialogue_closed=pass guest_free_released=1065815856
+spoken_semantic_recall=pass
+live_infrastructure=pass
+PASS hosted-x86_64 automatic-dialogue

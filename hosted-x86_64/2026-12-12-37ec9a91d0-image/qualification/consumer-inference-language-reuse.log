@@ -1,0 +1,23 @@
+python3 build_support/driver.py hosted-x86_64-language
+Up to date: hosted-x86_64 language
+Artifacts: /home/jaime/aros-inference/.inference-build/hosted-x86_64/language
+python3 tests/hosted.py language-reuse
+Native test evidence: /home/jaime/aros-inference/.inference-build/work/checks/language-reuse-j220a3d4
+Guest kernel SHA-256: 8e76fe85608f499966496d43ce699b38c297526069135f8beea43871628c8596
+first seconds=10.400 tokens=624,3953,16351,284,16351,359,1035,2378,30,378,3102,314,597,1343,327,624
+extended_reused seconds=5.690 tokens=260,3102,506,4248,33059,28,527,314,253,33059,2837,411,260,2938,281,216
+extended_fresh seconds=13.295 tokens=260,3102,506,4248,33059,28,527,314,253,33059,2837,411,260,2938,281,216
+E4 REUSE EQUALS FRESH
+cancelled_status=7
+after_cancel seconds=12.660 tokens=260,3102,506,4248,33059,28,527,314,253,33059,2837,411,260,2938,281,216
+E4 REUSE AFTER CANCEL EQUALS FRESH
+E4 REUSE PASS
+first seconds=10.400 tokens=624,3953,16351,284,16351,359,1035,2378,30,378,3102,314,597,1343,327,624
+extended_reused seconds=5.690 tokens=260,3102,506,4248,33059,28,527,314,253,33059,2837,411,260,2938,281,216
+extended_fresh seconds=13.295 tokens=260,3102,506,4248,33059,28,527,314,253,33059,2837,411,260,2938,281,216
+E4 REUSE EQUALS FRESH
+cancelled_status=7
+after_cancel seconds=12.660 tokens=260,3102,506,4248,33059,28,527,314,253,33059,2837,411,260,2938,281,216
+E4 REUSE AFTER CANCEL EQUALS FRESH
+E4 REUSE PASS
+PASS hosted-x86_64 language-reuse

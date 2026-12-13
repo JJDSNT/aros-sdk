@@ -1,6 +1,6 @@
 # hosted x86_64 pair: AROS 37ec9a91d0, GCC 10.5.0
 
-Candidate for `current` (integrated pair). The directory name keeps the `-image` suffix of the earlier convention because its artifacts embed this path; it is not an image-only pair.
+Candidate for `current` (integrated pair); qualification complete 2026-12-13, awaiting the user's approval for promotion. The directory name keeps the `-image` suffix of the earlier convention because its artifacts embed this path; it is not an image-only pair.
 
 - AROS source: `37ec9a91d0019d6b86d0e383377b3b87d8c6763e` (upstream master, 2026-12-12).
 - Toolchain: GCC 10.5.0 and binutils 2.32, the upstream default for x86_64, with the tree's crosstools patches; built once by the AROS build that produced `guest/`. Identity and hashes: `pair.json`.
@@ -23,7 +23,7 @@ Expected benefits: consumers drop the kernel and AHI overlays; one environment f
 | Image boots | `qualification/boot.log` | pass, Xvfb |
 | Applications, C and C++ contracts | `qualification/qualified-pair.json`, `applications-*.txt` (aros-matter `tests/sdk-cxx/check-pair.py`) | pass, 2026-12-13: constructor bounds 264/264, join and destruction, cross-function unwind and RAII |
 | Artifact coherence | `qualification/applications.sha256`, `pair.json` | recorded |
-| Consumer regressions | `qualification/consumers.txt` | in progress |
+| Consumer regressions | `qualification/consumers.txt`, `consumer-*.log` | pass, 2026-12-13, no overrides: aros-inference full matrix (16 steps: build and smoke, STT, TTS, scalar and AVX2 language, admission and KV reuse, text, pt-BR, spoken, stop, live, automatic dialogue, worker control); aros-kitt class, pixel check and demo |
 
 Promotion to `current` needs the user's explicit approval. Absolute paths are embedded: keep this directory in place.
 

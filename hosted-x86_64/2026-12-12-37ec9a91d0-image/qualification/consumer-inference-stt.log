@@ -1,0 +1,278 @@
+python3 build_support/driver.py hosted-x86_64-jvscribe-ort
+2026-12-13 00:49:56,772 build [DEBUG] - Command line arguments:
+  --build_dir /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros --config MinSizeRel --cmake_generator Ninja --minimal_build --disable_ml_ops --disable_contrib_ops --enable_reduced_operator_type_support --include_ops_by_config /home/jaime/aros-inference/ports/onnxruntime/jvscribe.config --skip_tests --skip_submodule_sync --update --cmake_extra_defines onnxruntime_BUILD_UNIT_TESTS=OFF ONNX_CUSTOM_PROTOC_EXECUTABLE=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/protoc/bin/protoc CMAKE_FIND_USE_PACKAGE_REGISTRY=OFF CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF FETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER CMAKE_DISABLE_FIND_PACKAGE_Eigen3=ON onnxruntime_USE_PREINSTALLED_EIGEN=ON eigen_SOURCE_PATH=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/eigen FETCHCONTENT_SOURCE_DIR_ABSEIL_CPP=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/abseil FETCHCONTENT_SOURCE_DIR_GOOGLE_NSYNC=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/google_nsync-src CMAKE_TOOLCHAIN_FILE=/home/jaime/aros-inference/ports/onnxruntime/aros-x86_64.cmake CMAKE_SYSROOT=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/guest/Developer CMAKE_C_COMPILER=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/bin/x86_64-aros-gcc CMAKE_CXX_COMPILER=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/bin/x86_64-aros-g++ AROS_ORT_PROBE_CMAKE=/home/jaime/aros-inference/ports/onnxruntime/aros-probe.cmake AROS_ORT_PROBE_DIR=/home/jaime/aros-inference/tests/voice AROS_ORT_PROFILE=jvscribe FLATBUFFERS_BUILD_FLATC=OFF
+2026-12-13 00:49:56,780 build [INFO] - Build started
+2026-12-13 00:49:57,003 build [INFO] - Generating CMake build tree
+2026-12-13 00:49:57,003 build [INFO] - /usr/bin/cmake /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/cmake -Donnxruntime_RUN_ONNX_TESTS=OFF -Donnxruntime_GENERATE_TEST_REPORTS=ON -DPython_EXECUTABLE=/usr/bin/python3 -DPYTHON_EXECUTABLE=/usr/bin/python3 -Donnxruntime_USE_VCPKG=OFF -Donnxruntime_USE_MIMALLOC=OFF -Donnxruntime_ENABLE_PYTHON=OFF -Donnxruntime_BUILD_CSHARP=OFF -Donnxruntime_BUILD_JAVA=OFF -Donnxruntime_BUILD_NODEJS=OFF -Donnxruntime_BUILD_OBJC=OFF -Donnxruntime_BUILD_SHARED_LIB=OFF -Donnxruntime_BUILD_APPLE_FRAMEWORK=OFF -Donnxruntime_USE_DNNL=OFF -Donnxruntime_USE_NNAPI_BUILTIN=OFF -Donnxruntime_USE_VSINPU=OFF -Donnxruntime_USE_RKNPU=OFF -Donnxruntime_USE_LLVM=OFF -Donnxruntime_ENABLE_MICROSOFT_INTERNAL=OFF -Donnxruntime_USE_VITISAI=OFF -Donnxruntime_USE_TENSORRT=OFF -Donnxruntime_USE_TENSORRT_BUILTIN_PARSER=ON -Donnxruntime_USE_TVM=OFF -Donnxruntime_TVM_CUDA_RUNTIME=OFF -Donnxruntime_TVM_USE_HASH=OFF -Donnxruntime_USE_MIGRAPHX=OFF -Donnxruntime_DISABLE_CONTRIB_OPS=ON -Donnxruntime_DISABLE_ML_OPS=ON -Donnxruntime_DISABLE_RTTI=ON -Donnxruntime_DISABLE_EXCEPTIONS=OFF -Donnxruntime_MINIMAL_BUILD=ON -Donnxruntime_EXTENDED_MINIMAL_BUILD=OFF -Donnxruntime_MINIMAL_BUILD_CUSTOM_OPS=OFF -Donnxruntime_REDUCED_OPS_BUILD=ON -Donnxruntime_USE_DML=OFF -Donnxruntime_USE_WINML=OFF -Donnxruntime_BUILD_MS_EXPERIMENTAL_OPS=OFF -Donnxruntime_USE_TELEMETRY=OFF -Donnxruntime_ENABLE_LTO=OFF -Donnxruntime_USE_ACL=OFF -Donnxruntime_USE_ARMNN=OFF -Donnxruntime_ARMNN_RELU_USE_CPU=ON -Donnxruntime_ARMNN_BN_USE_CPU=ON -Donnxruntime_USE_JSEP=OFF -Donnxruntime_USE_WEBGPU=OFF -Donnxruntime_ENABLE_NVTX_PROFILE=OFF -Donnxruntime_ENABLE_TRAINING=OFF -Donnxruntime_ENABLE_TRAINING_OPS=OFF -Donnxruntime_ENABLE_TRAINING_APIS=OFF -Donnxruntime_ENABLE_CPU_FP16_OPS=OFF -Donnxruntime_USE_NCCL=OFF -Donnxruntime_BUILD_BENCHMARKS=OFF -Donnxruntime_USE_ROCM=OFF -Donnxruntime_GCOV_COVERAGE=OFF -Donnxruntime_USE_MPI=OFF -Donnxruntime_ENABLE_MEMORY_PROFILE=OFF -Donnxruntime_ENABLE_CUDA_LINE_NUMBER_INFO=OFF -Donnxruntime_USE_CUDA_NHWC_OPS=OFF -Donnxruntime_BUILD_WEBASSEMBLY_STATIC_LIB=OFF -Donnxruntime_ENABLE_WEBASSEMBLY_EXCEPTION_CATCHING=ON -Donnxruntime_ENABLE_WEBASSEMBLY_API_EXCEPTION_CATCHING=OFF -Donnxruntime_ENABLE_WEBASSEMBLY_EXCEPTION_THROWING=ON -Donnxruntime_WEBASSEMBLY_RUN_TESTS_IN_BROWSER=OFF -Donnxruntime_ENABLE_WEBASSEMBLY_THREADS=OFF -Donnxruntime_ENABLE_WEBASSEMBLY_DEBUG_INFO=OFF -Donnxruntime_ENABLE_WEBASSEMBLY_PROFILING=OFF -Donnxruntime_ENABLE_LAZY_TENSOR=OFF -Donnxruntime_ENABLE_EXTERNAL_CUSTOM_OP_SCHEMAS=OFF -Donnxruntime_ENABLE_CUDA_PROFILING=OFF -Donnxruntime_ENABLE_ROCM_PROFILING=OFF -Donnxruntime_USE_XNNPACK=OFF -Donnxruntime_USE_WEBNN=OFF -Donnxruntime_USE_CANN=OFF -Donnxruntime_USE_TRITON_KERNEL=OFF -Donnxruntime_DISABLE_FLOAT8_TYPES=OFF -Donnxruntime_DISABLE_SPARSE_TENSORS=OFF -Donnxruntime_DISABLE_OPTIONAL_TYPE=OFF -Donnxruntime_BUILD_UNIT_TESTS=OFF -DONNX_CUSTOM_PROTOC_EXECUTABLE=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/protoc/bin/protoc -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER -DCMAKE_DISABLE_FIND_PACKAGE_Eigen3=ON -Donnxruntime_USE_PREINSTALLED_EIGEN=ON -Deigen_SOURCE_PATH=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/eigen -DFETCHCONTENT_SOURCE_DIR_ABSEIL_CPP=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/abseil -DFETCHCONTENT_SOURCE_DIR_GOOGLE_NSYNC=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/google_nsync-src -DCMAKE_TOOLCHAIN_FILE=/home/jaime/aros-inference/ports/onnxruntime/aros-x86_64.cmake -DCMAKE_SYSROOT=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/guest/Developer -DCMAKE_C_COMPILER=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/bin/x86_64-aros-gcc -DCMAKE_CXX_COMPILER=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/bin/x86_64-aros-g++ -DAROS_ORT_PROBE_CMAKE=/home/jaime/aros-inference/ports/onnxruntime/aros-probe.cmake -DAROS_ORT_PROBE_DIR=/home/jaime/aros-inference/tests/voice -DAROS_ORT_PROFILE=jvscribe -DFLATBUFFERS_BUILD_FLATC=OFF -DCMAKE_TLS_VERIFY=ON -DFETCHCONTENT_QUIET=OFF -G Ninja -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_PREFIX_PATH=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/installed
+CMake Deprecation Warning at CMakeLists.txt:15 (cmake_policy):
+  The OLD behavior for policy CMP0104 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+
+
+CMake Warning (dev) at CMakeLists.txt:64 (include):
+  Policy CMP0145 is not set: The Dart and FindDart modules are removed.  Run
+  "cmake --help-policy CMP0145" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /usr/share/cmake-3.28/Modules/Dart.cmake:47 (message):
+  Policy CMP0145 is not set: The Dart and FindDart modules are removed.  Run
+  "cmake --help-policy CMP0145" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  CMakeLists.txt:64 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at /usr/share/cmake-3.28/Modules/Dart.cmake:57 (find_package):
+  Policy CMP0144 is not set: find_package uses upper-case <PACKAGENAME>_ROOT
+  variables.  Run "cmake --help-policy CMP0144" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  CMake variable DART_ROOT is set to:
+
+    DART_ROOT-NOTFOUND
+
+  For compatibility, find_package is ignoring the variable, but code in a
+  .cmake module might still use it.
+Call Stack (most recent call first):
+  CMakeLists.txt:64 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+Building ONNX Runtime for x86_64 CPU ARCH
+Patch found: /usr/bin/patch
+Doing crosscompiling
+-- Loading Dependencies URLs ...
+-- Loading Dependencies ...
+-- Abseil source dir:/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/abseil
+-- Populating re2
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/re2-subbuild
+ninja: no work to do.
+CMake Deprecation Warning at /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/google_nsync-src/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Populating utf8_range
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/utf8_range-subbuild
+ninja: no work to do.
+-- Populating protobuf
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/protobuf-subbuild
+ninja: no work to do.
+-- 
+-- 3.21.12.0
+-- Populating date
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/date-subbuild
+ninja: no work to do.
+-- Populating mp11
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/mp11-subbuild
+ninja: no work to do.
+-- Populating nlohmann_json
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/nlohmann_json-subbuild
+ninja: no work to do.
+CMake Deprecation Warning at /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/nlohmann_json-src/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Using the single-header code from /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/nlohmann_json-src/single_include/
+-- Populating pytorch_cpuinfo
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/pytorch_cpuinfo-subbuild
+ninja: no work to do.
+CMake Warning at /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/pytorch_cpuinfo-src/CMakeLists.txt:113 (MESSAGE):
+  Target operating system "Generic" is not supported in cpuinfo.  cpuinfo
+  will compile, but cpuinfo_initialize() will always fail.
+
+
+-- Populating pytorch_clog
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/pytorch_clog-subbuild
+ninja: no work to do.
+CMake Deprecation Warning at /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/pytorch_clog-src/deps/clog/CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- Populating gsl
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/gsl-subbuild
+ninja: no work to do.
+-- Populating safeint
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/safeint-subbuild
+ninja: no work to do.
+-- Populating flatbuffers
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/flatbuffers-subbuild
+ninja: no work to do.
+-- Proceeding with version: 23.5.26.0
+-- CMAKE_CXX_FLAGS: -Wa,-mrelax-relocations=no -ffunction-sections -fdata-sections -Wno-restrict  -DCPUINFO_SUPPORTED
+-- Populating onnx
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/onnx-subbuild
+ninja: no work to do.
+-- Finished fetching external dependencies
+NVCC_ERROR = 
+NVCC_OUT = No such file or directory
+CMake Warning at CMakeLists.txt:1644 (message):
+  MPI and NCCL are disabled because build is on Windows or USE_NCCL is set to
+  OFF.
+
+
+-- CMAKE_CXX_COMPILER_ID: GNU
+-- CMAKE_CXX_COMPILER_VERSION: 10.5.0
+-- Using -mavx2 -mfma flags
+File '/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/cpu_execution_provider.cc' substituted with reduced op version '/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/op_reduction.generated/onnxruntime/core/providers/cpu/cpu_execution_provider.cc'.
+File '/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/op_kernel_type_control_overrides.inc' substituted with reduced op version '/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/op_reduction.generated/onnxruntime/core/providers/op_kernel_type_control_overrides.inc'.
+-- Configuring done (4.7s)
+-- Generating done (0.5s)
+-- Build files have been written to: /home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel
+2026-12-13 00:50:03,276 build [INFO] - Build complete
+Namespace(build_dir='/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros', config=['MinSizeRel'], update=True, build=False, clean=False, parallel=1, nvcc_threads=-1, test=False, skip_tests=True, compile_no_warning_as_error=False, enable_nvtx_profile=False, enable_memory_profile=False, enable_training=False, enable_training_apis=False, enable_training_ops=False, enable_nccl=False, mpi_home=None, nccl_home=None, use_mpi=False, enable_onnx_tests=False, path_to_protoc_exe=None, fuzz_testing=False, enable_symbolic_shape_infer_tests=False, gen_doc=None, gen_api_doc=False, use_cuda=False, cuda_version=None, cuda_home=None, cudnn_home=None, enable_cuda_line_info=False, enable_cuda_nhwc_ops=False, enable_pybind=False, build_wheel=False, wheel_name_suffix=None, skip_keras_test=False, build_csharp=False, build_nuget=False, msbuild_extra_options=None, build_java=False, build_nodejs=False, build_objc=False, build_shared_lib=False, build_apple_framework=False, cmake_extra_defines=[['onnxruntime_BUILD_UNIT_TESTS=OFF', 'ONNX_CUSTOM_PROTOC_EXECUTABLE=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/protoc/bin/protoc', 'CMAKE_FIND_USE_PACKAGE_REGISTRY=OFF', 'CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF', 'FETCHCONTENT_TRY_FIND_PACKAGE_MODE=NEVER', 'CMAKE_DISABLE_FIND_PACKAGE_Eigen3=ON', 'onnxruntime_USE_PREINSTALLED_EIGEN=ON', 'eigen_SOURCE_PATH=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/eigen', 'FETCHCONTENT_SOURCE_DIR_ABSEIL_CPP=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/abseil', 'FETCHCONTENT_SOURCE_DIR_GOOGLE_NSYNC=/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/MinSizeRel/_deps/google_nsync-src', 'CMAKE_TOOLCHAIN_FILE=/home/jaime/aros-inference/ports/onnxruntime/aros-x86_64.cmake', 'CMAKE_SYSROOT=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/guest/Developer', 'CMAKE_C_COMPILER=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/bin/x86_64-aros-gcc', 'CMAKE_CXX_COMPILER=/home/jaime/aros-sdk/hosted-x86_64/2026-12-12-37ec9a91d0-image/bin/x86_64-aros-g++', 'AROS_ORT_PROBE_CMAKE=/home/jaime/aros-inference/ports/onnxruntime/aros-probe.cmake', 'AROS_ORT_PROBE_DIR=/home/jaime/aros-inference/tests/voice', 'AROS_ORT_PROFILE=jvscribe', 'FLATBUFFERS_BUILD_FLATC=OFF']], target=None, x86=False, rv64=False, arm=False, arm64=False, arm64ec=False, buildasx=False, riscv_toolchain_root='', riscv_qemu_path='', msvc_toolset=None, windows_sdk_version=None, android=False, android_abi='arm64-v8a', android_api=27, android_sdk_path='', android_ndk_path='', android_cpp_shared=False, android_run_emulator=False, use_gdk=False, gdk_edition='.', gdk_platform='Scarlett', ios=False, visionos=False, macos=None, apple_sysroot='', ios_toolchain_file='', visionos_toolchain_file='', xcode_code_signing_team_id='', xcode_code_signing_identity='', cmake_generator='Ninja', osx_arch='x86_64', apple_deploy_target=None, enable_address_sanitizer=False, use_binskim_compliant_compile_flags=False, disable_memleak_checker=False, use_vcpkg=False, build_wasm=False, build_wasm_static_lib=False, emsdk_version='3.1.59', enable_wasm_simd=False, enable_wasm_threads=False, disable_wasm_exception_catching=False, enable_wasm_api_exception_catching=False, enable_wasm_exception_throwing_override=True, wasm_run_tests_in_browser=False, enable_wasm_profiling=False, enable_wasm_debug_info=False, wasm_malloc=None, emscripten_settings=None, use_extensions=False, extensions_overridden_path=None, cmake_path='cmake', ctest_path='ctest', skip_submodule_sync=True, use_mimalloc=False, use_dnnl=False, dnnl_gpu_runtime='', dnnl_opencl_root='', use_openvino=None, dnnl_aarch64_runtime='', dnnl_acl_root='', use_coreml=False, use_webnn=False, use_snpe=False, snpe_root=None, use_nnapi=False, use_vsinpu=False, nnapi_min_api=None, use_jsep=False, use_webgpu=False, use_qnn=False, qnn_home=None, use_rknpu=False, use_preinstalled_eigen=False, eigen_path=None, enable_msinternal=False, llvm_path=None, use_vitisai=False, use_tvm=False, tvm_cuda_runtime=False, use_tvm_hash=False, use_tensorrt=False, use_tensorrt_builtin_parser=True, use_tensorrt_oss_parser=False, tensorrt_home=None, test_all_timeout='10800', use_migraphx=False, migraphx_home=None, use_full_protobuf=False, llvm_config='', skip_onnx_tests=False, skip_winml_tests=False, skip_nodejs_tests=False, enable_msvc_static_runtime=False, use_dml=False, dml_path='', use_winml=False, winml_root_namespace_override=None, dml_external_project=False, use_telemetry=False, enable_wcos=False, enable_lto=False, enable_transformers_tool_test=False, use_acl=False, acl_home=None, acl_libs=None, use_armnn=False, armnn_relu=False, armnn_bn=False, armnn_home=None, armnn_libs=None, build_micro_benchmarks=False, minimal_build=[], include_ops_by_config='/home/jaime/aros-inference/ports/onnxruntime/jvscribe.config', enable_reduced_operator_type_support=True, disable_contrib_ops=True, disable_ml_ops=True, disable_rtti=False, disable_types=[], disable_exceptions=False, rocm_version=None, use_rocm=False, rocm_home=None, code_coverage=False, enable_lazy_tensor=False, ms_experimental=False, enable_external_custom_op_schemas=False, external_graph_transformer_path=None, enable_cuda_profiling=False, use_cann=False, cann_home=None, enable_rocm_profiling=False, use_xnnpack=False, use_avx512=False, use_azure=False, use_cache=False, use_triton_kernel=False, use_lock_free_queue=False, allow_running_as_root=False)
+[0/2] Re-checking globbed directories...
+[1/30] Building CXX object CMakeFiles/onnx.dir/_deps/onnx-src/onnx/defs/data_type_utils.cc.obj
+[2/30] Linking CXX static library libonnx.a
+[3/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/generator/range.cc.obj
+[4/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/generator/constant_of_shape.cc.obj
+[5/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/op_reduction.generated/onnxruntime/core/providers/cpu/cpu_execution_provider.cc.obj
+[6/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/generator/random.cc.obj
+[7/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/math/clip.cc.obj
+[8/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/math/sign.cc.obj
+[9/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/nn/pool.cc.obj
+[10/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/nn/shrink.cc.obj
+[11/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/sequence/sequence_ops.cc.obj
+[12/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/concat.cc.obj
+[13/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/affine_grid.cc.obj
+[14/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/cast_op.cc.obj
+[15/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/eye_like.cc.obj
+[16/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/gather.cc.obj
+[17/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/grid_sample.cc.obj
+[18/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/isinf.cc.obj
+[19/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/pad.cc.obj
+[20/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/reverse_sequence.cc.obj
+[21/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/scatter.cc.obj
+[22/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/scatter_nd.cc.obj
+[23/30] Building C object CMakeFiles/ort-native-probe.dir/home/jaime/aros-inference/tests/voice/jvscribe_ort_probe.c.obj
+[24/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/slice.cc.obj
+[25/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/math/element_wise_ops.cc.obj
+[26/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/split.cc.obj
+[27/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/unique.cc.obj
+[28/30] Building CXX object CMakeFiles/onnxruntime_providers.dir/home/jaime/aros-inference/.inference-build/work/ort-runtime-042f028700cad2e8d600/aros/source/onnxruntime/onnxruntime/core/providers/cpu/tensor/transpose.cc.obj
+[29/30] Linking CXX static library libonnxruntime_providers.a
+[30/30] Linking CXX executable ort-native-probe
+16660656 bytes ort-native-probe
+Artifacts: /home/jaime/aros-inference/.inference-build/hosted-x86_64/jvscribe-ort
+python3 build_support/driver.py hosted-x86_64-stt
+libgcc/unwind-dw2.c: OK
+libgcc/gthr-single.h: OK
+libgcc/config/no-unwind.h: OK
+libgcc/unwind-dw2-fde.h: OK
+Artifacts: /home/jaime/aros-inference/.inference-build/hosted-x86_64/stt
+python3 build_support/driver.py hosted-x86_64-jvscribe-frontend
+Up to date: hosted-x86_64 jvscribe-frontend
+Artifacts: /home/jaime/aros-inference/.inference-build/hosted-x86_64/jvscribe-frontend
+python3 tests/hosted.py stt
+Native test evidence: /home/jaime/aros-inference/.inference-build/work/checks/stt-6cb2faft
+Using CPython 3.11.15
+Creating virtual environment at: .inference-build/work/checks/stt-6cb2faft/venv
+Activate with: source .inference-build/work/checks/stt-6cb2faft/venv/bin/activate
+Using Python 3.11.15 environment at: .inference-build/work/checks/stt-6cb2faft/venv
+Resolved 12 packages in 258ms
+Installed 12 packages in 2.75s
+ + coloredlogs==15.0.1
+ + flatbuffers==25.12.19
+ + humanfriendly==10.1
+ + kaldi-native-fbank==1.22.3
+ + mpmath==1.3.0
+ + numpy==2.2.6
+ + onnx==1.17.0
+ + onnxruntime==1.22.1
+ + packaging==26.4
+ + piper-tts==1.3.0
+ + protobuf==7.36.2
+ + sympy==1.14.0
+2026-12-13 00:52:59,078 ort_format_model.utils [INFO] - Created config in /home/jaime/aros-inference/.inference-build/work/checks/stt-6cb2faft/jvscribe.required_operators_and_types.basic.config
+Converting models with optimization style 'Fixed' and level 'basic'
+Converting optimized ONNX model /home/jaime/aros-inference/.inference-build/downloads/test-fixtures/jvscribe.onnx to ORT format model /home/jaime/aros-inference/.inference-build/work/checks/stt-6cb2faft/jvscribe.basic.ort
+Converted 1/1 models successfully.
+Generating config file from ORT format models with optimization style 'Fixed' and level 'basic'
+ort_package_sha256=9b3a4acbf96b7ac78b2c5005a0defd869c4c692255a7224ca57644df40e3ff35
+pt_BR-faber-medium.onnx_sha256=858555e3a064209c57088fe6bd70c4c3dc54d03eaa00c45d5ecaf43a33f95aa7
+pt_BR-faber-medium.onnx.json_sha256=7e694de195ae3fc36dd732c445eb04fb49b649854893cb5506b978f0d50a1d6f
+piper=1.3.0 ort=1.22.1 numpy=2.2.6
+sample_rate=22050 setup_seconds=2.286932
+phrase=1 ids=[31] samples=20736 first_audio_seconds=0.217015 rtf=0.230811 pcm_sha256=3fd6e2bab8cbf27dd70aeb1104da37155af390cb1f893cd255b94f02d532688c
+exact_repeat=passed
+phrase=2 ids=[141] samples=70656 first_audio_seconds=0.679746 rtf=0.212250 pcm_sha256=dfee9556eebf7bea970d28d84725eae059eadc9d614cd0886189205405a7e0be
+phrase=3 ids=[79, 105] samples=88576 first_audio_seconds=0.455494 rtf=0.251677 pcm_sha256=bbe588ee6675f3f1233a3bc7ca2f2c54b81ac93369b1b753fe1708e8568202ff
+fixed_phoneme_shape=[31] samples_at_scales_0.5_and_2=12032,37376
+process_peak_rss_kib=208108
+Guest kernel SHA-256: 8e76fe85608f499966496d43ce699b38c297526069135f8beea43871628c8596
+Guest kernel SHA-256: 8e76fe85608f499966496d43ce699b38c297526069135f8beea43871628c8596
+Graph probe: 43944 bytes
+samples=15047 frames=94 feature_bytes=30080 frontend_us=0
+guest_free_before=530266384 guest_free_with_features=529434320
+guest_free_before=528540208
+setup_wall_seconds=15.139948 guest_free_loaded=418485840
+inference_wall_seconds=0.100001
+native_transcript=olá mundo
+feature_frames=94 allocated_score_frames=22 valid_score_frames=22 short_buffer_atomic=pass library=pass
+library_expunged=pass guest_free_released=526934448
+guest_free_before=528540208
+setup_wall_seconds=15.139948 guest_free_loaded=418485840
+inference_wall_seconds=0.100001
+native_transcript=olá mundo
+feature_frames=94 allocated_score_frames=22 valid_score_frames=22 short_buffer_atomic=pass library=pass
+library_expunged=pass guest_free_released=526934448
+sample=a reference=native_features feature_max_abs=4.196167e-05 score_max_abs=7.6293945e-06 argmax_mismatches=0 transcript='olá mundo' linux_setup_wall_seconds=2.251594 linux_setup_cpu_seconds=2.283127 linux_inference_wall_seconds=0.080771 linux_inference_cpu_seconds=0.082130 linux_peak_rss_kib=191352
+sample=a reference=linux_features feature_max_abs=4.196167e-05 score_max_abs=1.4224211 argmax_mismatches=0 transcript='olá mundo' linux_setup_wall_seconds=2.251594 linux_setup_cpu_seconds=2.283127 linux_inference_wall_seconds=0.078983 linux_inference_cpu_seconds=0.080312 linux_peak_rss_kib=191352
+samples=51270 frames=320 feature_bytes=102400 frontend_us=9997
+guest_free_before=530266384 guest_free_with_features=529290960
+guest_free_before=528540208
+setup_wall_seconds=15.339993 guest_free_loaded=418416208
+inference_wall_seconds=0.350001
+native_transcript=a voz do arus pode ser usada por diferentes aplicações
+feature_frames=320 allocated_score_frames=78 valid_score_frames=78 short_buffer_atomic=pass library=pass
+library_expunged=pass guest_free_released=526795184
+guest_free_before=528540208
+setup_wall_seconds=15.339993 guest_free_loaded=418416208
+inference_wall_seconds=0.350001
+native_transcript=a voz do arus pode ser usada por diferentes aplicações
+feature_frames=320 allocated_score_frames=78 valid_score_frames=78 short_buffer_atomic=pass library=pass
+library_expunged=pass guest_free_released=526795184
+sample=b reference=native_features feature_max_abs=0.00029277802 score_max_abs=0.8259201 argmax_mismatches=0 transcript='a voz do arus pode ser usada por diferentes aplicações' linux_setup_wall_seconds=1.969716 linux_setup_cpu_seconds=2.002437 linux_inference_wall_seconds=0.255317 linux_inference_cpu_seconds=0.259583 linux_peak_rss_kib=217224
+sample=b reference=linux_features feature_max_abs=0.00029277802 score_max_abs=0.90709686 argmax_mismatches=0 transcript='a voz do arus pode ser usada por diferentes aplicações' linux_setup_wall_seconds=1.969716 linux_setup_cpu_seconds=2.002437 linux_inference_wall_seconds=0.258446 linux_inference_cpu_seconds=0.262785 linux_peak_rss_kib=217480
+PASS hosted-x86_64 stt
