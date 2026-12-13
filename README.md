@@ -41,15 +41,15 @@ Principles: one shared infrastructure; immutable qualified pairs; read-only refe
 
 ## Pairs
 
-| Target | Pair | Role | State |
-|---|---|---|---|
-| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | `current` (since 2026-12-13) | AROS `37ec9a91d0`, GCC 10.5.0, binutils 2.32. Integrated qualification complete: AROS build, boot, C and C++ contracts, artifact coherence, consumer regressions |
-| hosted-x86_64 | `2026-12-10-gcc10.5` | legacy, removal proposed | Applications only: toolchain from AROS `79f9976d5b`, SDK and image from `cf305037ad`. Older layout (`gcc/` + `binutils/`) |
+This table lists, per target, only the `current` pair and any earlier pair not yet removed, with the technical reason it is kept. Candidates are tracked in their own qualification records (the candidate's README and `qualification/`, and the registry). Removed pairs live only in git history.
 
-Other targets have no qualified pair yet; hosted x86_64 is the operational priority. The suffix `-image` in the active pair's name comes from the earlier convention and is kept because its artifacts embed the path.
+| Target | Pair | Role | Notes |
+|---|---|---|---|
+| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | `current` | AROS `37ec9a91d0`, GCC 10.5.0, binutils 2.32. The `-image` suffix predates the naming convention and stays because the artifacts embed the path |
+
+Other targets have no pair yet; hosted x86_64 is the operational priority.
 
 ## Future initiatives
 
 - Toolchain modernization (GCC 16.2, binutils 2.47) and why upstream keeps GCC 10.5 for x86_64: registered, not started. See the [toolchain survey](notes/2026-12-13-toolchain-survey.md#future-initiative-toolchain-modernization-registered-2026-12-13-not-started).
 
-Before 2026-12-12 the regularization history lived in aros-matter (`AI_context/evidence/sdk-maintenance/`).

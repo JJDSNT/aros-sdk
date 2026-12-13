@@ -91,6 +91,17 @@ To migrate, reconfigure with the original options and the new pair, and rerun th
 
 ### Retention and removal of earlier pairs
 
-Removal follows from migration. An earlier pair is kept only while a concrete need exists: a consumer still on it (work in progress or a registered exception), a technical dependency, or a justified need to reproduce evidence with its binaries. Being a rollback target is not a reason on its own; it is a need only while the active consumers have not yet been verified on the new pair. When no need remains, remove the pair's binaries and regenerable intermediates and record the removal in the registry. Git keeps the README, `pair.json`, recipes, revisions, hashes and evidence, from which the pair can be rebuilt if ever needed.
+Removal follows from migration. An earlier pair is kept only while a concrete need exists: a consumer still on it (work in progress or a registered exception), a technical dependency, or a justified need to reproduce evidence with its binaries. Being a rollback target is not a reason on its own; it is a need only while the active consumers have not yet been verified on the new pair. When no need remains, dispose of the pair completely:
+
+1. Check its dependencies a last time: consumers, configurations, links, open files, registered exceptions.
+2. Make sure git holds its README, `pair.json`, wrappers, recipes, hashes and evidence.
+3. Remove the directory, binaries and regenerable intermediates included, and remove its tracked files with `git rm` in the same commit.
+4. Remove its rows and notices from the README and the registry.
+
+Git history keeps everything needed to know what the pair was and to rebuild it; the current documentation describes only what exists.
+
+### What the current documentation shows
+
+The README lists, per target, only the `current` pair and the earlier pairs not yet removed, each with the technical reason it is kept. Candidates in preparation or qualification are tracked in their own records (their README and `qualification/`, and the registry while they occupy resources). The registry lists only workspaces and resources that exist. Nothing deactivated accumulates in the current documents.
 
 Inventory and regularization state up to 2026-12-12: `/home/jaime/aros-matter/AI_context/evidence/sdk-maintenance/README.md`. The C++ control that rejected the incompatible pair behind this policy is `/home/jaime/aros-matter/tests/sdk-cxx/`.

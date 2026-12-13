@@ -1,3 +1,0 @@
-before exception chain
-value=17 destruction-and-catch-order=LMCR
-cross-function unwind, rethrow and RAII passed

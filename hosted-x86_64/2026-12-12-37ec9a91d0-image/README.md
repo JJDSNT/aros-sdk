@@ -25,7 +25,7 @@ Expected benefits: consumers drop the kernel and AHI overlays; one environment f
 | Artifact coherence | `qualification/applications.sha256`, `pair.json` | recorded |
 | Consumer regressions | `qualification/consumers.txt`, `consumer-*.log` | pass, 2026-12-13, no overrides: aros-inference full matrix (16 steps: build and smoke, STT, TTS, scalar and AVX2 language, admission and KV reuse, text, pt-BR, spoken, stop, live, automatic dialogue, worker control); aros-kitt class, pixel check and demo |
 
-Previous pair, kept for rollback: `2026-12-10-gcc10.5`. Absolute paths are embedded: keep this directory in place.
+Absolute paths are embedded: keep this directory in place.
 
 Configure an AROS build with:
 
