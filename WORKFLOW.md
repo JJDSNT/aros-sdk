@@ -44,6 +44,14 @@ Both agents edit the same working copy of this repository, so registry edits mus
 - **When done:** return the base worktree to master. Updating master is `git pull` plus an incremental `make`.
 - **A separate worktree and build are justified only** for simultaneous work on the same target by the same agent. Register them, and delete them when the work is merged.
 
+## Storage (policy section 6)
+
+- Run `~/aros-sdk/tools/disk-check.sh <project build dir>` before every build and test run, and stop if it fails.
+- Test guests are overlays: the pair's `guest/`, the stage and the models are read-only lower layers; the run writes only to its own upper layer. Never `cp -a` a guest or a model per run.
+- A run keeps its logs, its upper layer and a manifest of its lower layers. The composed view goes away when the run ends. Keep a full guest only with `--keep-guest`, for 7 days.
+- Anything a `clean` target removes is disposable. Before deleting, check only that nothing is uncommitted or unpushed in the repositories involved.
+- To find what grew, use sizes or `find -cmin`, not `-mmin`: copies keep the source's mtime.
+
 ## Before rebase, commit or push: check where you are
 
 Every git operation that rewrites history or publishes (`rebase`, `commit`, `commit --amend`, `reset`, `push`) runs only after confirming three things. If an earlier step failed, the steps that depend on it do not run.

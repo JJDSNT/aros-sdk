@@ -105,3 +105,18 @@ Git history keeps everything needed to know what the pair was and to rebuild it;
 The README lists, per target, only the `current` pair and the earlier pairs not yet removed, each with the technical reason it is kept. Candidates in preparation or qualification are tracked in their own records (their README and `qualification/`, and the registry while they occupy resources). The registry lists only workspaces and resources that exist. Nothing deactivated accumulates in the current documents.
 
 Inventory and regularization state up to 2026-12-12: `/home/jaime/aros-matter/AI_context/evidence/sdk-maintenance/README.md`. The C++ control that rejected the incompatible pair behind this policy is `/home/jaime/aros-matter/tests/sdk-cxx/`.
+
+## 6. Storage
+
+Applies to every project, agent and target. Storage is a shared host resource: one project's growth stops every other project and makes WSL unstable.
+
+**Why (2026-12-13):** every aros-inference check copied a whole guest (the 524 MB reference image plus a model of up to 1.1 GB) into `work/checks/<run>/guest/` and never removed it. 250 runs held 277 GiB, and with stale builds the WSL disk ran out. The Windows volume holding the WSL disk (`ext4.vhdx`, not sparse, so it never shrinks) filled up too. Searching by modification time did not find it, because copies keep the source's mtime; use `ctime` (`find -cmin`) or sizes.
+
+1. **Build directories are disposable.** Anything a `clean` target removes may be deleted at any time. What must survive goes into git or into a directory that no clean target touches; a committed document never cites a file inside a build directory as evidence.
+2. **Shared inputs are never copied per run.** Reference images (`<pair>/guest/`), built stages and models are read-only layers shared by all runs. A run's guest is a composed view: the read-only lower layers plus a writable upper layer of its own, with overlayfs in a user mount namespace (`unshare -rm`, then `mount -t overlay`; no root needed). Each run has its own upper layer and nothing it writes reaches a lower layer, so runs stay independent. The lower layers are immutable while the run lasts: pairs never change, and stages and models are keyed by content. Where overlay is unavailable, fall back to a full copy and say so in the run's log. Never hard-link shared files into a guest: a guest that writes in place would change the shared inode.
+3. **Models live once.** One read-only store per machine, keyed by SHA-256. Guests reach models through a lower layer, never through a copy.
+4. **A run keeps only what it produced.** That is its logs, the harness outputs, its upper layer (exactly what the guest wrote) and a manifest naming each lower layer (pair, stage key, model SHA-256). This is enough to recompose the guest exactly. The composed view is unmounted when the run ends, pass or fail.
+5. **A full guest is kept only on request** (`--keep-guest`, for diagnosis). The run's log records this, and the guest expires after 7 days unless the user extends it.
+6. **Content-keyed builds are garbage-collected.** A tool that publishes a new key removes unpublished keys of the same profile, keeping the published one and its predecessor.
+7. **Preventive checks.** Before a build or a test run, `tools/disk-check.sh` must pass. It refuses below 50 GiB free on the WSL filesystem or below 20 GiB free on the Windows volume holding the WSL disk. Each project's build directory has a budget (default 50 GiB): exceeding it fails the run at its start instead of growing silently.
+8. **Host.** Keep the WSL disk sparse (`wsl --manage <distro> --set-sparse true`) so that space freed in Linux returns to Windows. Without it, freed space can be reused inside WSL but is never given back to the Windows volume.
