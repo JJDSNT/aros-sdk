@@ -29,3 +29,13 @@ Owner clarification (2026-12-14): each consuming project adapts to and
 qualifies against evolving Agents interfaces during its own next
 development iteration. This note is information, not a follow-up or a
 blocker for any project.
+
+## Later change: SE1 A4.4 (accepted 2026-12-14)
+
+aros-agents `main` (`3748b19`, accepted with SE1 at `310199b`) appends
+`AgentCogSize` (33) and `AgentCogConsume` (34); in the D4 build the MCP
+vectors move to 35–40. Versions: v2 2.1, v3 3.2, v4 4.2.
+`AgentAsyncLimits`, `AgentCognitiveResult` and `AgentCognitiveAccounting`
+changed layout. Agents-owned D4 clients were rebuilt and requalified;
+aros-inference E5 and aros-pestinha were not rebuilt or run and adapt in
+their own next iteration. Information only, not a follow-up or blocker.
