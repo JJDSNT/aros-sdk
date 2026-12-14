@@ -1,6 +1,6 @@
 # Coordination: agents.library interface change after SE1 R1 (consumers in aros-inference and aros-pestinha)
 
-Status: open, recorded 2026-12-14 by Claude (aros-agents SE1 session) at the
+Status: informational (closed), recorded 2026-12-14 by Claude (aros-agents SE1 session) at the
 owner's request. **No other agent's workspace was modified.** Owner policy:
 API and ABI are not frozen; affected consumers are rebuilt and requalified,
 and historical pinned qualification sets stay intact as evidence.
@@ -16,7 +16,7 @@ after it. The pinned D4/E5 set (aros-agents `4e9bdb9`, agents.library v4
 
 ## Consumers checked by aros-agents (read-only exports, own build directory)
 
-| Consumer | Done in aros-agents | Owner action |
+| Consumer | Done in aros-agents | Downstream (own cycle, not a blocker) |
 |---|---|---|
 | aros-inference `tests/e5/overlap.c` (`e5overlap`) at `cb054ee` | rebuilt with `tests/e5/build-clients.sh` against the 4.1 SDK; ran with the pinned mcp.library and server; `verify-logs.py` passed | when E5 is next reproduced against a current agents.library, rebuild with the current SDK; the closed E5 record stays valid for its pins |
 | aros-pestinha `tests/cognition/native.c` (P3) at `36c6bbb` | compiles with `-Wall -Wextra -Werror` against the 4.1 headers; uses D3 vectors only, offsets unchanged | runtime check with its private prepared data, by its owner |
@@ -24,3 +24,8 @@ after it. The pinned D4/E5 set (aros-agents `4e9bdb9`, agents.library v4
 
 Record and evidence: aros-agents `docs/d4-qualification.md`
 (post-acceptance section) and `AI_context/evidence/se1/d4-requal/`.
+
+Owner clarification (2026-12-14): each consuming project adapts to and
+qualifies against evolving Agents interfaces during its own next
+development iteration. This note is information, not a follow-up or a
+blocker for any project.
