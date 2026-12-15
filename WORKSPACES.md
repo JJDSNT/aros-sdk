@@ -2,7 +2,7 @@
 
 Registry for **the whole machine**: every AROS repository and directory, not only one project. Rules, including how to edit this file without overlapping another agent: [WORKFLOW.md](WORKFLOW.md). Update it **before** creating, switching branches, building, testing or deleting. Owner: `claude`, `codex` or `user`. A directory missing from this list has no known owner: do not use or delete it without asking the user.
 
-Updated: 2026-12-15 (Claude), aros-websockets W0 accepted; worktree idle.
+Updated: 2026-12-15 (Claude), aros-websockets W1 started.
 
 ## Central pairs (read-only once qualified)
 
@@ -27,7 +27,7 @@ Updated: 2026-12-15 (Claude), aros-websockets W0 accepted; worktree idle.
 | codex | `~/AROS-*-codex`, `~/aros-build-*-codex` (and the `*-cache-*` links) | mDNS/DNS-SD, UDP6 | Codex or the user decides |
 | claude | `~/aros-inference-e2-claude` (own `.inference-build/`, downloads hard-linked from `~/aros-inference`) | Passarela Express E2: model query in inference.library, branch `e2-model-query` from `main`; then branch `issue-0029-crt-context` (from `e2-model-query`): inference.library's own C runtime context (ISSUE-0029) | the branch is merged or dropped by the user |
 | claude | `~/aros-inference-storage-claude` (no build of its own; checks use the storage-free overlay guests) | ISSUE-0030: test guests as overlays of the shared read-only image and models, removal of superseded work directories, free-space checks (POLICY section 6); branch `issue-0030-test-storage` from `origin/main` | the branch is merged or dropped by the user |
-| claude | `~/aros-websockets-w0-claude` (worktree of `~/aros-websockets`; upstream sources and builds in its ignored `.work/`, hosted-x86_64 `current` pair) | aros-websockets W0/W1 (ISSUE-0001): libwebsockets port; W0 accepted for hosted x86_64 and merged into `main` (`f3c976f`, 2026-12-15), m68k pending; idle until the owner authorizes W1, which and will branch from `main` here; guests are overlays in `.work/runs/` | the port work is handed over or dropped by the user |
+| claude | `~/aros-websockets-w0-claude` (worktree of `~/aros-websockets`; upstream sources and builds in its ignored `.work/`, hosted-x86_64 `current` pair) | aros-websockets W0/W1 (ISSUE-0001): libwebsockets port; W0 accepted (hosted x86_64, m68k pending); **W1 in progress** (authorized 2026-12-15) on branch `w1-static-sdk` from `main`, merged step by step; next task branches and will branch from `main` here; guests are overlays in `.work/runs/` | the port work is handed over or dropped by the user |
 | claude | `~/aros-inference-passarela-claude`, `~/aros-sapience-passarela-claude` | documentation-only worktrees on branch `passarela-rename` (from `main`): references to ModelHub renamed to Passarela | the branches are merged or dropped by the user |
 | codex | /home/jaime/aros-modelhub/.express-work/passarela (build in .passarela-build/) | Passarela Express II E4–E7, follows Passarela main; temporary codex/e7-resident-qualification branch preserves the unqualified test checkpoint; hosted x86_64 current pair | when Express II qualification is finished |
 
