@@ -27,6 +27,7 @@ Updated: 2026-12-15 (Claude), aros-websockets W0 accepted; worktree idle.
 | claude | `~/aros-inference-storage-claude` (no build of its own; checks use the storage-free overlay guests) | ISSUE-0030: test guests as overlays of the shared read-only image and models, removal of superseded work directories, free-space checks (POLICY section 6); branch `issue-0030-test-storage` from `origin/main` | the branch is merged or dropped by the user |
 | claude | `~/aros-websockets-w0-claude` (worktree of `~/aros-websockets`; upstream sources and builds in its ignored `.work/`, hosted-x86_64 `current` pair) | aros-websockets W0/W1 (ISSUE-0001): libwebsockets port; W0 accepted for hosted x86_64 and merged into `main` (`f3c976f`, 2026-12-15), m68k pending; idle until the owner authorizes W1, which and will branch from `main` here; guests are overlays in `.work/runs/` | the port work is handed over or dropped by the user |
 | claude | `~/aros-inference-passarela-claude`, `~/aros-sapience-passarela-claude` | documentation-only worktrees on branch `passarela-rename` (from `main`): references to ModelHub renamed to Passarela | the branches are merged or dropped by the user |
+| codex |  (build in ) | Passarela Express II E4–E7, branch  from ; hosted x86_64 current pair | when Express II work is merged or dropped |
 
 ## Host resources in use
 
