@@ -29,6 +29,8 @@ Updated: 2026-12-15 (Claude), aros-websockets W0 accepted; worktree idle.
 | claude | `~/aros-inference-passarela-claude`, `~/aros-sapience-passarela-claude` | documentation-only worktrees on branch `passarela-rename` (from `main`): references to ModelHub renamed to Passarela | the branches are merged or dropped by the user |
 | codex | /tmp/aros-passarela-express-codex (build in .passarela-build/) | Passarela Express II E4–E7, branch codex/express-ii-e4-e7 from 9c3d5ca; hosted x86_64 current pair | when Express II work is merged or dropped |
 
+| codex | /tmp/aros-inference-express-codex (build in .inference-build/) | Express II E5–E7 contract synchronization and native integration; branch codex/passarela-express-ii from b381995; hosted x86_64 current pair | when the convergence work is merged or dropped |
+
 ## Host resources in use
 
 | Resource | Owner | Since | For |
