@@ -17,6 +17,8 @@ Updated: 2026-12-15 (Claude), aros-websockets W0 accepted; worktree idle.
 | claude | linux-x86_64 | `~/AROS-sdk-37ec9a9` | `~/aros-build-sdk-37ec9a9` | detached at `upstream/master` `ac8f8469ba`; published: #2665 `ahi-alsa-volume-query` (`c4dd3a4afc`), #1848 `exec-mungwall-alignment` (`0ccc817328`), #2732 `review/netmidid-find` (`11fab5638f`), #2717 `review/arostcp-rx-recovery` (`43d3df28d0`), #2731 `review/arostcp-reass-bound` (`725b87b1a4`), #2709 `dd4396e386`; old #2717 tip kept locally as `review/arostcp-rx-recovery-v1` | Claude's working base (it produced the active pair); module targets only |
 | claude | (task worktree, no build of its own) | `~/AROS-b90` | - | `review/intuition-monitor-pointer` (#2437, `2869646a0c`: Kal's 2026-12-13 review, release after MonitorListSem, rebased on `ac8f8469ba`, 50.30; built and tested in `~/aros-build-sdk-37ec9a9`) | Claude's per the user (2026-12-13); was unregistered |
 
+| codex | linux-x86_64 | ~/AROS-base-linux-x86_64-codex | ~/aros-build-base-linux-x86_64-codex | codex/hosted-overlay-open | BUG-0002 platform validation from active pair revision 37ec9a91d0 |
+
 ## Temporary worktrees and builds
 
 | Owner | Path | Work | Remove when |
