@@ -52,6 +52,14 @@ Both agents edit the same working copy of this repository, so registry edits mus
 - Anything a `clean` target removes is disposable. Before deleting, check only that nothing is uncommitted or unpushed in the repositories involved.
 - To find what grew, use sizes or `find -cmin`, not `-mmin`: copies keep the source's mtime.
 
+## Persistent workspace and recovery
+
+- Never use `/tmp`, `/var/tmp` or other volatile directories as the sole storage for source changes, patches, test scripts, diagnostic logs, qualification evidence or artifacts needed to resume work. Temporary directories are fine for disposable, reproducible intermediates.
+- Keep recoverable work in agent-owned, registered persistent workspaces. Store evidence and non-regenerable files outside directories removed by clean targets, following [POLICY.md](POLICY.md#6-storage).
+- Commit and push meaningful checkpoints to the appropriate project branches regularly, especially before quota exhaustion, session interruption or environment restart. Preserve experimental work separately from qualified mainline changes.
+- Record the current state, successful and failed experiments, reproduction commands, relevant revisions, outstanding tasks and the next step in the project's operational tracker. Recovery must not depend on conversation history or temporary files.
+- Keep large generated artifacts and useful build caches in persistent local storage within the storage budget; record their paths, identities and rebuild recipes rather than committing binaries unnecessarily.
+
 ## Before rebase, commit or push: check where you are
 
 Every git operation that rewrites history or publishes (`rebase`, `commit`, `commit --amend`, `reset`, `push`) runs only after confirming three things. If an earlier step failed, the steps that depend on it do not run.
