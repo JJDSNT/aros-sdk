@@ -44,6 +44,10 @@ Both agents edit the same working copy of this repository, so registry edits mus
 - **When done:** return the base worktree to master. Updating master is `git pull` plus an incremental `make`.
 - **A separate worktree and build are justified only** for simultaneous work on the same target by the same agent. Register them, and delete them when the work is merged.
 
+## Reusing an already-built pair on remote hosts
+
+Follow [DISTRIBUTION.md](DISTRIBUTION.md) and [policy section 8](POLICY.md#8-distribution-of-already-built-qualified-pairs). Resolve/pin the exact approved pair and release manifest before starting a job. Restore verified assets (optionally using an exact-key local cache), preserve the required installation path, and validate the compiler/SDK/guest combination. Make the reference read-only, and use a registered isolated worktree and build plus a separate writable run layer. A cache miss must lead to the durable release asset, not an automatic full SDK/toolchain rebuild. Missing or incompatible assets are reported; rebuilding or promoting a new pair remains a separate decision under the existing policy. No remote binary is published or treated as qualified until the distribution gates have been met.
+
 ## Storage (policy section 6)
 
 - Run `~/aros-sdk/tools/disk-check.sh <project build dir>` before every build and test run, and stop if it fails.
