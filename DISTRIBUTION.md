@@ -1,6 +1,6 @@
 # Distribution of qualified AROS SDK pairs
 
-Status (2026-12-18): direction accepted; packaging, first binary release and remote restore qualification pending.
+Status (2026-12-18): direction accepted; initial packaging, verification, draft publication and restore tooling implemented and tested against synthetic Linux fixtures. First binary release and remote native qualification remain pending.
 
 ## Objective
 
@@ -55,7 +55,7 @@ Verify checksums before extraction. Validate archive entries and symlinks agains
 4. Restore the archives to an isolated test host in the correct installation layout; verify hashes and run the remote smoke tests below. Candidate assets may be transferred privately or staged in a draft release for qualification; draft access must not be confused with publicly qualified availability.
 5. Present evidence and asset identity, then publish the approved immutable release with the binary archives, checksum and provenance. Do not overwrite published assets or reuse an identity for different bytes. Use a new packaging revision if needed; keep expected checksums pinned in versioned release metadata.
 
-A release publish workflow can accept a qualified export (manual dispatch or an explicit local packaging/upload command, e.g. GitHub CLI), but it **must not run a full AROS/GCC build** simply because packages are missing. The source of the first release is the existing workstation pair, not a fresh CI build.
+The local publication command stages an existing verified export as a draft via GitHub CLI, with explicit redistribution review. It does not publish automatically. The publication path **must not run a full AROS/GCC build** simply because packages are missing. The source of the first release is the existing workstation pair, not a fresh CI build.
 
 ### 2. Restore many times (Linux hosted CI or remote developer)
 
@@ -67,18 +67,66 @@ A release publish workflow can accept a qualified export (manual dispatch or an 
 
 ### 3. Remote smoke/qualification job
 
-A proposed GitHub Actions job in this repository (manual entry point first, later callable/reusable after qualification) should download/verify/restore the pair, check tool and ABI identity, then build and run a small C and C++ application against `guest/Developer`, boot the hosted guest with an isolated writable layer and record test results. It should upload logs and manifest as CI evidence, not rely on expiring CI artifacts for the binary distribution itself. Pin the actual runner OS/architecture and host dependency versions once verified. Do not grant publication credentials to ordinary consumer test jobs. Allow consuming projects to pin/use the release without rebuilding it or depending on one another.
+The initial [GitHub Actions workflow](.github/workflows/sdk-distribution.yml) runs fixture tests on relevant changes. Its manual restore job pins the release tag, pair and reviewed manifest hash, downloads/verifies/restores the pair at its recorded prefix on an isolated Ubuntu 24.04 runner, and attempts C/C++ compile/link smoke tests against `guest/Developer`. The workflow is read-only and does not build the SDK. Actual hosted boot and execution using an isolated writable layer remain a subsequent native qualification step. It should upload logs and manifest as CI evidence, not rely on expiring CI artifacts for the binary distribution itself. Pin the actual runner OS/architecture and host dependency versions once verified. Do not grant publication credentials to ordinary consumer test jobs. Allow consuming projects to pin/use the release without rebuilding it or depending on one another.
 
 The packaging/publishing and restore/test entry points are intentionally separated: only the former can publish the already-built binaries; the latter consumes, verifies and tests them. A later on-demand build workflow for genuinely new pairs is a separate initiative subject to the ordinary approval and qualification rules, not required for the first release.
+
+## Implemented local commands (Linux x86-64, Python 3.11+ and GitHub CLI for remote operations)
+
+The scripts are small entry points to one shared Python implementation, `tools/sdk_distribution.py`. The first export expects the existing hosted-x86_64 pair format (including the required hashed compiler/runtime/image artifacts). No binary is fetched or rebuilt when packaging.
+
+On the workstation after the qualified pair becomes accessible again, use a separate registered packaging workspace (set `export_dir` to its canonical path; the parent must already exist):
+
+```sh
+cd ~/aros-sdk
+pair=$(realpath hosted-x86_64/current)
+./tools/disk-check.sh
+# Set this to a new, non-existent directory outside the immutable pair.
+export_dir="$HOME/aros-sdk-exports/$(basename "$pair")-r1"
+./tools/pack-sdk.sh --pair "$pair" --output "$export_dir"
+# Keep this digest through an independent trusted channel / review record.
+pin=$(sha256sum "$export_dir/manifest.json" | cut -d' ' -f1)
+./tools/verify-sdk.sh --bundle "$export_dir" --manifest-sha256 "$pin"
+./tools/publish-sdk.sh --bundle "$export_dir" --manifest-sha256 "$pin"
+```
+
+The last command is a dry run. After reviewing the actual archive contents, provenance, licenses, secret exclusions and digest, an authorized operator can stage a draft release with:
+
+```sh
+./tools/publish-sdk.sh --bundle "$export_dir" --manifest-sha256 "$pin" \
+    --upload-draft --reviewed-redistribution
+```
+
+No overwrite/clobber is requested; an existing release must be inspected rather than reused. The metadata commit is inferred from the local git checkout or explicitly supplied with `--metadata-revision <full-sha>` (an operator provenance assertion, not a proof of clean git state). Ensure the tracked pair metadata is clean and current before export. The source pair is not mutated. The archive supports regular files, directories and links that resolve inside the pair, including absolute links inside the exact recorded prefix; reject special files, escaping/dangling/ambiguous links, unsafe modes and different paths rather than silently rewriting them. Hardlinked file contents are archived separately as ordinary files. Extracted reference payload permissions are preserved; immutability remains an operational contract (use a read-only lower layer, never boot it in place).
+
+To qualify on an independent Linux host with the exact prefix prepared, use a separately obtained and reviewed digest. A draft may require an authorized GitHub session; alternatively transfer the candidate export privately for the restore check.
+
+```sh
+# On an independent host, the required parent must already be prepared.
+./tools/restore-sdk.sh --release "$release_tag" --manifest-sha256 "$pin" \
+    --download-dir "$registered_workspace" --destination "$required_prefix"
+# Alternatively: replace --release and --download-dir with --bundle "$export_dir".
+# For a local retained bundle:
+./tools/verify-sdk.sh --bundle "$export_dir" --manifest-sha256 "$pin" \
+    --installed "$required_prefix"
+```
+
+The restore tool rejects a different canonical prefix, an existing destination, a mismatched manifest/archive/file hash, invalid members and an incompatible Linux/glibc packaging-host baseline. The observed packaging glibc version is a conservative lower bound, not a proven minimal ABI. It verifies the exact payload, not dynamic library availability or execution. It has no rebuild fallback and does not create/change `current`. Archive SHA-256 pins authenticate nothing by themselves unless the manifest digest was obtained independently from a trusted review record.
+
+Only after the candidate restore and native smoke/qualification evidence is accepted and the user approves publication should an authorized operator publish the draft (e.g. `gh release edit "$release_tag" --repo JJDSNT/aros-sdk --draft=false`). Record its manifest digest with the pair. Ordinary CI jobs have read-only permissions and cannot publish.
+
+### Local test evidence (2026-12-18)
+
+`python3 tests/test_sdk_distribution.py` passed **15 synthetic tests** on Linux x86-64 / Python 3.12.16. Tests include round-trip packaging, verification and exact-prefix restoration; relative/internal absolute symlinks; corruption of manifest/archive/payload; archive traversal, mismatched symlink and symlink-parent refusal; qualified hash drift; no overwrite or relocation; simulated GitHub release download and dry-run/explicit draft upload (fake `gh`, no network writes). Workflow YAML was parsed and shell entry points passed syntax validation. These are fixture-level tests only: no real AROS SDK pair was available, no packages were uploaded, no Actions job was executed by this session, and no target binary was built or booted.
 
 ## Acceptance and delivery roadmap
 
 | Gate | Deliverable | Status |
 |---|---|---|
 | D0 | Direction, initial target and independent distribution contract recorded in SDK policy/workflow; no binary payload yet | Documented |
-| D1 | Implement reusable pack/export tooling; verify payload consistency, manifest/checksums, license/source provenance, sanitized layout and required host/prefix | Open |
+| D1 | Implement reusable pack/export tooling; verify payload consistency, manifest/checksums, license/source provenance, sanitized layout and required host/prefix | Initial tooling and synthetic fixture tests passed; real payload/provenance review pending |
 | D2 | Export the physically available, qualified hosted-x86_64 pair, create candidate release assets from existing binaries (no rebuild) | Blocked on access to the already-built pair |
-| D3 | Implement restore tooling and run on an independent Linux host/CI: fresh download and cache-hit verification, fail-closed checksum/ABI/path checks, compiler/SDK/smoke build and hosted boot plus native execution | Open |
+| D3 | Implement restore tooling and run on an independent Linux host/CI: fresh download (optional exact-key cache later), fail-closed checksum/ABI/path checks, compiler/SDK/smoke build and hosted boot plus native execution | Initial tooling + manual compile/link workflow implemented; real SDK restore, cache acceleration and native runtime pending |
 | D4 | Publish verified versioned release and durable manifest, document consumer workflow; demonstrate two independent restore/test runs without rebuilding toolchain or SDK; preserve source and qualification evidence | Open |
 | D5 | Examine distributing other qualified targets and an explicitly approved new-pair build workflow, only when needed | Deferred |
 
