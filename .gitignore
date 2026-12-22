@@ -1,5 +1,12 @@
-# Versioned here: the policy, the workflow, the registry, each pair's README,
+# Versioned here: the recipe. The policy, the workflow, each pair's README,
 # wrappers and qualification text. The payloads (binaries, images) are not.
+
+# state of one installation (README, "Recipe and installation")
+/WORKSPACES.md
+/WORKSPACES.md.bak
+/.WORKSPACES.*
+/local/
+
 /*/*/crosstools/
 /*/*/gcc/
 /*/*/binutils/

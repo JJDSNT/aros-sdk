@@ -1,20 +1,19 @@
 # Agent workflow (Claude and Codex)
 
-Applies to every agent (Claude, Codex) and to **all AROS work on this machine**: the AROS tree and its worktrees (`~/AROS*`), builds (`~/aros-build-*`), the central pairs (`~/aros-sdk`), hosted images and the AROS-related repositories (aros-matter, aros-midihub, aros-mcp, aros-websockets, aros-inference, aros-agents, aros-kitt, aros-pestinha, aros-bluzing and the others). The agents' global instructions (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) and each repository's `AGENTS.md` point here instead of copying these rules. Goals: never redo large builds without need, and never let one agent's work contaminate another's. The environment itself follows the [policy](POLICY.md).
+Applies to every agent (Claude, Codex) and to **all AROS work on the machine**: the AROS tree and its worktrees (`~/AROS*`), builds (`~/aros-build-*`), the central pairs (`~/aros-sdk`), hosted images and the AROS-related repositories (aros-matter, aros-midihub, aros-mcp, aros-websockets, aros-inference, aros-agents, aros-kitt, aros-pestinha, aros-bluzing and the others). The agents' global instructions (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`) and each repository's `AGENTS.md` point here instead of copying these rules. Goals: never redo large builds without need, and never let one agent's work contaminate another's. The environment itself follows the [policy](POLICY.md).
 
 ## Workspace registry
 
-[`WORKSPACES.md`](WORKSPACES.md) lists each worktree, build, image and shared host resource, with its owner and use. **Read and update it before creating, switching branches, building, testing or deleting.** A directory that is not in the registry has no known owner: do not use or delete it; ask the user.
+`WORKSPACES.md` lists each worktree, build, image and shared host resource of this installation, with its owner and use. **Read and update it before creating, switching branches, building, testing or deleting.** A directory that is not in the registry has no known owner: do not use or delete it; ask the user.
 
-Both agents edit the same working copy of this repository, so registry edits must not overlap:
+It is local state: git ignores it and it is never committed or published. `tools/init-workspaces.sh` creates it from [WORKSPACES.example.md](WORKSPACES.example.md) and never changes an existing one.
 
-- Start only if `git -C ~/aros-sdk status --short WORKSPACES.md` is empty. A modified registry means another agent is mid-edit: wait, or ask the user.
-- Edit and commit in one step, under a lock, and never leave a registry edit uncommitted:
+All agents edit the same file, so registry edits must not overlap. Edit only under the lock, in one step, from the file's content at that moment. The previous version stays in `WORKSPACES.md.bak`:
 
-  ```
-  flock ~/aros-sdk/.git/workspaces.lock sh -c '<edit WORKSPACES.md> &&
-      git -C ~/aros-sdk commit -q -m "WORKSPACES: <what>" WORKSPACES.md'
-  ```
+```
+flock ~/aros-sdk/.git/workspaces.lock sh -c 'cd ~/aros-sdk &&
+    cp -p WORKSPACES.md WORKSPACES.md.bak && <edit WORKSPACES.md>'
+```
 
 ## Coexistence rules
 
@@ -100,7 +99,7 @@ cd <worktree> && bash ~/aros-sdk/tools/precodacy.sh <base> HEAD
 
 ## When something does not exist yet
 
-Follow the order. Each step starts only after the previous one exists and is recorded in [WORKSPACES.md](WORKSPACES.md).
+Follow the order. Each step starts only after the previous one exists and is recorded in the registry. If there is no registry, run `tools/init-workspaces.sh` first.
 
 ### 1. A target has no qualified pair, or a new pair is due
 
@@ -117,7 +116,7 @@ Follow the order. Each step starts only after the previous one exists and is rec
    **Do not** pass `--with-aros-toolchain=yes` to this build: it assumes an installed toolchain and fails at the feature probe ("C compiler cannot create executables").
 3. Copy the clean image and the Developer SDK to `<pair>/guest/` (the read-only reference image), and add the `bin/` wrappers that bind the compiler to `guest/Developer`.
 4. Qualify in the definitive directory against every criterion of the integrated qualification in the [policy](POLICY.md): AROS build, boot, applications with the C and C++ contracts, artifact coherence, and representative consumer regressions. Write `pair.json` and keep the evidence in `<pair>/qualification/`.
-5. Present the results and ask the user for approval. Only then promote `current` atomically, commit in `~/aros-sdk`, update the pairs table in the [README](README.md) and the registry, and add a notice for consumers in the registry. When the active consumers have been verified on the new pair and no other need remains, dispose of the earlier pair as the [policy](POLICY.md#retention-and-removal-of-earlier-pairs) says: the directory, its tracked files (`git rm`) and its rows in the README and the registry, in one commit.
+5. Present the results and ask the user for approval. Only then promote `current` atomically, commit in `~/aros-sdk`, update the pairs table in the [README](README.md), and update the local registry with a notice for consumers. When the active consumers have been verified on the new pair and no other need remains, dispose of the earlier pair as the [policy](POLICY.md#retention-and-removal-of-earlier-pairs) says: the directory, its tracked files (`git rm`) and its rows in the README, in one commit, and its rows in the local registry.
 6. The build that produced the pair becomes the agent's base build for the target (step 2 below). Do not delete it while it is the base.
 
 ### 2. The agent has no base worktree and build for the target
@@ -135,7 +134,7 @@ mkdir ~/aros-build-base-<target>-<agent> && cd ~/aros-build-base-<target>-<agent
 make -j<n>
 ```
 
-This is the base's only full build, and it does not rebuild the toolchain. Register the worktree and the build in [WORKSPACES.md](WORKSPACES.md).
+This is the base's only full build, and it does not rebuild the toolchain. Register the worktree and the build.
 
 ### 3. An AROS repository does not follow this workflow yet
 
@@ -151,4 +150,4 @@ Tests use a copy of `<pair>/guest/`. A pair without `guest/` is not integrated a
 
 ## When a piece of work is finished
 
-Keep the evidence and what is needed to reproduce the work in the project's repository (its `AI_context/`); a central pair's evidence stays in the pair (`qualification/`). When the PR is merged or closed, remove the local branch and the work's temporary directories, and remove their rows from the registry: it lists only what exists, and git history keeps the rest. Cleanup plan in progress: `/home/jaime/aros-matter/AI_context/research/2026-12-12-disk-audit-lean-workflow.md`.
+Keep the evidence and what is needed to reproduce the work in the project's repository (its `AI_context/`); a central pair's evidence stays in the pair (`qualification/`). When the PR is merged or closed, remove the local branch and the work's temporary directories, and remove their rows from the registry: it lists only what exists.

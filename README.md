@@ -1,6 +1,6 @@
 # aros-sdk: shared AROS engineering infrastructure
 
-`~/aros-sdk` is the central AROS engineering infrastructure of this workstation. Every AROS project, developer and agent (Claude, Codex) on this machine builds and tests against it. It is project-agnostic: no consumer project defines its rules, and no rule here makes a consumer mandatory.
+aros-sdk is a recipe for building, qualifying and operating a shared AROS development environment, reproducibly. Installed in `~/aros-sdk`, it is the one environment that every AROS project, developer and agent (Claude, Codex) on a machine builds and tests against. It is project-agnostic: no consumer project defines its rules, and no rule here makes a consumer mandatory.
 
 It is responsible for:
 
@@ -9,15 +9,36 @@ It is responsible for:
 - governing shared workspaces and host resources, so that agents can work side by side safely;
 - keeping processing and storage lean: incremental builds, no duplicate environments, responsible cleanup.
 
-This git repository versions text only: policy, workflow, the registry, each pair's README and metadata, wrappers and qualification evidence. Binaries and images stay out of git (`.gitignore`). The project will distribute already-built, qualified pairs through its own GitHub Releases so remote environments can restore them without rebuilding the SDK.
+## Recipe and installation
+
+This separation is an architectural principle of the repository:
+
+- **The recipe is versioned and public:** policy, workflow, tools, each pair's README and metadata, wrappers and qualification evidence.
+- **The state of an installation is local and never committed:** the registry `WORKSPACES.md` (who uses what, work in progress, notices to local consumers) and `local/` (coordination notes). `.gitignore` excludes both.
+
+Binaries and images also stay out of git. The project will distribute already-built, qualified pairs through its own GitHub Releases so remote environments can restore them without rebuilding the SDK.
 
 | Document | Content |
 |---|---|
 | [POLICY.md](POLICY.md) | The environment: one active pair per target, update triggers, toolchain evolution, integrated qualification, promotion, migration and rollback |
 | [WORKFLOW.md](WORKFLOW.md) | How agents work: isolation, incremental builds, git safety, PR checks, creating what does not exist yet |
 | [DISTRIBUTION.md](DISTRIBUTION.md) | Plan for publishing, verifying and restoring already-built SDK pairs as reusable release assets; hosted-x86_64 first |
-| [WORKSPACES.md](WORKSPACES.md) | Who uses each worktree, build, image and host resource. **Read and update it before acting.** |
+| `WORKSPACES.md` (local) | Who uses each worktree, build, image and host resource. **Read and update it before acting.** Created from [WORKSPACES.example.md](WORKSPACES.example.md) by `tools/init-workspaces.sh` |
 | [notes/](notes/) | Surveys and evaluations that inform the policy, such as the [toolchain survey](notes/2026-12-13-toolchain-survey.md) |
+
+## New installation
+
+On a Linux host with the packages that AROS needs to build:
+
+```
+git clone https://github.com/JJDSNT/aros-sdk.git ~/aros-sdk
+~/aros-sdk/tools/init-workspaces.sh     # creates an empty WORKSPACES.md; never changes an existing one
+~/aros-sdk/tools/disk-check.sh
+git clone --recursive https://github.com/aros-development-team/AROS.git ~/AROS
+git -C ~/AROS remote rename origin upstream
+```
+
+A clone holds the records of the qualified pairs, not their binaries: `current` names the recommended pair, but its `crosstools/` and `guest/` are absent. No binary release has been published yet ([DISTRIBUTION.md](DISTRIBUTION.md)), so build your own pair as [WORKFLOW.md](WORKFLOW.md#1-a-target-has-no-qualified-pair-or-a-new-pair-is-due) describes. The AROS revision and configure options in the recommended pair's `pair.json` are a known good start; replace its absolute paths with yours. A pair built elsewhere is a new pair: its artifacts embed its own path, so its hashes differ and it needs its own qualification. Its records and your `current` then differ from this repository: keep them in a branch or fork of your own.
 
 ## Architecture
 
@@ -34,6 +55,8 @@ Each target has exactly **one active pair**, `current`. A pair is one integrated
       crosstools/              the toolchain, for configuring AROS builds
       guest/                   reference image and Developer SDK, read-only
       qualification/           evidence: logs, hashes, results
+  WORKSPACES.md                local: the registry of this installation
+  local/                       local: coordination notes
 ```
 
 Consumers rely only on the contract `bin/`, `crosstools/` and `guest/`. New pairs are named `YYYY-MM-DD-<AROS revision, 10 hex digits>-gcc<major.minor>`, for example `2026-12-20-7cb8a16db5-gcc10.5`: the name identifies the environment, not a use. Existing pairs keep their names, because their artifacts embed their paths.
@@ -42,7 +65,7 @@ Principles: one shared infrastructure; immutable qualified pairs; read-only refe
 
 ## Pairs
 
-This table lists, per target, only the `current` pair and any earlier pair not yet removed, with the technical reason it is kept. Candidates are tracked in their own qualification records (the candidate's README and `qualification/`, and the registry). Removed pairs live only in git history.
+This table lists, per target, only the `current` pair and any earlier pair not yet removed, with the technical reason it is kept. Candidates are tracked in their own qualification records (the candidate's README and `qualification/`). Removed pairs live only in git history.
 
 | Target | Pair | Role | Notes |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # AROS environment policy
 
-Applies to every target, project and agent on this workstation. How agents carry it out: [WORKFLOW.md](WORKFLOW.md).
+Applies to every target, project and agent of an installation. How agents carry it out: [WORKFLOW.md](WORKFLOW.md).
 
 ## 1. One active pair per target
 
@@ -75,7 +75,7 @@ Keep testing proportional to the changes that motivated the update. Each use kee
 1. **Approval.** Present the results; promote only with the user's explicit approval.
 2. **Atomic promotion.** Replace the link in one rename: `ln -s <pair> current.new && mv -T current.new current`. Never remove and recreate it.
 3. **Pinned paths.** A build or qualification resolves `current` once, when it is configured or started, and keeps the versioned path. A promotion therefore never changes a build in progress.
-4. **Consumers.** Inventory the consumers, generated configurations, links, scripts and dependencies of the previous pair, and notify them (a notice in the registry). Caches that depend on the toolchain are keyed on the pair's identity; a consumer whose keys do not cover the toolchain must clear them.
+4. **Consumers.** Inventory the consumers, generated configurations, links, scripts and dependencies of the previous pair, and notify them (a notice in the local registry). Caches that depend on the toolchain are keyed on the pair's identity; a consumer whose keys do not cover the toolchain must clear them.
 5. **Rollback.** If the new pair proves defective, point `current` back at the previous pair with the same atomic rename while it still exists, record why in the registry and in the defective pair's README, and notify consumers as for a promotion. If it no longer exists, fix forward with a new pair.
 
 ### Migration of consumers
@@ -96,15 +96,13 @@ Removal follows from migration. An earlier pair is kept only while a concrete ne
 1. Check its dependencies a last time: consumers, configurations, links, open files, registered exceptions.
 2. Make sure git holds its README, `pair.json`, wrappers, recipes, hashes and evidence.
 3. Remove the directory, binaries and regenerable intermediates included, and remove its tracked files with `git rm` in the same commit.
-4. Remove its rows and notices from the README and the registry.
+4. Remove its rows and notices from the README and the local registry.
 
 Git history keeps everything needed to know what the pair was and to rebuild it; the current documentation describes only what exists.
 
 ### What the current documentation shows
 
-The README lists, per target, only the `current` pair and the earlier pairs not yet removed, each with the technical reason it is kept. Candidates in preparation or qualification are tracked in their own records (their README and `qualification/`, and the registry while they occupy resources). The registry lists only workspaces and resources that exist. Nothing deactivated accumulates in the current documents.
-
-Inventory and regularization state up to 2026-12-12: `/home/jaime/aros-matter/AI_context/evidence/sdk-maintenance/README.md`. The C++ control that rejected the incompatible pair behind this policy is `/home/jaime/aros-matter/tests/sdk-cxx/`.
+The README lists, per target, only the `current` pair and the earlier pairs not yet removed, each with the technical reason it is kept. Candidates in preparation are local work: they are tracked in their own directory (README and `qualification/`) and in the registry, and their records are committed when the qualification is presented. The registry is local state, never committed, and lists only workspaces and resources that exist. Nothing deactivated accumulates in the current documents.
 
 ## 6. Storage
 

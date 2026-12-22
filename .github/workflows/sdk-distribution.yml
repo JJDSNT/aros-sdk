@@ -6,12 +6,20 @@ on:
       - 'tools/*-sdk.sh'
       - 'tools/sdk_distribution.py'
       - 'tests/test_sdk_distribution.py'
+      - 'tools/init-workspaces.sh'
+      - 'tests/test_init_workspaces.sh'
+      - 'WORKSPACES.example.md'
+      - '.gitignore'
       - '.github/workflows/sdk-distribution.yml'
   pull_request:
     paths:
       - 'tools/*-sdk.sh'
       - 'tools/sdk_distribution.py'
       - 'tests/test_sdk_distribution.py'
+      - 'tools/init-workspaces.sh'
+      - 'tests/test_init_workspaces.sh'
+      - 'WORKSPACES.example.md'
+      - '.gitignore'
       - '.github/workflows/sdk-distribution.yml'
   workflow_dispatch:
     inputs:
@@ -37,6 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tests/test_sdk_distribution.py
+      - run: sh tests/test_init_workspaces.sh
 
   restore-and-link:
     if: github.event_name == 'workflow_dispatch'
