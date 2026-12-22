@@ -140,7 +140,7 @@ Create or complete the `AGENTS.md` at the repository root with a paragraph that 
 
 > AROS toolchains, SDKs and working rules live in `~/aros-sdk` (own git repository). Follow `~/aros-sdk/POLICY.md` and `~/aros-sdk/WORKFLOW.md`; read and update `~/aros-sdk/WORKSPACES.md` before creating, switching, building in, testing with or deleting any AROS worktree, build, image or shared host resource. Work only in directories your agent owns.
 
-If the repository also has a `CLAUDE.md`, it imports `AGENTS.md` (`@AGENTS.md`). Project rules stay in the project's `AGENTS.md` but must not contradict this workflow. On a conflict, for example a local toolchain prefix or builds inside the repository, tell the user instead of choosing alone. The project's operational tracker lives in its own `AI_context/`.
+If the repository also has a `CLAUDE.md`, it imports `AGENTS.md` (`@AGENTS.md`). Project rules stay in the project's `AGENTS.md` but must not contradict this workflow. Replace older arrangements, such as a local toolchain prefix or full copies of the image, when the work resumes ([policy](POLICY.md#adoption-by-the-initiatives)). If a project rule conflicts for a reason of its own, tell the user instead of choosing alone. The project's operational tracker lives in its own `AI_context/`.
 
 ### 4. There is no reference image to test with
 

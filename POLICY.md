@@ -84,7 +84,7 @@ Building, qualifying, promoting and cleaning up are one operation. It ends when 
 
 ### Adoption by the initiatives
 
-Each initiative adopts the `current` in force when it is started or resumed, going straight to it however many pairs were promoted meanwhile. That is part of resuming the work, not of the promotion: a promotion triggers no builds, reconfigurations or migrations of consumers, and housekeeping does not wait for them.
+Each initiative adopts the `current` in force when it is started or resumed, going straight to it however many pairs were promoted meanwhile. An initiative from before this policy also brings its recipes, scripts, SDK references and use of images into line with it then, as far as the work needs; there is no parallel arrangement for older initiatives. That is part of resuming the work, not of the promotion: a promotion triggers no builds, reconfigurations or migrations of consumers, and housekeeping does not wait for them.
 
 A build resolves `current` once, when it is configured, and keeps the versioned path. To adopt another pair, build what is needed again with it, clear caches that are not keyed on the pair, and rerun the initiative's relevant checks. An overlay with system components must come from the AROS revision of the image it covers: rebuild it, or show that the two are compatible.
 
