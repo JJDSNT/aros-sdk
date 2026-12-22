@@ -1,0 +1,15 @@
+Consumer regressions on 2026-12-22-d02e9b6ff6-gcc10.5, 2026-12-22. No overrides.
+
+aros-inference a0983c6 (branch issue-0030-test-storage), full rebuild with this pair, BUILD_JOBS=3:
+  language            PASS
+  language-admission  PASS (6 boundary cases)
+  language-reuse      PASS
+  Run with INFERENCE_GUEST_COPY=1. In the default overlay mode, admission stalled in its first case and was
+  stopped; with full copies it passed. The probable cause is the host stall when a guest opens a large file in
+  an overlay's lower layer, also seen on this machine with the previous pair. This stall was not traced.
+  Build trees name only their own pair.
+
+aros-kitt 8c9941f: make check AROS_SDK=<this pair>: rc 0, kitt_demo=pass
+
+Not run here, but run for the previous pair: Inference smoke-all, STT, TTS, AVX2 variants, voice, spoken,
+live and automatic dialogue, dialogue stop, worker control.

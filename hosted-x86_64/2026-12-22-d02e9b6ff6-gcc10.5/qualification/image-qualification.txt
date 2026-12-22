@@ -1,0 +1,9 @@
+AROS source: d02e9b6ff6 (d02e9b6ff6995d89244e7621ce4c677b41a05307), worktree clean
+Configure: see pair.json
+Build: nice make -j7, rc=0, 2026-12-22T17:59:13Z to 19:03:51Z, toolchain included
+Compiler: x86_64-aros-gcc (GCC) 10.5.0; crosstools patches identical to the previous pair
+Boot (Xvfb, overlay guest): script ran and shut down
+Kickstart 51.51, Workbench 40.0; posixc.library 0.53, stdc.library 0.55
+Image: contains every file of the 2026-12-12-37ec9a91d0-image guest, plus additions; no file names the previous pair's path
+Reference image: SHA-256 of its file list unchanged after all tests
+Not available on the host at configure time: meson and SDL (as reported by configure)

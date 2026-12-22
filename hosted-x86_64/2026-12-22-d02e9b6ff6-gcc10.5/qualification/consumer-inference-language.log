@@ -1,0 +1,8 @@
+Native test evidence: /home/jaime/aros-inference-storage-claude/.inference-build/work/checks/language-d0qn26ui
+Guest layers: full copy of /home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/guest at /home/jaime/aros-inference-storage-claude/.inference-build/work/checks/language-d0qn26ui/guest
+E4 INTEGRATION MODEL LOADED
+E4 CONTEXT LIMIT PASS
+E4 INTEGRATION FIRST TOKEN
+E4 INTEGRATION TOKEN AND BACKPRESSURE PASS
+E4 INTEGRATION PASS
+PASS hosted-x86_64 language

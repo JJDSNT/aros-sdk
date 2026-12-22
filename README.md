@@ -46,7 +46,8 @@ This table lists, per target, only the `current` pair and any earlier pair not y
 
 | Target | Pair | Role | Notes |
 |---|---|---|---|
-| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | `current` | AROS `37ec9a91d0`, GCC 10.5.0, binutils 2.32. The `-image` suffix predates the naming convention and stays because the artifacts embed the path |
+| hosted-x86_64 | `2026-12-22-d02e9b6ff6-gcc10.5` | `current` | AROS `d02e9b6ff6`, GCC 10.5.0, binutils 2.32 |
+| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | earlier | Kept until the active consumers are verified on `current`. AROS `37ec9a91d0`, GCC 10.5.0, binutils 2.32. The `-image` suffix predates the naming convention and stays because the artifacts embed the path |
 
 Other targets have no pair yet; hosted x86_64 is the operational priority.
 

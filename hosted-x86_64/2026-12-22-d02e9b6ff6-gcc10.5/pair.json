@@ -1,0 +1,48 @@
+{
+  "target": "hosted-x86_64 (configure --target=linux-x86_64)",
+  "aros_revision": "d02e9b6ff6995d89244e7621ce4c677b41a05307",
+  "configure": "/home/jaime/AROS-sdk-d02e9b6-claude/configure --target=linux-x86_64 --with-aros-toolchain-install=/home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/crosstools --with-portssources=/home/jaime/aros-sdk/ports-sources",
+  "toolchain": {
+    "gcc": "10.5.0",
+    "binutils": "2.32",
+    "gmp": "6.3.0",
+    "mpfr": "4.2.2",
+    "mpc": "1.4.1",
+    "isl": "0.27",
+    "source": "AROS default for x86_64 (arch/x86_64-all/gcc_def, config/binutils_def)",
+    "patches": {
+      "tools/crosstools/gnu/gcc-10.5.0-aros.diff": "bf28b86c5d61c79a17a29213cc8f81e9b77c0d5c31d2c475593896b59d9ca664",
+      "tools/crosstools/gnu/binutils-2.32-aros.diff": "6f4896dc6f0b89023dc094865744a7db2b6745a4d9ee5738b5936f9a82ffd7e5"
+    }
+  },
+  "artifacts": {
+    "crosstools/x86_64-aros-gcc": "455aac9f0add27576885f6640785c8bd2ac96741af72609cdff2740f316519cb",
+    "crosstools/x86_64-aros-g++": "d909e4f8f07ca1916a21faaf078e54568d8e272aa39027ebf8cbd798eb91ec12",
+    "crosstools/x86_64-aros-as": "7b30e213f10bc7e5d346937599f3aa7904ec4dca97a0c3a4e24abfde7b0efa4f",
+    "crosstools/x86_64-aros-ld": "6ae2c5a392cd6376b9e88e7b00d6d4993789a280a110627083f2000c0816e5c0",
+    "crosstools/x86_64-aros/bin/collect-aros": "106a56d66aed3d15586cc38a4b528c1681f9f67031bcd97c7fb767faf807903b",
+    "crosstools/lib/gcc/x86_64-aros/10.5.0/libgcc.a": "6be1909405cca885365d974b80c71cc0775365f94a1ab9910bc4b1fe6606309b",
+    "crosstools/lib/gcc/x86_64-aros/10.5.0/libstdc++.a": "d17bac58029532c4e7f3fc1d2dd327a2df95a6b015b1eb3812861c477a966719",
+    "guest/Developer/lib/libpthread.a": "c315f8b5ed13b456033bf204899252e8cc7f42383e4a10915104a76ed6f726b4",
+    "guest/Developer/lib/libautoinit.a": "5863303fc45cc502c7d589ec463e7a0bf2069f1d0ed83a73de465d0adb62f872",
+    "guest/Developer/lib/libposixc.a": "e6b345f7879c9c4ea2bbe1b82b029ddf02f692a1542b16fb2b950299cdb885f0",
+    "guest/Developer/include/pthread.h": "f9f326aa701868e72d0790e9af044bc001f978252de38f12747b19ad2b1070c8",
+    "guest/Developer/include/aros/types/spinlock_s.h": "fa49e8a3b79c85138bcd7e04d2990947b43b972a0624eb4a17d9a2375d6d8880",
+    "guest/boot/linux/kernel": "60668741a64318395862baf8b7ce8976b72a8dd95bfbd964d0afd6fb47c23a7b",
+    "guest/boot/linux/AROSBootstrap": "3180e461e924f841a068f9b921f83c9c7d11117a4ca6259f4918a2d25f62dcdd",
+    "guest/Devs/ahi.device": "2d318b48f8ef323da78bf52e59cc496793a107ea753548d19e911b492b263623",
+    "guest/Devs/AHI/alsa.audio": "859dfa616a70715c620cf2ad06785f370f8a7e0d1a0db31a324580b1c4055a9e",
+    "guest/Libs/posixc.library": "79c4aad43e5d576685eaa9f2d7aea484f36513026f1bc0f6d479210dd43995e6",
+    "guest/Libs/stdc.library": "ecbc44d4dc3fc99efd45fe2c20e775ab7f2b7e1131d39480e40f0d5af4fbfc65",
+    "guest/Libs/stdcio.library": "0758f7f8663efd80419e5efd26a1f9e8aaeebae07e810a5302c1a229dfeeff44",
+    "guest/Libs/freetype2.library": "1afd6bd602446bfee0f683ac2db1f4ce0fee5dd0731bd1399a504466d197e452",
+    "guest/Libs/expat.library": "fe6fe604084392a046b636c7b6eb6e48341303eb5963bf115c6cf76a3cefd55e"
+  },
+  "reference_image": "guest/ (built from the same tree; read-only)",
+  "qualification": {
+    "image": "qualification/image-qualification.txt",
+    "applications_cxx": "qualification/qualified-pair.json, qualification/applications-*.txt",
+    "artifact_manifest": "qualification/applications.sha256",
+    "consumer_regressions": "qualification/consumers.txt"
+  }
+}

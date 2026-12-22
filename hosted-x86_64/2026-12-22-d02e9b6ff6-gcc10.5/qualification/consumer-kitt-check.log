@@ -1,0 +1,38 @@
+cc -std=gnu99 -O2 -Wall -Wextra -Werror -Isrc -std=c99 tests/geometry.c src/kitt-geometry.c -o /home/jaime/aros-crt/.work/qualify/kitt/geometry
+/home/jaime/aros-crt/.work/qualify/kitt/geometry
+geometry=pass
+/home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/bin/x86_64-aros-gcc -std=gnu99 -O2 -Wall -Wextra -Werror -Isrc -Wno-pointer-sign tests/kitt-check.c src/kitt.c src/kitt-geometry.c -o /home/jaime/aros-crt/.work/qualify/kitt/kitt-check
+AROS_SDK=/home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5 xvfb-run -a python3 tests/hosted.py --marker kitt_check /home/jaime/aros-crt/.work/qualify/kitt/check /home/jaime/aros-crt/.work/qualify/kitt/kitt-check SNAPSHOTS
+SDK /home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5
+kernel 60668741a64318395862baf8b7ce8976b72a8dd95bfbd964d0afd6fb47c23a7b
+screen depth 24, window 368x329, kitt 173x294
+levels=done
+snapshot default-graded-and-binary
+updates=done (2 segments for a small change)
+reset=done
+snapshot resized-larger
+snapshot resized-minimum
+resize=done (minimum 14x30)
+snapshot parameters-directional
+parameters=done
+hide_show=done
+reopen=done
+cycles=done (40 cycles: rectangles 17328 bytes, kitt 17280 bytes)
+kitt_check=pass
+captured /home/jaime/aros-crt/.work/qualify/kitt/check/default-graded-and-binary.png
+captured /home/jaime/aros-crt/.work/qualify/kitt/check/parameters-directional.png
+captured /home/jaime/aros-crt/.work/qualify/kitt/check/resized-larger.png
+captured /home/jaime/aros-crt/.work/qualify/kitt/check/resized-minimum.png
+/home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/bin/x86_64-aros-gcc -std=gnu99 -O2 -Wall -Wextra -Werror -Isrc -Wno-pointer-sign demo/kitt-demo.c src/kitt.c src/kitt-geometry.c -o /home/jaime/aros-crt/.work/qualify/kitt/kitt-demo
+AROS_SDK=/home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5 xvfb-run -a python3 tests/hosted.py --marker kitt_demo /home/jaime/aros-crt/.work/qualify/kitt/demo /home/jaime/aros-crt/.work/qualify/kitt/kitt-demo SWEEP SECONDS=6 SNAPSHOTS
+SDK /home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5
+kernel 60668741a64318395862baf8b7ce8976b72a8dd95bfbd964d0afd6fb47c23a7b
+snapshot sweep-04
+snapshot sweep-14
+snapshot sweep-28
+snapshot sweep-44
+kitt_demo=pass
+captured /home/jaime/aros-crt/.work/qualify/kitt/demo/sweep-04.png
+captured /home/jaime/aros-crt/.work/qualify/kitt/demo/sweep-14.png
+captured /home/jaime/aros-crt/.work/qualify/kitt/demo/sweep-28.png
+captured /home/jaime/aros-crt/.work/qualify/kitt/demo/sweep-44.png

@@ -1,0 +1,674 @@
+python3 build_support/driver.py hosted-x86_64-language
+make[1]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/aros/tools/genmodule'
+Compiling genmodule.tmp...
+make[1]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/aros/tools/genmodule'
+-- CMAKE_INSTALL_PREFIX = /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/ncnn/install
+-- NCNN_VERSION_STRING = 1.0.20261222
+-- The C compiler identification is GNU 10.5.0
+-- The CXX compiler identification is GNU 10.5.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/bin/x86_64-aros-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/bin/x86_64-aros-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test NCNN_COMPILER_SUPPORT_GNU_INLINE_ASM
+-- Performing Test NCNN_COMPILER_SUPPORT_GNU_INLINE_ASM - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_RECIP_NONE
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_RECIP_NONE - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_FMA
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_FMA - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_XOP
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_XOP - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_F16C
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_F16C - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX2
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX2 - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX512
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX512 - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX_VNNI
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX_VNNI - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX_VNNI_INT8
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX_VNNI_INT8 - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX_VNNI_INT16
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX_VNNI_INT16 - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX_NE_CONVERT
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX_NE_CONVERT - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX512_VNNI
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX512_VNNI - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX512_BF16
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX512_BF16 - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX512_FP16
+-- Performing Test NCNN_COMPILER_SUPPORT_X86_AVX512_FP16 - Failed
+CMake Warning at CMakeLists.txt:684 (message):
+  The compiler does not support avx vnni extension.  NCNN_AVXVNNI will be
+  OFF.
+
+
+CMake Warning at CMakeLists.txt:691 (message):
+  The compiler does not support avx ne convert extension.  NCNN_AVXNECONVERT
+  will be OFF.
+
+
+CMake Warning at CMakeLists.txt:709 (message):
+  The compiler does not support avx512 bf16 extension.  NCNN_AVX512BF16 will
+  be OFF.
+
+
+CMake Warning at CMakeLists.txt:716 (message):
+  The compiler does not support avx512 fp16 extension.  NCNN_AVX512FP16 will
+  be OFF.
+
+
+-- Target arch: x86 64bit
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Configuring done (6.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/ncnn
+[1/45] Building CXX object src/CMakeFiles/ncnn.dir/blob.cpp.obj
+[2/45] Building CXX object src/CMakeFiles/ncnn.dir/benchmark.cpp.obj
+[3/45] Building CXX object src/CMakeFiles/ncnn.dir/allocator.cpp.obj
+[4/45] Building CXX object src/CMakeFiles/ncnn.dir/command.cpp.obj
+[5/45] Building CXX object src/CMakeFiles/ncnn.dir/cpu.cpp.obj
+[6/45] Building CXX object src/CMakeFiles/ncnn.dir/datareader.cpp.obj
+[7/45] Building CXX object src/CMakeFiles/ncnn.dir/gpu.cpp.obj
+[8/45] Building CXX object src/CMakeFiles/ncnn.dir/c_api.cpp.obj
+[9/45] Building CXX object src/CMakeFiles/ncnn.dir/expression.cpp.obj
+[10/45] Building CXX object src/CMakeFiles/ncnn.dir/layer.cpp.obj
+[11/45] Building CXX object src/CMakeFiles/ncnn.dir/mat_pixel.cpp.obj
+[12/45] Building CXX object src/CMakeFiles/ncnn.dir/mat.cpp.obj
+[13/45] Building CXX object src/CMakeFiles/ncnn.dir/mat_pixel_resize.cpp.obj
+[14/45] Building CXX object src/CMakeFiles/ncnn.dir/mat_pixel_affine.cpp.obj
+[15/45] Building CXX object src/CMakeFiles/ncnn.dir/mat_pixel_drawing.cpp.obj
+[16/45] Building CXX object src/CMakeFiles/ncnn.dir/modelbin.cpp.obj
+[17/45] Building CXX object src/CMakeFiles/ncnn.dir/mat_pixel_rotate.cpp.obj
+[18/45] Building CXX object src/CMakeFiles/ncnn.dir/option.cpp.obj
+[19/45] Building CXX object src/CMakeFiles/ncnn.dir/pipeline.cpp.obj
+[20/45] Building CXX object src/CMakeFiles/ncnn.dir/pipelinecache.cpp.obj
+[21/45] Building CXX object src/CMakeFiles/ncnn.dir/paramdict.cpp.obj
+[22/45] Building CXX object src/CMakeFiles/ncnn.dir/simpleocv.cpp.obj
+[23/45] Building CXX object src/CMakeFiles/ncnn.dir/simpleomp.cpp.obj
+[24/45] Building CXX object src/CMakeFiles/ncnn.dir/net.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/net.cpp: In member function 'void ncnn::Extractor::set_num_threads(int)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/net.cpp:2550:37: warning: unused parameter 'num_threads' [-Wunused-parameter]
+ 2550 | void Extractor::set_num_threads(int num_threads)
+      |                                 ~~~~^~~~~~~~~~~
+[25/45] Building CXX object src/CMakeFiles/ncnn.dir/simplestl.cpp.obj
+[26/45] Building CXX object src/CMakeFiles/ncnn.dir/simplemath.cpp.obj
+[27/45] Building CXX object src/CMakeFiles/ncnn.dir/simplevk.cpp.obj
+[28/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/flatten.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/flatten.cpp:40: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   40 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+[29/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/convolution.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/convolution.cpp:156: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  156 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/convolution.cpp: In function 'int ncnn::convolution(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, int, int, int, int, int, int, int, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/convolution.cpp:124:262: warning: unused parameter 'opt' [-Wunused-parameter]
+  124 | static int convolution(const Mat& bottom_blob, Mat& top_blob, const Mat& weight_data, const Mat& bias_data, int kernel_w, int kernel_h, int stride_w, int stride_h, int dilation_w, int dilation_h, int activation_type, const Mat& activation_params, const Option& opt)
+      |                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~^~~
+[30/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/x86/flatten_x86.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/flatten_x86.cpp:273: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  273 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/flatten_x86.cpp:494: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  494 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/flatten_x86.cpp:539: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  539 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/flatten_x86.cpp:618: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  618 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/flatten_x86.cpp:653: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  653 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/flatten_x86.cpp:685: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  685 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+[31/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/innerproduct.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/innerproduct.cpp:119: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  119 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/innerproduct.cpp:151: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  151 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+[32/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/input.cpp.obj
+[33/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/x86/innerproduct_x86.cpp.obj
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_x86.cpp:33:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_fp.h:317: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  317 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_fp.h:615: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  615 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_fp.h:749: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  749 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_x86.cpp:34:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_gemm_fp.h:54: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   54 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_x86.cpp:33:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_fp.h: In function 'void ncnn::innerproduct_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, int, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/innerproduct_fp.h:23:183: warning: unused parameter 'opt' [-Wunused-parameter]
+   23 | static void innerproduct_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& weight_data_tm, const Mat& bias_data, int activation_type, const Mat& activation_params, const Option& opt)
+      |                                                                                                                                                                         ~~~~~~~~~~~~~~^~~
+[34/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/pooling.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/pooling.cpp:71: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   71 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/pooling.cpp:87: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   87 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/pooling.cpp:122: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  122 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/pooling.cpp:158: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  158 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/pooling.cpp:237: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  237 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/pooling.cpp:277: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  277 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/pooling.cpp:329: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  329 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+[35/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/x86/pooling_x86.cpp.obj
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:29:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_2x2_pack4.h:26: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   26 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:30:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_3x3_pack4.h:26: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   26 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:562: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  562 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:581: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  581 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:655: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  655 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:695: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  695 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:749: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  749 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:29:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_2x2_pack4.h: In function 'void ncnn::pooling2x2s2_max_pack4_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_2x2_pack4.h:16:93: warning: unused parameter 'opt' [-Wunused-parameter]
+   16 | static void pooling2x2s2_max_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const Option& opt)
+      |                                                                               ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_x86.cpp:30:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_3x3_pack4.h: In function 'void ncnn::pooling3x3s2_max_pack4_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/pooling_3x3_pack4.h:16:93: warning: unused parameter 'opt' [-Wunused-parameter]
+   16 | static void pooling3x3s2_max_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const Option& opt)
+      |                                                                               ~~~~~~~~~~~~~~^~~
+[36/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/relu.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/relu.cpp:42: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   42 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/relu.cpp:56: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   56 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/relu.cpp: In member function 'virtual int ncnn::ReLU::forward_inplace(ncnn::Mat&, const ncnn::Option&) const':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/relu.cpp:32:63: warning: unused parameter 'opt' [-Wunused-parameter]
+   32 | int ReLU::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
+      |                                                 ~~~~~~~~~~~~~~^~~
+[37/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/x86/relu_x86.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/relu_x86.cpp:49: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   49 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/relu_x86.cpp:91: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   91 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/relu_x86.cpp:161: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  161 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/relu_x86.cpp:201: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  201 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/relu_x86.cpp: In member function 'int ncnn::ReLU_x86::forward_inplace_int8(ncnn::Mat&, const ncnn::Option&) const':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/relu_x86.cpp:147:72: warning: unused parameter 'opt' [-Wunused-parameter]
+  147 | int ReLU_x86::forward_inplace_int8(Mat& bottom_top_blob, const Option& opt) const
+      |                                                          ~~~~~~~~~~~~~~^~~
+[38/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/softmax.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:135: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  135 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:146: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  146 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:159: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  159 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:170: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  170 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:185: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  185 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:202: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  202 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:213: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  213 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:228: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  228 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:246: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  246 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp: In member function 'virtual int ncnn::Softmax::forward_inplace(ncnn::Mat&, const ncnn::Option&) const':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/softmax.cpp:113:66: warning: unused parameter 'opt' [-Wunused-parameter]
+  113 | int Softmax::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
+      |                                                    ~~~~~~~~~~~~~~^~~
+[39/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/x86/softmax_x86.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/softmax_x86.cpp:1695: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1695 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/softmax_x86.cpp:1713: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1713 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/softmax_x86.cpp:1733: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1733 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/softmax_x86.cpp:1757: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1757 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/softmax_x86.cpp:1775: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1775 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/softmax_x86.cpp:1796: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1796 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/softmax_x86.cpp:1811: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1811 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+[40/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/convolutiondepthwise.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/convolutiondepthwise.cpp:192: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  192 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/convolutiondepthwise.cpp:233: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  233 |         #pragma omp parallel for collapse(2) num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/convolutiondepthwise.cpp: In function 'int ncnn::convolutiondepthwise(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, int, int, int, int, int, int, int, int, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/convolutiondepthwise.cpp:157:282: warning: unused parameter 'opt' [-Wunused-parameter]
+  157 | static int convolutiondepthwise(const Mat& bottom_blob, Mat& top_blob, const Mat& weight_data, const Mat& bias_data, int kernel_w, int kernel_h, int stride_w, int stride_h, int dilation_w, int dilation_h, int group, int activation_type, const Mat& activation_params, const Option& opt)
+      |                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~~~^~~
+[41/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/x86/convolutiondepthwise_x86.cpp.obj
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:32:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3_pack4.h:24: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   24 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3_pack4.h:376: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  376 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:33:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_5x5_pack4.h:26: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   26 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_5x5_pack4.h:346: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  346 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:43:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3.h:27: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   27 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3.h:146: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  146 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:611: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  611 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:32:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3_pack4.h: In function 'void ncnn::convdw3x3s1_pack4_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3_pack4.h:15:125: warning: unused parameter 'opt' [-Wunused-parameter]
+   15 | static void convdw3x3s1_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                               ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:32:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3_pack4.h: In function 'void ncnn::convdw3x3s2_pack4_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3_pack4.h:363:125: warning: unused parameter 'opt' [-Wunused-parameter]
+  363 | static void convdw3x3s2_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                               ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:33:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_5x5_pack4.h: In function 'void ncnn::convdw5x5s1_pack4_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_5x5_pack4.h:15:125: warning: unused parameter 'opt' [-Wunused-parameter]
+   15 | static void convdw5x5s1_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                               ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:33:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_5x5_pack4.h: In function 'void ncnn::convdw5x5s2_pack4_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_5x5_pack4.h:333:125: warning: unused parameter 'opt' [-Wunused-parameter]
+  333 | static void convdw5x5s2_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                               ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_x86.cpp:43:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3.h: In function 'void ncnn::convdw3x3s1_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3.h:15:120: warning: unused parameter 'opt' [-Wunused-parameter]
+   15 | static void convdw3x3s1_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& _kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                          ~~~~~~~~~~~~~~^~~
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3.h: In function 'void ncnn::convdw3x3s2_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolutiondepthwise_3x3.h:132:120: warning: unused parameter 'opt' [-Wunused-parameter]
+  132 | static void convdw3x3s2_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& _kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                          ~~~~~~~~~~~~~~^~~
+[42/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/padding.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/padding.cpp:344: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  344 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/padding.cpp:402: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  402 |         #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+[43/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/x86/padding_x86.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/padding_x86.cpp:392: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  392 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/padding_x86.cpp:431: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  431 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/padding_x86.cpp:545: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  545 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/padding_x86.cpp:588: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  588 |                 #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+[44/45] Building CXX object src/CMakeFiles/ncnn.dir/layer/x86/convolution_x86.cpp.obj
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:38:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3.h:27: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   27 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3.h:153: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  153 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:39:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_5x5.h:27: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   27 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:41:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:121: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  121 |     #pragma omp parallel for num_threads(nT)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:41:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:1993: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1993 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:41:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:2322: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 2322 |     #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:3201: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 3201 |         #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:3228: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 3228 |     #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:3345: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 3345 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:3766: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 3766 |     #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:5053: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 5053 |         #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:5080: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 5080 |     #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:5204: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 5204 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:5739: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 5739 |     #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:7353: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 7353 |         #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:7380: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 7380 |     #pragma omp parallel for num_threads(nT)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:42:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_packed.h:1992: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1992 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:43:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_im2col_gemm.h:4591: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 4591 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_im2col_gemm.h:4632: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 4632 |     #pragma omp parallel for num_threads(nT)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_im2col_gemm.h:4658: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 4658 |     #pragma omp parallel for num_threads(nT)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:55:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_pack1to4.h:26: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+   26 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_pack1to4.h:343: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  343 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_pack1to4.h:559: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  559 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_pack1to4.h:886: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+  886 |     #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:1162: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1162 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:1182: warning: ignoring '#pragma omp parallel' [-Wunknown-pragmas]
+ 1182 |             #pragma omp parallel for num_threads(opt.num_threads)
+      | 
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:38:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3.h: In function 'void ncnn::conv3x3s1_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3.h:15:118: warning: unused parameter 'opt' [-Wunused-parameter]
+   15 | static void conv3x3s1_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& _kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                        ~~~~~~~~~~~~~~^~~
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3.h: In function 'void ncnn::conv3x3s2_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3.h:139:118: warning: unused parameter 'opt' [-Wunused-parameter]
+  139 | static void conv3x3s2_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& _kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                        ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:39:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_5x5.h: In function 'void ncnn::conv5x5s1_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_5x5.h:15:118: warning: unused parameter 'opt' [-Wunused-parameter]
+   15 | static void conv5x5s1_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& _kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                        ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:41:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h: In function 'void ncnn::transpose_pack_B_tile(const ncnn::Mat&, ncnn::Mat&, int, int, int, int)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:119:97: warning: unused parameter 'nT' [-Wunused-parameter]
+  119 | static void transpose_pack_B_tile(const Mat& B, Mat& BT, int batch, int max_jj, int max_kk, int nT)
+      |                                                                                             ~~~~^~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:41:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h: In function 'void ncnn::conv3x3s1_winograd23_transform_input_tile(const ncnn::Mat&, ncnn::Mat&, int, int, int, int, int)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:2014:136: warning: unused parameter 'nT' [-Wunused-parameter]
+ 2014 | static inline void conv3x3s1_winograd23_transform_input_tile(const Mat& bottom_blob, Mat& B, int j, int max_jj, int k, int max_kk, int nT)
+      |                                                                                                                                    ~~~~^~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:41:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h: In function 'void ncnn::conv3x3s1_winograd43_transform_input_tile(const ncnn::Mat&, ncnn::Mat&, int, int, int, int, int)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:3366:136: warning: unused parameter 'nT' [-Wunused-parameter]
+ 3366 | static inline void conv3x3s1_winograd43_transform_input_tile(const Mat& bottom_blob, Mat& B, int j, int max_jj, int k, int max_kk, int nT)
+      |                                                                                                                                    ~~~~^~
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h: In function 'void ncnn::conv3x3s1_winograd63_transform_input_tile(const ncnn::Mat&, ncnn::Mat&, int, int, int, int, int)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_winograd.h:5225:136: warning: unused parameter 'nT' [-Wunused-parameter]
+ 5225 | static inline void conv3x3s1_winograd63_transform_input_tile(const Mat& bottom_blob, Mat& B, int j, int max_jj, int k, int max_kk, int nT)
+      |                                                                                                                                    ~~~~^~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:42:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_packed.h: In function 'void ncnn::convolution_packed(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, int, int, int, int, int, int, int, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_packed.h:1073:273: warning: unused parameter 'opt' [-Wunused-parameter]
+ 1073 | static void convolution_packed(const Mat& bottom_blob, Mat& top_blob, const Mat& weight_data_tm, const Mat& bias_data, int kernel_w, int kernel_h, int dilation_w, int dilation_h, int stride_w, int stride_h, int activation_type, const Mat& activation_params, const Option& opt)
+      |                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:55:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_pack1to4.h: In function 'void ncnn::conv3x3s1_pack1to4_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_pack1to4.h:15:126: warning: unused parameter 'opt' [-Wunused-parameter]
+   15 | static void conv3x3s1_pack1to4_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                                ~~~~~~~~~~~~~~^~~
+In file included from /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_x86.cpp:55:
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_pack1to4.h: In function 'void ncnn::conv3x3s2_pack1to4_sse(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/ncnn/src/layer/x86/convolution_3x3_pack1to4.h:545:126: warning: unused parameter 'opt' [-Wunused-parameter]
+  545 | static void conv3x3s2_pack1to4_sse(const Mat& bottom_blob, Mat& top_blob, const Mat& kernel, const Mat& _bias, const Option& opt)
+      |                                                                                                                ~~~~~~~~~~~~~~^~~
+[45/45] Linking CXX static library src/libncnn.a
+patching file ggml/src/ggml-backend-reg.cpp
+patching file src/llama-mmap.cpp
+patching file src/llama-model-loader.cpp
+-- The C compiler identification is GNU 10.5.0
+-- The CXX compiler identification is GNU 10.5.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/bin/x86_64-aros-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/bin/x86_64-aros-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMAKE_BUILD_TYPE=Release
+-- Found Git: /usr/bin/git (found version "2.43.0") 
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/jaime/aros-sdk/hosted-x86_64/2026-12-22-d02e9b6ff6-gcc10.5/bin/x86_64-aros-gcc
+-- Setting GGML_NATIVE_DEFAULT to OFF
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+-- Check if compiler accepts -pthread - no
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE  
+-- ccache found, compilation results will be cached. Disable with GGML_CCACHE=OFF.
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu:  
+-- ggml version: 0.0.201
+-- ggml commit:  a0983c6
+-- LLAMA_BUILD_COMMON is OFF, disabling LLAMA_CURL
+-- Configuring done (4.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama
+gmake[1]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[2]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[3]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+[  1%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.obj
+[  3%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.obj
+[  5%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.obj
+[  7%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.obj
+[  9%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.obj
+[ 11%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.obj
+[ 13%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.obj
+[ 15%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.obj
+[ 16%] Linking CXX static library libggml-base.a
+gmake[4]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+[ 16%] Built target ggml-base
+gmake[4]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+[ 22%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.obj
+[ 22%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.obj
+[ 22%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.obj
+[ 24%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.obj
+[ 26%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.obj
+[ 28%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.obj
+[ 30%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.obj
+[ 32%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.obj
+[ 33%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.obj
+[ 35%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.obj
+[ 37%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.obj
+[ 39%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.obj
+[ 41%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.obj
+[ 43%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.obj
+[ 45%] Linking CXX static library libggml-cpu.a
+gmake[4]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+[ 45%] Built target ggml-cpu
+gmake[4]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+[ 47%] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.obj
+[ 49%] Linking CXX static library libggml.a
+gmake[4]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+[ 49%] Built target ggml
+gmake[4]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[4]: Entering directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+[ 50%] Building CXX object src/CMakeFiles/llama.dir/llama-arch.cpp.obj
+[ 52%] Building CXX object src/CMakeFiles/llama.dir/llama.cpp.obj
+[ 54%] Building CXX object src/CMakeFiles/llama.dir/llama-adapter.cpp.obj
+[ 56%] Building CXX object src/CMakeFiles/llama.dir/llama-batch.cpp.obj
+[ 58%] Building CXX object src/CMakeFiles/llama.dir/llama-chat.cpp.obj
+[ 60%] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.obj
+[ 62%] Building CXX object src/CMakeFiles/llama.dir/llama-cparams.cpp.obj
+[ 64%] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.obj
+[ 66%] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.obj
+[ 67%] Building CXX object src/CMakeFiles/llama.dir/llama-hparams.cpp.obj
+[ 69%] Building CXX object src/CMakeFiles/llama.dir/llama-impl.cpp.obj
+[ 71%] Building CXX object src/CMakeFiles/llama.dir/llama-io.cpp.obj
+[ 73%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.obj
+[ 75%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.obj
+[ 77%] Building CXX object src/CMakeFiles/llama.dir/llama-memory.cpp.obj
+[ 79%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.obj
+[ 81%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.obj
+[ 83%] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.obj
+[ 84%] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.obj
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp: In member function 'bool llama_mlock::impl::raw_lock(const void*, size_t) const':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp:554:32: warning: unused parameter 'addr' [-Wunused-parameter]
+  554 |     bool raw_lock(const void * addr, size_t len) const {
+      |                   ~~~~~~~~~~~~~^~~~
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp:554:45: warning: unused parameter 'len' [-Wunused-parameter]
+  554 |     bool raw_lock(const void * addr, size_t len) const {
+      |                                      ~~~~~~~^~~
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp: In static member function 'static void llama_mlock::impl::raw_unlock(const void*, size_t)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp:559:41: warning: unused parameter 'addr' [-Wunused-parameter]
+  559 |     static void raw_unlock(const void * addr, size_t len) {}
+      |                            ~~~~~~~~~~~~~^~~~
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp:559:54: warning: unused parameter 'len' [-Wunused-parameter]
+  559 |     static void raw_unlock(const void * addr, size_t len) {}
+      |                                               ~~~~~~~^~~
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp: In member function 'void llama_mmap::unmap_fragment(size_t, size_t)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp:452:6: warning: function might be candidate for attribute 'noreturn' [-Wsuggest-attribute=noreturn]
+  452 | void llama_mmap::unmap_fragment(size_t first, size_t last) { pimpl->unmap_fragment(first, last); }
+      |      ^~~~~~~~~~
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp: In constructor 'llama_mmap::llama_mmap(llama_file*, size_t, bool)':
+/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/source/llama/src/llama-mmap.cpp:446:1: warning: function might be candidate for attribute 'noreturn' [-Wsuggest-attribute=noreturn]
+  446 | llama_mmap::llama_mmap(struct llama_file * file, size_t prefetch, bool numa) : pimpl(std::make_unique<impl>(file, prefetch, numa)) {}
+      | ^~~~~~~~~~
+[ 86%] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.obj
+[ 88%] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.obj
+[ 90%] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.obj
+[ 92%] Building CXX object src/CMakeFiles/llama.dir/llama-sampling.cpp.obj
+[ 94%] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.obj
+[ 96%] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.obj
+[ 98%] Building CXX object src/CMakeFiles/llama.dir/unicode.cpp.obj
+[100%] Linking CXX static library libllama.a
+gmake[4]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+[100%] Built target llama
+gmake[3]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[2]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+gmake[1]: Leaving directory '/home/jaime/aros-inference-storage-claude/.inference-build/work/eea353ccc3b569e18b70/llama'
+libgcc/unwind-dw2.c: OK
+libgcc/gthr-single.h: OK
+libgcc/config/no-unwind.h: OK
+libgcc/unwind-dw2-fde.h: OK
+Artifacts: /home/jaime/aros-inference-storage-claude/.inference-build/hosted-x86_64/language
