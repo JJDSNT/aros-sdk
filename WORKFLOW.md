@@ -52,7 +52,7 @@ Follow [DISTRIBUTION.md](DISTRIBUTION.md) and [policy section 8](POLICY.md#8-dis
 - Run `~/aros-sdk/tools/disk-check.sh <project build dir>` before every build and test run, and stop if it fails.
 - Test guests are overlays: the pair's `guest/`, the stage and the models are read-only lower layers; the run writes only to its own upper layer. Never `cp -a` a guest or a model per run.
 - A run keeps its logs, its upper layer and a manifest of its lower layers. The composed view goes away when the run ends. Keep a full guest only with `--keep-guest`, for 7 days.
-- Anything a `clean` target removes is disposable. Before deleting, check only that nothing is uncommitted or unpushed in the repositories involved.
+- Anything a `clean` target removes can be regenerated, but delete a build only when it is obsolete or no longer brings a concrete incremental benefit ([policy](POLICY.md#6-storage), rule 1). Before deleting, also check that nothing is uncommitted or unpushed in the repositories involved.
 - To find what grew, use sizes or `find -cmin`, not `-mmin`: copies keep the source's mtime.
 
 ## Persistent workspace and recovery
