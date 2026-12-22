@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Boot one m68k guest in Amiberry on an overlay of a read-only image.
+usage: run-amiga.py GUEST NAME SCRIPT [--file PATH]... [--cpu 68030] [--timeout S] [--model A3000]
+Keeps NAME/{upper/out,amiberry.log,serial.log,screen.png}; the overlay goes away."""
+import argparse, json, os, shutil, signal, socket, subprocess, sys, threading, time
+from pathlib import Path
+ap = argparse.ArgumentParser(); ap.add_argument("guest", type=Path); ap.add_argument("name", type=Path); ap.add_argument("script", type=Path)
+ap.add_argument("--file", action="append", default=[]); ap.add_argument("--cpu", default="68030"); ap.add_argument("--timeout", type=int, default=120)
+ap.add_argument("--fpu", default="0"); ap.add_argument("--set", action="append", default=[]); ap.add_argument("--fast", default="64"); ap.add_argument("--display", type=int, default=160); ap.add_argument("--rom", type=Path); ap.add_argument("--ext", type=Path)
+a = ap.parse_args(); guest = a.guest.resolve(); run = a.name.resolve(); run.mkdir(parents=True)
+for d in ("inputs/C", "inputs/S", "inputs/out", "upper", "work", "merged", "home"): (run / d).mkdir(parents=True)
+for f in a.file: shutil.copy2(f, run / "inputs/C")
+(run / "inputs/S/q-run").write_text("FailAt 30\nStack 200000\n" + a.script.read_text() + "\nEcho done >SYS:out/done.log\n")
+(run / "inputs/S/User-Startup").write_text("Run >NIL: Execute S:q-run\n")
+port = 17400 + a.display; srv = socket.socket(); 
+rom = a.rom or guest / "boot/amiga/aros-rom.bin"; ext = a.ext or guest / "boot/amiga/aros-ext.bin"
+args = [os.path.expanduser("~/emu/amiberry-dl/squashfs-root/AppRun"), "--log", "-G", "-r", str(rom), "-K", str(ext), "--model", "A3000",
+        "-s", f"cpu_type={a.cpu}", "-s", f"cpu_model={a.cpu}", "-s", f"fpu_model={a.fpu}", "-s", "cpu_speed=max", "-s", "cpu_compatible=false", "-s", "chipmem_size=4",
+        "-s", f"z3mem_size={a.fast}", "-s", "sound_output=none", "-s", f"serial_port=TCP://127.0.0.1:{port}",
+        "-s", f"filesystem2=rw,DH0:System:{run}/merged,10"]
+for o in a.set: args += ["-s", o]
+x = subprocess.Popen(["Xvfb", f":{a.display}", "-screen", "0", "1280x1024x24", "-nolisten", "tcp"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+time.sleep(1); log = (run / "amiberry.log").open("wb")
+rt = run / "runtime"; rt.mkdir(mode=0o700)
+env = {**os.environ, "DISPLAY": f":{a.display}", "XDG_RUNTIME_DIR": str(rt), "SDL_VIDEODRIVER": "x11"}; env.pop("WAYLAND_DISPLAY", None)
+p = subprocess.Popen(["unshare", "--user", "--map-current-user", "--keep-caps", "--mount", "sh", "-euc",
+    'mount -t overlay overlay -o "lowerdir=$1/inputs:$2,upperdir=$1/upper,workdir=$1/work" "$1/merged"; shift 2; exec "$@"', "sh", str(run), str(guest), *args],
+    stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env, start_new_session=True)
+def serial():
+    out = (run / "serial.log").open("wb")
+    for _ in range(100):
+        try: s = socket.create_connection(("127.0.0.1", port), 1); break
+        except OSError: time.sleep(.2)
+    else: return
+    s.settimeout(None)
+    try:
+        while (b := s.recv(4096)): out.write(b); out.flush()
+    except OSError: pass
+threading.Thread(target=serial, daemon=True).start()
+t0 = time.time(); done = run / "upper/out/done.log"
+while time.time() - t0 < a.timeout and p.poll() is None and not done.exists():
+    time.sleep(.3); sl = run / "serial.log"
+    if sl.exists() and b"UserAlert" in sl.read_bytes(): time.sleep(2); break
+ok = done.exists(); time.sleep(1)
+subprocess.run(["import", "-window", "root", str(run / "screen.png")], env=env, stderr=subprocess.DEVNULL) if shutil.which("import") else None
+if not (run / "screen.png").exists() and shutil.which("ffmpeg"):
+    subprocess.run(["ffmpeg", "-loglevel", "quiet", "-f", "x11grab", "-video_size", "1280x1024", "-i", f":{a.display}", "-frames:v", "1", str(run / "screen.png")])
+for q in (p, x):
+    if q is x: q.terminate(); time.sleep(.5)
+    try: os.killpg(q.pid, signal.SIGKILL)
+    except ProcessLookupError: pass
+    q.wait()
+for d in (run / "work").iterdir(): os.chmod(d, 0o700)
+for d in ("work", "merged", "home", "runtime"): shutil.rmtree(run / d, ignore_errors=True)
+for f in (f"/tmp/.X{a.display}-lock", f"/tmp/.X11-unix/X{a.display}"):
+    try: os.unlink(f)
+    except OSError: pass
+print(f"{run.name}: {'finished' if ok else 'DID NOT FINISH'} in {time.time()-t0:.0f}s cpu={a.cpu} fpu={a.fpu}"); sys.exit(not ok)

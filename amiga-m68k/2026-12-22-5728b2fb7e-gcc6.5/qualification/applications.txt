@@ -1,0 +1,62 @@
+C and C++ contracts, 2026-12-22. One boot per line; every line must end with all five markers.
+contract.c: byte order, widths, stdio, files, errno, libm, setjmp, malloc, 4 pthreads. condition/unwind-chain: aros-matter tests/sdk-cxx.
+
+== Generic 68000 code on 68030+FPU; 68020 and 68040 code with -msoft-float
+ecs-030-0                  finished in 59s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-0                 finished in 40s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-030-1                  finished in 54s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-1                 finished in 38s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-030-2                  finished in 73s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-2                 finished in 42s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-030-3                  finished in 59s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-3                 finished in 46s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-030-4                  finished in 57s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-4                 finished in 28s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-030-0                  finished in 72s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-020s-0                 finished in 53s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-040s-0                 finished in 67s cpu=68040 fpu=68040                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-030-1                  finished in 69s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-020s-1                 finished in 36s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-040s-1                 finished in 39s cpu=68040 fpu=68040                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+
+== Limitation, expected failure: -m68020/-m68040 without -msoft-float (hardware FPU return register)
+fpu-030-0                  finished in 45s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract FAILED: 3 / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+fpu-040-0                  finished in 42s cpu=68040 fpu=68040                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract FAILED: 3 / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+exec 51.22 attn=a037 args=2
+step format
+step x
+step strtod
+FAIL line 27: strtod("2.5", NULL) == 2.5
+step libm
+FAIL line 27: fabs(sin(one) - 0.8414709848) < 1e-9
+FAIL line 27: fabs(pow(two, 0.5) - 1.41421356237) < 1e-9
+step files
+step setjmp
+step malloc
+step threads
+step joined
+C contract FAILED: 3
+
+== Before upstream #2437: same tests and ECS/AGA machines, image built from d02e9b6ff6
+ecs-030-0                  DID NOT FINISH in 58s cpu=68030 fpu=68882            badport=0 ['0x80000002 - Hardware bus fault/address error             ']['0x07BBD010 - ExecuteStartup'] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt: PC=0x00F96D9
+aga-030-0                  finished in 61s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-0                 finished in 36s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-020s-0                 finished in 39s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-030-1                  DID NOT FINISH in 51s cpu=68030 fpu=68882            badport=0 ['0x80000002 - Hardware bus fault/address error             ']['0x07826BA0 - input.device'] | contract.txt:step threads PC=0x00E36FE2
+aga-030-1                  finished in 68s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-1                 finished in 47s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-020s-1                 finished in 45s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-030-2                  DID NOT FINISH in 105s cpu=68030 fpu=68882           badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:
+aga-030-2                  finished in 72s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-2                 DID NOT FINISH in 102s cpu=68020 fpu=0               badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed
+aga-020s-2                 finished in 47s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-030-3                  DID NOT FINISH in 73s cpu=68030 fpu=68882            badport=0 ['0x80000002 - Hardware bus fault/address error             ']['0x07826BA0 - input.device'] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction pas
+aga-030-3                  finished in 69s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-3                 DID NOT FINISH in 102s cpu=68020 fpu=0               badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed
+aga-020s-3                 finished in 48s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-030-4                  DID NOT FINISH in 102s cpu=68030 fpu=68882           badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:
+aga-030-4                  finished in 63s cpu=68030 fpu=68882                  badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+ecs-020s-4                 finished in 45s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+aga-020s-4                 finished in 31s cpu=68020 fpu=0                      badport=0 [][] | constructor.txt:constructor bounds passed / contract.txt:C contract passed / pthread.txt:pthread init/destroy passed / threads.txt:destruction passed / unwind.txt:cross-function unwind, rethrow and RAII passed
+
+Its input.device alerts resolve to SetPointerPos (rom/intuition/monitorclass.c).

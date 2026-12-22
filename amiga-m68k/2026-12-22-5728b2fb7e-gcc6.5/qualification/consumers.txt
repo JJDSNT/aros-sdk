@@ -1,0 +1,156 @@
+Consumer regression on amiga-m68k/2026-12-22-5728b2fb7e-gcc6.5, 2026-12-22: aros-mcp 37ceef7, unmodified.
+It already ran on the emulated Amiga with earlier systems. Built with tools/build-aros.sh and this pair, rc 0; 68030, AGA, overlay guests.
+  lib.script (libtest, mcp.library load, open, close, expunge; no network)   PASS, 2 of 2 runs
+  async.script (asynctest, clients and servers over loopback TCP)            PASS, 1 run
+Not run: the call.script memory plateau check (it failed on m68k before this pair), TLS, tests with a network board.
+
+== mcp-lib-1
+ok   not loaded at the start
+ok   opened
+ok   second open, same base
+ok   open count 2, opens 2
+ok   no holds, revision 5 or later
+ok   version 1 asked: not given
+ok   the loaded one stays, count 2
+info expunges refused for the version 1 request: 0
+ok   expunge while open: refused, still loaded
+ok   refusal counted, expunge delayed
+ok   one close: still loaded, count 1
+ok   closes 1
+ok   last close: delayed expunge done, unloaded
+ok   reloaded with fresh counts
+ok   closed without an expunge asked: stays loaded
+ok   expunge when not open: unloaded at once
+ok   60 rounds of load, open, close and unload
+info one load takes 128224 bytes
+info round 0 free 71908448
+info round 10 free 71908448
+info round 20 free 71908448
+info round 30 free 71908448
+info round 40 free 71908448
+info round 50 free 71908448
+info round 60 free 71908448
+info mean free, first half minus second: -19 bytes
+ok   no trend as large as one load
+ok   not loaded before the orphan
+ok   an opener started
+ok   it ran once and ended
+ok   its opener gone: its open recovered (count 0)
+ok   then the library unloads
+PASS: 0 failed
+rc 0
+
+== mcp-lib-2
+ok   not loaded at the start
+ok   opened
+ok   second open, same base
+ok   open count 2, opens 2
+ok   no holds, revision 5 or later
+ok   version 1 asked: not given
+ok   the loaded one stays, count 2
+info expunges refused for the version 1 request: 0
+ok   expunge while open: refused, still loaded
+ok   refusal counted, expunge delayed
+ok   one close: still loaded, count 1
+ok   closes 1
+ok   last close: delayed expunge done, unloaded
+ok   reloaded with fresh counts
+ok   closed without an expunge asked: stays loaded
+ok   expunge when not open: unloaded at once
+ok   60 rounds of load, open, close and unload
+info one load takes 128224 bytes
+info round 0 free 71908448
+info round 10 free 71908448
+info round 20 free 71908448
+info round 30 free 71908448
+info round 40 free 71908448
+info round 50 free 71908448
+info round 60 free 71908448
+info mean free, first half minus second: 9 bytes
+ok   no trend as large as one load
+ok   not loaded before the orphan
+ok   an opener started
+ok   it ran once and ended
+ok   its opener gone: its open recovered (count 0)
+ok   then the library unloads
+PASS: 0 failed
+rc 0
+
+== mcp-async
+create: async client requires one allocated wake bit and a bounded timeout
+ok !peer(8765, 0)
+ok a && stalled
+ok McpQuery(McpLibBase, MCPQ_ASYNC) == 2 && (McpQuery(McpLibBase, MCPQ_WHY) & MCPW_ASYNC)
+two contexts AvailMem delta 205040
+ok McpAsyncSubmit(a, &discover, &id) == MCPR_OK
+ok McpAsyncSubmit(a, &discover, &stale) == MCPR_BUSY
+ok get(a, &result) && result.id == id && result.outcome == MCPR_OK && result.text && result.length
+ok !McpAsyncTake(a, &result)
+ok McpAsyncSubmit(a, &discover, &stale) == MCPR_BUSY
+ok !McpAsyncRelease(a, &stale) && McpAsyncRelease(a, &id)
+first async result ms 76
+ok McpAsyncSubmit(stalled, &quick, &id) == MCPR_OK
+ok get(stalled, &result) && result.id == id && result.outcome == MCPR_TIMEOUT
+ok McpAsyncRelease(stalled, &id)
+ok submitted == MCPR_OK && cancelled && !duplicate
+ok get(a, &result) && result.id == id && result.outcome == MCPR_CANCELLED && result.effect == MCPF_NONE
+ok McpAsyncRelease(a, &id)
+ok ep
+ok !why
+ok session && McpEpSessionGen(session, &generation)
+ok McpProvSetWake(session, &generation, FindTask(NULL), wake)
+ok inbound && other
+ok McpAsyncSubmit(stalled, &sleep, &stalled_id) == MCPR_OK
+ok McpAsyncSubmit(inbound, &parent, &parent_id) == MCPR_OK
+ok loan && !strcmp(loan->tool->name, "parent")
+ok McpAsyncSubmit(child, &discover, &child_id) == MCPR_OK
+ok McpAsyncSubmit(other, &independent, &other_id) == MCPR_OK
+ok second && !strcmp(second->tool->name, "independent")
+ok answer(second, "\"independent\"")
+ok result.id == child_id && result.outcome == MCPR_OK && result.effect == MCPF_DONE
+ok McpAsyncRelease(child, &result.id)
+ok result.id == other_id && result.outcome == MCPR_OK && result.text && strstr(result.text, "independent")
+ok McpAsyncRelease(other, &result.id)
+ok completed_child && completed_other && !McpAsyncTake(stalled, &result)
+ok answer(loan, completed_child ? "\"child answered\"" : "\"child failed\"")
+ok get(inbound, &result) && result.id == parent_id && result.outcome == MCPR_OK && result.text && strstr(result.text, "child answered")
+ok McpAsyncRelease(inbound, &result.id)
+composition ms 540
+ok McpAsyncSubmit(inbound, &parent, &parent_id) == MCPR_OK
+ok loan && McpAsyncCancel(inbound, &parent_id) && !McpAsyncCancel(inbound, &parent_id)
+ok get(inbound, &result) && result.id == parent_id && result.outcome == MCPR_CANCELLED && result.effect == MCPF_UNKNOWN && !result.text
+ok McpAsyncRelease(inbound, &result.id)
+ok !McpAsyncTake(inbound, &result)
+ok McpEpDispose(ep)
+ok i == 20
+20 sync/async calls p50/p95 ms: 53/57 and 66/70
+ok McpAsyncSubmit(a, &discover, &id) == MCPR_OK && get(a, &result)
+ok loaded() && (McpQuery(McpLibBase, MCPQ_WHY) & MCPW_ASYNC)
+ok !McpAsyncClose(a) && McpAsyncSubmit(a, &discover, &stale) == MCPR_CLOSED
+ok McpAsyncRelease(a, &id)
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+ok cycle != NULL
+twenty idle context cycles AvailMem delta 0
+ok McpQuery(McpLibBase, MCPQ_ASYNC) == 0 && !(McpQuery(McpLibBase, MCPQ_WHY) & MCPW_ASYNC)
+ok FindTask(NULL)->tc_SigAlloc == allocated
+ok !loaded()
+PASS: 0 failed
+rc 0

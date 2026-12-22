@@ -1,0 +1,50 @@
+{
+  "target": "amiga-m68k (configure --target=amiga-m68k)",
+  "aros_revision": "5728b2fb7e2f2468d5ab8e29432a964015e9c0c7",
+  "configure": "/home/jaime/AROS-sdk-5728b2f-claude/configure --target=amiga-m68k --with-aros-toolchain-install=/home/jaime/aros-sdk/amiga-m68k/2026-12-22-5728b2fb7e-gcc6.5/crosstools --with-portssources=/home/jaime/aros-sdk/ports-sources",
+  "toolchain": {
+    "gcc": "6.5.0",
+    "binutils": "2.32",
+    "gmp": "6.3.0",
+    "mpfr": "4.2.2",
+    "mpc": "1.4.1",
+    "isl": "0.25",
+    "source": "AROS default for m68k (config/gcc_def, config/binutils_def)",
+    "patches": {
+      "tools/crosstools/gnu/gcc-6.5.0-aros.diff": "b1b97cfab7e9cf30f02aacdc2afc79825b9748ca4469b7991081276b1f72511a",
+      "tools/crosstools/gnu/binutils-2.32-aros.diff": "6f4896dc6f0b89023dc094865744a7db2b6745a4d9ee5738b5936f9a82ffd7e5"
+    }
+  },
+  "artifacts": {
+    "crosstools/m68k-aros-gcc": "7c5c7a39804e1cdf522ab15bf18a3c6e1c2e46ef5bea1e98c2f93bd9be1a6551",
+    "crosstools/m68k-aros-g++": "afc9d7b24a60142cb68a43ae352d584ce8c28f09a21afa038034a89e0561f324",
+    "crosstools/m68k-aros-as": "d6e1bf4ee74c18e46e53d340bcb9562bba88bc1813fdea9bf90ca371103ff7fc",
+    "crosstools/m68k-aros-ld": "162d067c6d9edf670d3ffb0677feed7a71c1867693edee5734f9f3aa9a985d41",
+    "crosstools/m68k-aros-collect-aros": "dbc73c0d6401cd954c540aa1378cda477262a40585812655bcd6bc571852d956",
+    "crosstools/lib/gcc/m68k-aros/6.5.0/libgcc.a": "32a64d33bf942abcc3a71d09309119e8464daced28cebc122d7e181b53b94154",
+    "crosstools/lib/gcc/m68k-aros/6.5.0/libstdc++.a": "1b6f3541eb230f833a3448762df3847f8f8e81acbb895215b9435e8245fbcd12",
+    "crosstools/lib/gcc/m68k-aros/6.5.0/m68020/softfp/libgcc.a": "aed7ca75f00dacddeb19062f3462e1b69911fbe7d07c68aed74e8d49f90df88e",
+    "crosstools/lib/gcc/m68k-aros/6.5.0/m68020/softfp/libstdc++.a": "f87070c4b497b3708effd3340927502dda6e79082c1146627ab3196cd7b82e24",
+    "crosstools/lib/gcc/m68k-aros/6.5.0/m68040/softfp/libgcc.a": "c23f57953f35ca148298d7651d047756e50b96784e1e166ebdec6a291407356a",
+    "crosstools/lib/gcc/m68k-aros/6.5.0/m68040/softfp/libstdc++.a": "4c78b25de7592d7bc97462c8791c1a41adc262fdd7e5dc7435c66acbfd16b2cd",
+    "guest/Developer/lib/libpthread.a": "e9530124681de1ef2557ddc74152dc130debd23395e3c974c992ffc675a30898",
+    "guest/Developer/lib/libautoinit.a": "ce6b61dbfb0612384025e02ecd191c535045d5560526c2bc5d0d2de6676ab68f",
+    "guest/Developer/lib/libposixc.a": "0f81b3671fe578bd35c70c7815eb62e6ed1d8a4f3350f51e590a5c8b5b050324",
+    "guest/Developer/include/pthread.h": "f9f326aa701868e72d0790e9af044bc001f978252de38f12747b19ad2b1070c8",
+    "guest/Developer/include/aros/types/spinlock_s.h": "fa49e8a3b79c85138bcd7e04d2990947b43b972a0624eb4a17d9a2375d6d8880",
+    "guest/boot/amiga/aros-rom.bin": "5888c10c469834828eec06db38ca2d17bb35a56b0d25d085d55b79384e185fd0",
+    "guest/boot/amiga/aros-ext.bin": "5facc3d08cec0f28a653e8034e9f7a2a967286b667f2db1d52bb7badc8160bb0",
+    "guest/boot/amiga/aros.elf": "a2d6b1b125623ff77b32663130cada21aa90cba5b86620ce13606dc7261ad3e5",
+    "guest/boot/amiga/AROSBootstrap": "c3aad7a4b0980ebfc01d76b458abe9f40b6ad42cbd6e108de2cbcb04be611bb4",
+    "guest/Libs/posixc.library": "0c5c2b702632101efd306d85bb8342c49afe1c8cf809d926fb56668a960aa584",
+    "guest/Libs/stdc.library": "24569a3f7790dff0d949ecfc99f73e199968676e36e072818c760c426ae59ff4",
+    "guest/Libs/stdcio.library": "dc53f9ba2093b3a4fcc979e88b717412f76c16fc38c56bc032480301b3d90768"
+  },
+  "reference_image": "guest/ (built from the same tree; read-only)",
+  "qualification": {
+    "image": "qualification/image-qualification.txt",
+    "applications": "qualification/applications.txt",
+    "artifact_manifest": "qualification/artifacts.sha256",
+    "consumer_regressions": "qualification/consumers.txt"
+  }
+}

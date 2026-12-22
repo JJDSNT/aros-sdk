@@ -1,0 +1,8 @@
+AROS source: 5728b2fb7e (5728b2fb7e2f2468d5ab8e29432a964015e9c0c7), worktree clean before and after
+Configure: see pair.json
+Build: nice make -j7, rc=0, 2026-12-22T21:01:05Z to 2026-12-22T21:46:01Z, toolchain included
+Compiler: m68k-aros-gcc (GCC) 6.5.0
+Image: 24780 files; SHA-256 of the file list f6719b8d37ea4e1c28b76220165d3f14b48d1a5f8dcab9cd15732ee9c31d40cd, unchanged after all tests
+Boot: Amiberry 8.5.0, AROS ROMs of this image (boot/amiga), overlay guests, no Kickstart
+Known warnings: 4 dependency files of rom/dos are empty (proto/security.h did not exist yet when they were made); the objects were built
+  occurrences in build.log: 4

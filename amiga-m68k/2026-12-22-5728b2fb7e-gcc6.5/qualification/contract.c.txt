@@ -1,0 +1,42 @@
+/* C contracts of the amiga-m68k pair: byte order, widths, stdio, files, time, malloc, setjmp, pthread. */
+#include <errno.h>
+#include <pthread.h>
+#include <setjmp.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <proto/exec.h>
+#include <proto/dos.h>
+#include <exec/execbase.h>
+static int bad;
+#define STEP(n) (printf("step %s\n", n), fflush(stdout))
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); bad++; } } while (0)
+static pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER; static int total;
+static void *work(void *a) { for (int i = 0; i < 1000; i++) { pthread_mutex_lock(&m); total++; pthread_mutex_unlock(&m); } return a; }
+int main(int argc, char **argv)
+{
+    uint32_t v = 0x01020304; jmp_buf jb; pthread_t t[4]; char buf[64]; void *r;
+    printf("exec %d.%d attn=%04x args=%d\n", SysBase->LibNode.lib_Version, SysBase->LibNode.lib_Revision, SysBase->AttnFlags, argc);
+    CHECK(sizeof(void *) == 4); CHECK(sizeof(long) == 4); CHECK(*(unsigned char *)&v == 1);
+    CHECK(argc == 2 && !strcmp(argv[1], "arg"));
+    STEP("format");
+    snprintf(buf, sizeof buf, "%lld %.3f %s", 1234567890123LL, 3.14159, "x"); CHECK(!strcmp(buf, "1234567890123 3.142 x"));
+    STEP("x");
+    STEP("strtod"); CHECK(strtod("2.5", NULL) == 2.5); STEP("libm"); { volatile double two = 2.0, one = 1.0; volatile float f2 = 2.0f; CHECK(fabs(sqrt(two) - 1.41421356237) < 1e-9); CHECK(fabs(sin(one) - 0.8414709848) < 1e-9); CHECK(fabsf(sqrtf(f2) - 1.4142135f) < 1e-6f); CHECK(fabs(pow(two, 0.5) - 1.41421356237) < 1e-9); }
+    STEP("files");
+    FILE *f = fopen("RAM:contract.tmp", "w+"); CHECK(f != NULL);
+    if (f) { fprintf(f, "hello %d", 42); rewind(f); int n = 0; CHECK(fscanf(f, "hello %d", &n) == 1 && n == 42); fclose(f); CHECK(remove("RAM:contract.tmp") == 0); }
+    errno = 0; CHECK(fopen("RAM:does-not-exist", "r") == NULL && errno == ENOENT);
+    STEP("setjmp");
+    if (setjmp(jb) == 0) longjmp(jb, 7); else CHECK(1);
+    STEP("malloc");
+    char *p = malloc(1 << 20); CHECK(p != NULL); if (p) { memset(p, 1, 1 << 20); p = realloc(p, 2 << 20); CHECK(p && p[1000] == 1); free(p); }
+    STEP("threads");
+    for (long i = 0; i < 4; i++) CHECK(pthread_create(&t[i], NULL, work, (void *)i) == 0);
+    for (long i = 0; i < 4; i++) { CHECK(pthread_join(t[i], &r) == 0); CHECK(r == (void *)i); }
+    STEP("joined");
+    CHECK(total == 4000);
+    printf(bad ? "C contract FAILED: %d\n" : "C contract passed\n", bad); return bad ? 20 : 0;
+}
