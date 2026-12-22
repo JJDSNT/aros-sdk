@@ -78,4 +78,7 @@ Other targets have no pair yet; hosted x86_64 is the operational priority.
 
 - **Reusable binary distribution** (accepted 2026-12-18): publish existing qualified pairs from their immutable build directories as checksum-verified GitHub Release assets, with a remote restore/qualification workflow. Start with hosted-x86_64 and the current integrated pair; do not rebuild a pair merely to distribute it. See [DISTRIBUTION.md](DISTRIBUTION.md). Initial packaging/verification/restore/draft-upload tooling and fixture tests are implemented; actual binary publication and remote native qualification are pending.
 - Toolchain modernization (GCC 16.2, binutils 2.47) and why upstream keeps GCC 10.5 for x86_64: registered, not started. See the [toolchain survey](notes/2026-12-13-toolchain-survey.md#future-initiative-toolchain-modernization-registered-2026-12-13-not-started).
-
+- Limits of the recipe and installation separation (registered 2026-12-22, not started):
+  - `current` and the pairs table are versioned as the recommendation of this repository, so an installation with its own pair differs from it. A local `current` with a separate recommendation would avoid that.
+  - Pair records and logs contain absolute paths of the machine that built them.
+  - Building a pair from a new clone, on another machine, has not been tested end to end.
