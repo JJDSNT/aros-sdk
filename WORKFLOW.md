@@ -18,15 +18,15 @@ flock ~/aros-sdk/.git/workspaces.lock sh -c 'cd ~/aros-sdk &&
 ## Coexistence rules
 
 1. **Each agent works only in its own directories.** Never switch branches in another agent's worktree or run `make` in its build. Make reuses a newer `.o` and skips your source, so two pieces of work mix without warning, as on 2026-10-30, when a Codex `.o` entered a Claude validation.
-2. **Central pairs in `~/aros-sdk/<target>/<pair>` are read-only for everyone.** A qualified pair never changes. A new pair gets a new versioned directory, and `current` changes only by approved promotion, with evidence in this repository.
-3. **The reference image (`<pair>/guest/`) is read-only too.** Always test on a copy, in a working directory of your own: booting writes to the image's disk.
+2. **Qualified pairs in `~/aros-sdk/<target>/<pair>` are read-only for everyone.** A new pair gets a new versioned directory, which only the agent preparing it changes until it is qualified. `current` changes only by approved promotion, with evidence in this repository.
+3. **The reference image (`<pair>/guest/`) is read-only too.** Booting writes to the image's disk, so always test through an overlay in a working directory of your own ([Storage](#storage-policy-section-6)).
 4. **Worktrees share the `.git` of `~/AROS`.** Do not delete another agent's branches, worktrees or refs, and do not run `git worktree prune` or `git gc --prune` without checking the registry. Branch names are free, because they appear upstream; the registry records each branch's owner.
 5. **Host resources are exclusive while in use.** This covers the TAPs `aros0`/`aros1`, fixed ports and an Xvfb on a fixed display. Mark the resource in the registry before using it and release it when done. `xvfb-run -a` picks a free display and needs no entry.
 6. **New directories carry the agent suffix:** `~/AROS-<name>-claude`, `~/aros-build-<name>-codex` and so on. Older directories without a suffix are owned as the registry says.
 
 ## Build recipe (per agent and target)
 
-- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link. Start every new cycle, build or qualification on the `current` in force; work already started may finish on its pair. After a promotion, migrate as the [policy](POLICY.md#migration-of-consumers) says, and record any exception with its reason and end condition in the registry.
+- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link. When you start or resume work, use the `current` in force ([policy](POLICY.md#adoption-by-the-initiatives)). An existing build adopts it without starting over when the compiler version is the same: run the configure command below in it with the new pair, replace the old pair's path in its dependency files (`*.d`), and run `make`. If the compiler version changed, use a clean build.
 - **One base worktree and one base build per agent and target.** Configure the build with the pair:
 
   ```
@@ -39,7 +39,7 @@ flock ~/aros-sdk/.git/workspaces.lock sh -c 'cd ~/aros-sdk &&
   A working build never rebuilds the toolchain.
 - **Each piece of work enters the base worktree as a branch** (`git switch <branch>`). Build only the changed module's targets (`make kernel-bluetooth`, `make workbench-devs-AHI-...`, the test's target). Make is incremental and rebuilds only what differs from the previous branch.
 - **A branch based on an old master:** to test it, apply its commits onto the current base in a temporary branch. Publish only the new commits, without rebasing, unless there is a conflict.
-- **Testing:** use a copy of `guest/` with the module's binaries copied over it. Do not generate a new image per PR.
+- **Testing:** use an overlay on `guest/` with the module's binaries on top. Do not generate a new image per PR.
 - **When done:** return the base worktree to master. Updating master is `git pull` plus an incremental `make`.
 - **A separate worktree and build are justified only** for simultaneous work on the same target by the same agent. Register them, and delete them when the work is merged.
 
@@ -103,7 +103,7 @@ Follow the order. Each step starts only after the previous one exists and is rec
 
 ### 1. A target has no qualified pair, or a new pair is due
 
-1. Decide that a pair is due (policy, section 2) and choose the revision: the head of `upstream/master` after a `git fetch`, unless a specific revision is justified. Create a clean worktree at that revision, initialize submodules (`git submodule update --init --recursive`) and register it.
+1. Decide that a pair is due (policy, section 2) and choose the revision: the head of `upstream/master` after a `git fetch`, unless a specific revision is justified. Create a clean worktree at that revision, initialize submodules (`git submodule update --init --recursive`) and register it. If the revision changes before the promotion, update this worktree and continue ([policy](POLICY.md#5-promotion-and-housekeeping)).
 2. Create the pair directory `~/aros-sdk/<target>/YYYY-MM-DD-<revision>-gcc<major.minor>/` with a README that records the revision, the triggering events and the expected benefits. Create the build that will produce it. The toolchain is built once, by this build, and installed into the pair:
 
    ```
@@ -114,14 +114,14 @@ Follow the order. Each step starts only after the previous one exists and is rec
    ```
 
    **Do not** pass `--with-aros-toolchain=yes` to this build: it assumes an installed toolchain and fails at the feature probe ("C compiler cannot create executables").
-3. Copy the clean image and the Developer SDK to `<pair>/guest/` (the read-only reference image), and add the `bin/` wrappers that bind the compiler to `guest/Developer`.
+3. Move the clean image, with the Developer SDK, to `<pair>/guest/` (the read-only reference image), and add the `bin/` wrappers that bind the compiler to `guest/Developer`.
 4. Qualify in the definitive directory against every criterion of the integrated qualification in the [policy](POLICY.md): AROS build, boot, applications with the C and C++ contracts, artifact coherence, and representative consumer regressions. Write `pair.json` and keep the evidence in `<pair>/qualification/`.
-5. Present the results and ask the user for approval. Only then promote `current` atomically, commit in `~/aros-sdk`, update the pairs table in the [README](README.md), and update the local registry with a notice for consumers. When the active consumers have been verified on the new pair and no other need remains, dispose of the earlier pair as the [policy](POLICY.md#retention-and-removal-of-earlier-pairs) says: the directory, its tracked files (`git rm`) and its rows in the README, in one commit, and its rows in the local registry.
-6. The build that produced the pair becomes the agent's base build for the target (step 2 below). Do not delete it while it is the base.
+5. Present the results and ask the user for approval. Only then promote `current` atomically, commit in `~/aros-sdk`, update the pairs table in the [README](README.md) and the local registry, and discard the replaced pair and its artifacts as the [policy](POLICY.md#discarding-the-replaced-pair) says.
+6. The build that produced the pair is temporary. Keep it only if the agent has work on that target now; it is then the agent's base (step 2 below), and it replaces the previous base.
 
 ### 2. The agent has no base worktree and build for the target
 
-If the build that produced the pair exists and belongs to the agent, it is the base. Otherwise:
+If the agent still has the build that produced the pair, it is the base. Otherwise:
 
 ```
 pair=$(realpath ~/aros-sdk/<target>/current)
@@ -146,7 +146,7 @@ If the repository also has a `CLAUDE.md`, it imports `AGENTS.md` (`@AGENTS.md`).
 
 ### 4. There is no reference image to test with
 
-Tests use a copy of `<pair>/guest/`. A pair without `guest/` is not integrated and cannot be qualified: go back to step 1.
+Tests use an overlay on `<pair>/guest/`. A pair without `guest/` is not integrated and cannot be qualified: go back to step 1.
 
 ## When a piece of work is finished
 

@@ -4,7 +4,9 @@ Applies to every target, project and agent of an installation. How agents carry 
 
 ## 1. One active pair per target
 
-Each target has one `current`: the active pair, qualified both to build AROS and to develop and run applications. The difference between those uses lies in the qualification criteria and evidence, never in separate current references. Earlier pairs stay available to reproduce evidence and to roll back; they are not parallel development environments. Candidate pairs exist only while being qualified.
+This repository keeps our initiatives converging with AROS master through a single qualified pair per target. It does not manage several versions of the environment, or a history of which initiative used which pair.
+
+Each target has one `current`: the active pair, qualified both to build AROS and to develop and run applications. The difference between those uses lies in the qualification criteria and evidence, never in separate current references. A promotion makes the replaced pair obsolete, and it is discarded (section 5).
 
 A pair is integrated: its toolchain built the AROS revision whose image and SDK it ships. Consumers use only its contract:
 
@@ -70,39 +72,35 @@ Qualify in the definitive directory, because GCC, collect-aros and the SDK embed
 
 Keep testing proportional to the changes that motivated the update. Each use keeps its own criteria and evidence even when the binaries are shared. Targets differ in how they execute (for example `amiga-m68k` and `emu68-m68k`); their criteria are defined when they are qualified.
 
-## 5. Promotion, rollback and migration
+## 5. Promotion and housekeeping
 
-1. **Approval.** Present the results; promote only with the user's explicit approval.
-2. **Atomic promotion.** Replace the link in one rename: `ln -s <pair> current.new && mv -T current.new current`. Never remove and recreate it.
-3. **Pinned paths.** A build or qualification resolves `current` once, when it is configured or started, and keeps the versioned path. A promotion therefore never changes a build in progress.
-4. **Consumers.** Inventory the consumers, generated configurations, links, scripts and dependencies of the previous pair, and notify them (a notice in the local registry). Caches that depend on the toolchain are keyed on the pair's identity; a consumer whose keys do not cover the toolchain must clear them.
-5. **Rollback.** If the new pair proves defective, point `current` back at the previous pair with the same atomic rename while it still exists, record why in the registry and in the defective pair's README, and notify consumers as for a promotion. If it no longer exists, fix forward with a new pair.
+Building, qualifying, promoting and cleaning up are one operation. It ends when `current` points to the new pair and nothing obsolete is left behind, or when it is abandoned and its own artifacts are removed.
 
-### Migration of consumers
+1. **Until it is qualified, everything is temporary and reusable:** source tree, build, toolchain and pair directory. If the intended revision changes, continue in the same infrastructure instead of starting a second one. Rebuild the toolchain only if its inputs changed. The final image comes from a clean image directory, and the whole qualification is run on the final artifacts. A qualified pair is immutable. The directory keeps its name, which the toolchain embeds; `pair.json` states the revision.
+2. **Approval.** Present the results; promote only with the user's explicit approval.
+3. **Atomic promotion.** Replace the link in one rename: `ln -s <pair> current.new && mv -T current.new current`. Never remove and recreate it.
+4. **Housekeeping.** Discard the replaced pair and what existed only for it, as described below.
+5. **Defects found later** are fixed forward with a new pair. Rebuild an earlier revision from its records in git only if an investigation needs it.
 
-A promotion triggers the migration of every consumer of that target:
+### Adoption by the initiatives
 
-- **Work in progress** — builds, qualifications and development cycles already started — may finish on the versioned pair it started with.
-- **New work** — every new development cycle, build or qualification — uses the `current` in force when it starts.
-- **Inactive projects** are not rebuilt because of a promotion; they adopt `current` when they resume.
-- **Exceptions** need a verifiable technical justification and an objective condition that ends them, both recorded in the registry. "Not migrated yet" is not a justification.
+Each initiative adopts the `current` in force when it is started or resumed, going straight to it however many pairs were promoted meanwhile. That is part of resuming the work, not of the promotion: a promotion triggers no builds, reconfigurations or migrations of consumers, and housekeeping does not wait for them.
 
-To migrate, reconfigure with the original options and the new pair, and rerun the consumer's relevant checks before resuming work.
+A build resolves `current` once, when it is configured, and keeps the versioned path. To adopt another pair, reconfigure ([WORKFLOW.md](WORKFLOW.md#build-recipe-per-agent-and-target)), clear caches that are not keyed on the pair, and rerun the initiative's relevant checks.
 
-### Retention and removal of earlier pairs
+### Discarding the replaced pair
 
-Removal follows from migration. An earlier pair is kept only while a concrete need exists: a consumer still on it (work in progress or a registered exception), a technical dependency, or a justified need to reproduce evidence with its binaries. Being a rollback target is not a reason on its own; it is a need only while the active consumers have not yet been verified on the new pair. When no need remains, dispose of the pair completely:
+This is the default, right after the promotion. It covers the pair's directory and the source trees, builds, images, copies and test artifacts that existed only for it. Keep shared dependencies, working source code, local changes and qualification evidence.
 
-1. Check its dependencies a last time: consumers, configurations, links, open files, registered exceptions.
-2. Make sure git holds its README, `pair.json`, wrappers, recipes, hashes and evidence.
-3. Remove the directory, binaries and regenerable intermediates included, and remove its tracked files with `git rm` in the same commit.
-4. Remove its rows and notices from the README and the local registry.
+1. Check that nothing running uses it: processes, open files, mounts and overlays whose lower layer is its `guest/`. Let a running build or qualification finish first.
+2. Check that git holds its README, `pair.json`, wrappers and evidence, and that no work or data that cannot be rebuilt would be lost with the artifacts.
+3. Remove the directory and the associated artifacts, its tracked files (`git rm`) and its rows in the README and the local registry.
 
-Git history keeps everything needed to know what the pair was and to rebuild it; the current documentation describes only what exists.
+Keeping a replaced pair is exceptional: it needs a concrete technical reason, such as a regression under investigation, and an end condition, both written in its README row. An initiative that has not adopted `current` yet is not a reason.
 
 ### What the current documentation shows
 
-The README lists, per target, only the `current` pair and the earlier pairs not yet removed, each with the technical reason it is kept. Candidates in preparation are local work: they are tracked in their own directory (README and `qualification/`) and in the registry, and their records are committed when the qualification is presented. The registry is local state, never committed, and lists only workspaces and resources that exist. Nothing deactivated accumulates in the current documents.
+The README lists, per target, the `current` pair and any exception. A pair in preparation is local work, tracked in its own directory and in the registry; its records are committed when the qualification is presented. The registry lists only workspaces and resources that exist. Git history keeps the rest.
 
 ## 6. Storage
 

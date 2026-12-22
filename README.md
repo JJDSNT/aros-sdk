@@ -14,13 +14,13 @@ It is responsible for:
 This separation is an architectural principle of the repository:
 
 - **The recipe is versioned and public:** policy, workflow, tools, each pair's README and metadata, wrappers and qualification evidence.
-- **The state of an installation is local and never committed:** the registry `WORKSPACES.md` (who uses what, work in progress, notices to local consumers) and `local/` (coordination notes). `.gitignore` excludes both.
+- **The state of an installation is local and never committed:** the registry `WORKSPACES.md` (who uses what, work in progress) and `local/` (coordination notes). `.gitignore` excludes both.
 
 Binaries and images also stay out of git. The project will distribute already-built, qualified pairs through its own GitHub Releases so remote environments can restore them without rebuilding the SDK.
 
 | Document | Content |
 |---|---|
-| [POLICY.md](POLICY.md) | The environment: one active pair per target, update triggers, toolchain evolution, integrated qualification, promotion, migration and rollback |
+| [POLICY.md](POLICY.md) | The environment: one active pair per target, update triggers, toolchain evolution, integrated qualification, promotion and housekeeping |
 | [WORKFLOW.md](WORKFLOW.md) | How agents work: isolation, incremental builds, git safety, PR checks, creating what does not exist yet |
 | [DISTRIBUTION.md](DISTRIBUTION.md) | Plan for publishing, verifying and restoring already-built SDK pairs as reusable release assets; hosted-x86_64 first |
 | `WORKSPACES.md` (local) | Who uses each worktree, build, image and host resource. **Read and update it before acting.** Created from [WORKSPACES.example.md](WORKSPACES.example.md) by `tools/init-workspaces.sh` |
@@ -61,16 +61,15 @@ Each target has exactly **one active pair**, `current`. A pair is one integrated
 
 Consumers rely only on the contract `bin/`, `crosstools/` and `guest/`. New pairs are named `YYYY-MM-DD-<AROS revision, 10 hex digits>-gcc<major.minor>`, for example `2026-12-20-7cb8a16db5-gcc10.5`: the name identifies the environment, not a use. Existing pairs keep their names, because their artifacts embed their paths.
 
-Principles: one shared infrastructure; immutable qualified pairs; read-only reference images, tested only through copies; isolated agent workspaces; incremental builds; registered shared resources; git operations only after checking worktree and branch; checks before publishing upstream PRs; evidence preserved, regenerable artifacts removed.
+Principles: one shared infrastructure; immutable qualified pairs; read-only reference images, tested only through overlays; isolated agent workspaces; incremental builds; registered shared resources; git operations only after checking worktree and branch; checks before publishing upstream PRs; evidence preserved, regenerable artifacts removed.
 
 ## Pairs
 
-This table lists, per target, only the `current` pair and any earlier pair not yet removed, with the technical reason it is kept. Candidates are tracked in their own qualification records (the candidate's README and `qualification/`). Removed pairs live only in git history.
+This table lists the `current` pair of each target. A replaced pair is discarded after the promotion and lives only in git history; an exception would be listed here with its reason and end condition ([policy](POLICY.md#5-promotion-and-housekeeping)).
 
 | Target | Pair | Role | Notes |
 |---|---|---|---|
 | hosted-x86_64 | `2026-12-22-d02e9b6ff6-gcc10.5` | `current` | AROS `d02e9b6ff6`, GCC 10.5.0, binutils 2.32 |
-| hosted-x86_64 | `2026-12-12-37ec9a91d0-image` | earlier | Kept until the active consumers are verified on `current`. AROS `37ec9a91d0`, GCC 10.5.0, binutils 2.32. The `-image` suffix predates the naming convention and stays because the artifacts embed the path |
 
 Other targets have no pair yet; hosted x86_64 is the operational priority.
 

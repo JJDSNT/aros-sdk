@@ -10,19 +10,13 @@ This extends [POLICY.md](POLICY.md#8-distribution-of-already-built-qualified-pai
 
 ## First target and baseline
 
-Start with hosted-x86_64, using the already qualified pair recorded in the [pair metadata](hosted-x86_64/2026-12-12-37ec9a91d0-image/pair.json), **if it is still current and physically available when packaging begins**:
+Start with hosted-x86_64, exporting the pair that is `current` when packaging begins. The [README](README.md#pairs) names it, and its `pair.json` and `qualification/` record the revision, the toolchain and the evidence. Package sizes, host dependencies, relocation behavior and remote execution results are unknown until it is packaged.
 
-- Pair: `2026-12-12-37ec9a91d0-image`.
-- AROS: `37ec9a91d0019d6b86d0e383377b3b87d8c6763e`.
-- GCC 10.5.0, binutils 2.32.
-- SDK and runnable hosted image from the same build; existing C/C++ and consumer qualifications are recorded in the pair.
-- Actual package sizes, host dependencies, relocation behavior and remote execution results are unknown until the binaries are available.
-
-If a newer pair has been promoted in the meantime, use the then-current qualified pair, or explicitly justify exporting the earlier one. Do not build a new pair merely to publish one. Other targets (including m68k/big-endian) are a later expansion when their pairs are qualified.
+Do not build a new pair merely to publish one. Other targets follow when their pairs are qualified.
 
 ## Distribution contract
 
-Use a dedicated, immutable release identified by target, pair and packaging revision (e.g. `sdk-hosted-x86_64-2026-12-12-37ec9a91d0-image-r1`, a proposed tag, not an existing release). One release contains a **coherent set**, not interchangeable toolchains and SDKs.
+Use a dedicated, immutable release identified by target, pair and packaging revision (e.g. `sdk-hosted-x86_64-<pair>-r1`, a proposed tag, not an existing release). One release contains a **coherent set**, not interchangeable toolchains and SDKs.
 
 Proposed initial assets (archive format `.tar.xz`, chosen for compatibility with existing Linux tooling; measure compression time/size before finalizing):
 
