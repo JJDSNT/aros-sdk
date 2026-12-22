@@ -59,7 +59,7 @@ Each target has exactly **one active pair**, `current`. A pair is one integrated
   local/                       local: coordination notes
 ```
 
-Consumers rely only on the contract `bin/`, `crosstools/` and `guest/`. New pairs are named `YYYY-MM-DD-<AROS revision, 10 hex digits>-gcc<major.minor>`, for example `2026-12-20-7cb8a16db5-gcc10.5`: the name identifies the environment, not a use. Existing pairs keep their names, because their artifacts embed their paths.
+Consumers rely only on the contract `bin/`, `crosstools/` and `guest/`, and compile applications and libraries through `bin/`. New pairs are named `YYYY-MM-DD-<AROS revision, 10 hex digits>-gcc<major.minor>`, for example `2026-12-20-7cb8a16db5-gcc10.5`: the name identifies the environment, not a use. Existing pairs keep their names, because their artifacts embed their paths.
 
 Principles: one shared infrastructure; immutable qualified pairs; read-only reference images, tested only through overlays; isolated agent workspaces; incremental builds; registered shared resources; git operations only after checking worktree and branch; checks before publishing upstream PRs; evidence preserved, regenerable artifacts removed.
 
@@ -70,14 +70,16 @@ This table lists the `current` pair of each target. A replaced pair is discarded
 | Target | Pair | Role | Notes |
 |---|---|---|---|
 | hosted-x86_64 | `2026-12-22-d02e9b6ff6-gcc10.5` | `current` | AROS `d02e9b6ff6`, GCC 10.5.0, binutils 2.32 |
+| amiga-m68k | `2026-12-22-5728b2fb7e-gcc6.5` | `current` | AROS `5728b2fb7e`, GCC 6.5.0, binutils 2.32. Use `-msoft-float` with `-m68020` and above ([limits](amiga-m68k/2026-12-22-5728b2fb7e-gcc6.5/README.md#limits)) |
 
-Other targets have no pair yet; hosted x86_64 is the operational priority.
+Other targets have no pair yet.
 
 ## Future initiatives
 
 - **Reusable binary distribution** (accepted 2026-12-18): publish existing qualified pairs from their immutable build directories as checksum-verified GitHub Release assets, with a remote restore/qualification workflow. Start with hosted-x86_64 and the current integrated pair; do not rebuild a pair merely to distribute it. See [DISTRIBUTION.md](DISTRIBUTION.md). Initial packaging/verification/restore/draft-upload tooling and fixture tests are implemented; actual binary publication and remote native qualification are pending.
 - Toolchain modernization (GCC 16.2, binutils 2.47) and why upstream keeps GCC 10.5 for x86_64: registered, not started. See the [toolchain survey](notes/2026-12-13-toolchain-survey.md#future-initiative-toolchain-modernization-registered-2026-12-13-not-started).
-- Limits of the recipe and installation separation (registered 2026-12-22, not started):
+- Known limits of the SDK and of the recipe and installation separation (registered 2026-12-22, not started):
   - `current` and the pairs table are versioned as the recommendation of this repository, so an installation with its own pair differs from it. A local `current` with a separate recommendation would avoid that.
-  - Pair records and logs contain absolute paths of the machine that built them.
+  - Absolute paths remain in the pair: records and logs, the default SDK of the compilers in `crosstools/`, `libatomic.la`, `.gdbinit` and debug information. `bin/` does not depend on them. Making the SDK independent of its location would remove them.
+  - The pair does not include `genmodule`, the host tool that generates AROS library code. A project that needs it outside the AROS tree takes it from an AROS build.
   - Building a pair from a new clone, on another machine, has not been tested end to end.

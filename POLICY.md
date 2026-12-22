@@ -10,7 +10,7 @@ Each target has one `current`: the active pair, qualified both to build AROS and
 
 A pair is integrated: its toolchain built the AROS revision whose image and SDK it ships. Consumers use only its contract:
 
-- `bin/` — compiler entry points, wrappers that fix `--sysroot` to the pair's own SDK;
+- `bin/` — the compiler entry points for applications and libraries: wrappers that fix `--sysroot` to the pair's own SDK. The compilers in `crosstools/` default to the SDK of the build that produced them, which may no longer exist;
 - `crosstools/` — the toolchain, to configure AROS builds (`--with-aros-toolchain-install`);
 - `guest/` — the reference image and its `Developer` SDK, read-only.
 
@@ -76,7 +76,7 @@ Keep testing proportional to the changes that motivated the update. Each use kee
 
 Building, qualifying, promoting and cleaning up are one operation. It ends when `current` points to the new pair and nothing obsolete is left behind, or when it is abandoned and its own artifacts are removed.
 
-1. **Until it is qualified, everything is temporary and reusable:** source tree, build, toolchain and pair directory. If the intended revision changes, continue in the same infrastructure instead of starting a second one. Rebuild the toolchain only if its inputs changed. The final image comes from a clean image directory, and the whole qualification is run on the final artifacts. A qualified pair is immutable. The directory keeps its name, which the toolchain embeds; `pair.json` states the revision.
+1. **Until it is qualified, everything is temporary and reusable:** source tree, build, toolchain and pair directory. If the intended revision changes, continue in the same infrastructure instead of starting a second one. Rebuild the toolchain only if its inputs changed. The AROS objects and the image are built clean from the final revision, never mixed with those of another one, and the whole qualification is run on the final artifacts. A qualified pair is immutable. The directory keeps its name, which the toolchain embeds; `pair.json` states the revision.
 2. **Approval.** Present the results; promote only with the user's explicit approval.
 3. **Atomic promotion.** Replace the link in one rename: `ln -s <pair> current.new && mv -T current.new current`. Never remove and recreate it.
 4. **Housekeeping.** Discard the replaced pair and what existed only for it, as described below.
@@ -86,7 +86,11 @@ Building, qualifying, promoting and cleaning up are one operation. It ends when 
 
 Each initiative adopts the `current` in force when it is started or resumed, going straight to it however many pairs were promoted meanwhile. That is part of resuming the work, not of the promotion: a promotion triggers no builds, reconfigurations or migrations of consumers, and housekeeping does not wait for them.
 
-A build resolves `current` once, when it is configured, and keeps the versioned path. To adopt another pair, reconfigure ([WORKFLOW.md](WORKFLOW.md#build-recipe-per-agent-and-target)), clear caches that are not keyed on the pair, and rerun the initiative's relevant checks.
+A build resolves `current` once, when it is configured, and keeps the versioned path. To adopt another pair, build what is needed again with it, clear caches that are not keyed on the pair, and rerun the initiative's relevant checks. An overlay with system components must come from the AROS revision of the image it covers: rebuild it, or show that the two are compatible.
+
+### AROS builds as an auxiliary base
+
+The pair is the central, shared infrastructure. An AROS build only speeds up work inside the AROS tree: applications and independent libraries do not need one. The build that produced a pair may be kept as such a base when there is concrete work on that target, never automatically, and there is no need for a base per target or agent. Without one, an initiative builds the targets it needs with the pair's toolchain.
 
 ### Discarding the replaced pair
 

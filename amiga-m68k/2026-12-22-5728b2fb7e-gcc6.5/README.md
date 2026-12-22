@@ -1,6 +1,6 @@
-# amiga-m68k candidate pair: AROS 5728b2fb7e, GCC 6.5.0
+# amiga-m68k pair: AROS 5728b2fb7e, GCC 6.5.0
 
-**Qualified 2026-12-22 (Claude), not `current`.** First pair for this target. Promotion needs the user's explicit approval (POLICY section 5).
+Qualified 2026-12-22 (Claude). Promoted to `current` 2026-12-22 with the user's approval. First pair for this target.
 
 - AROS source: `5728b2fb7e2f2468d5ab8e29432a964015e9c0c7` (head of upstream master on 2026-12-22), unmodified.
 - Toolchain: AROS defaults for m68k, GCC 6.5.0 and binutils 2.32 (`config/gcc_def`, `config/binutils_def`).

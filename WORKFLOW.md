@@ -26,8 +26,8 @@ flock ~/aros-sdk/.git/workspaces.lock sh -c 'cd ~/aros-sdk &&
 
 ## Build recipe (per agent and target)
 
-- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link. When you start or resume work, use the `current` in force ([policy](POLICY.md#adoption-by-the-initiatives)). An existing build adopts it without starting over when the compiler version is the same: run the configure command below in it with the new pair, replace the old pair's path in its dependency files (`*.d`), and run `make`. If the compiler version changed, use a clean build.
-- **One base worktree and one base build per agent and target.** Configure the build with the pair:
+- **One active pair per target**, `current`, used both to build AROS and for applications. Resolve it once when configuring: builds record the versioned path, not the link. When you start or resume work, use the `current` in force ([policy](POLICY.md#adoption-by-the-initiatives)). Work in the AROS tree starts from a clean build with the new pair.
+- **At most one base worktree and one base build per agent and target**, only while the agent has work in the AROS tree for that target. Configure the build with the pair:
 
   ```
   pair=$(realpath ~/aros-sdk/<target>/current)
@@ -40,7 +40,7 @@ flock ~/aros-sdk/.git/workspaces.lock sh -c 'cd ~/aros-sdk &&
 - **Each piece of work enters the base worktree as a branch** (`git switch <branch>`). Build only the changed module's targets (`make kernel-bluetooth`, `make workbench-devs-AHI-...`, the test's target). Make is incremental and rebuilds only what differs from the previous branch.
 - **A branch based on an old master:** to test it, apply its commits onto the current base in a temporary branch. Publish only the new commits, without rebasing, unless there is a conflict.
 - **Testing:** use an overlay on `guest/` with the module's binaries on top. Do not generate a new image per PR.
-- **When done:** return the base worktree to master. Updating master is `git pull` plus an incremental `make`.
+- **When done:** return the base worktree to master. Updating master is `git pull` plus `make`. If upstream changed system structures or the ABI, remove the old AROS objects first: an incremental build mixes incompatible ones.
 - **A separate worktree and build are justified only** for simultaneous work on the same target by the same agent. Register them, and delete them when the work is merged.
 
 ## Reusing an already-built pair on remote hosts
@@ -114,14 +114,12 @@ Follow the order. Each step starts only after the previous one exists and is rec
    ```
 
    **Do not** pass `--with-aros-toolchain=yes` to this build: it assumes an installed toolchain and fails at the feature probe ("C compiler cannot create executables").
-3. Move the clean image, with the Developer SDK, to `<pair>/guest/` (the read-only reference image), and add the `bin/` wrappers that bind the compiler to `guest/Developer`.
+3. Put the clean image, with the Developer SDK, in `<pair>/guest/` (the read-only reference image): move it, or copy it if the build will be kept as a base, which needs its own. Add the `bin/` wrappers that bind the compiler to `guest/Developer`.
 4. Qualify in the definitive directory against every criterion of the integrated qualification in the [policy](POLICY.md): AROS build, boot, applications with the C and C++ contracts, artifact coherence, and representative consumer regressions. Write `pair.json` and keep the evidence in `<pair>/qualification/`.
 5. Present the results and ask the user for approval. Only then promote `current` atomically, commit in `~/aros-sdk`, update the pairs table in the [README](README.md) and the local registry, and discard the replaced pair and its artifacts as the [policy](POLICY.md#discarding-the-replaced-pair) says.
-6. The build that produced the pair is temporary. Keep it only if the agent has work on that target now; it is then the agent's base (step 2 below), and it replaces the previous base.
+6. Remove the build and the source tree that produced the pair, unless they are kept as a base for concrete work on that target ([policy](POLICY.md#aros-builds-as-an-auxiliary-base)).
 
-### 2. The agent has no base worktree and build for the target
-
-If the agent still has the build that produced the pair, it is the base. Otherwise:
+### 2. Work in the AROS tree needs a base that the agent does not have
 
 ```
 pair=$(realpath ~/aros-sdk/<target>/current)
@@ -131,10 +129,10 @@ mkdir ~/aros-build-base-<target>-<agent> && cd ~/aros-build-base-<target>-<agent
 ~/AROS-base-<target>-<agent>/configure --target=<target> --with-aros-toolchain=yes \
     --with-aros-toolchain-install=$pair/crosstools \
     --disable-crosstools --with-portssources=<sources cache>
-make -j<n>
+make -j<n> <targets>
 ```
 
-This is the base's only full build, and it does not rebuild the toolchain. Register the worktree and the build.
+Build only the targets the work needs; a full `make` is for changes that reach the whole system. The toolchain is not rebuilt. Register the worktree and the build.
 
 ### 3. An AROS repository does not follow this workflow yet
 
