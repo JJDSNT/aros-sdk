@@ -83,3 +83,15 @@ Other targets have no pair yet.
   - Absolute paths remain in the pair: records and logs, the default SDK of the compilers in `crosstools/`, `libatomic.la`, `.gdbinit` and debug information. `bin/` does not depend on them. Making the SDK independent of its location would remove them.
   - The pair does not include `genmodule`, the host tool that generates AROS library code. A project that needs it outside the AROS tree takes it from an AROS build.
   - Building a pair from a new clone, on another machine, has not been tested end to end.
+
+## Cross-cutting AROS gaps
+
+Gaps in AROS that affect several projects. Each is registered once here; the technical work stays where it is tracked.
+
+### No secure entropy source on m68k (registered 2026-12-23, open)
+
+- **What is missing:** the amiga-m68k image does not include `entropy.resource` (checked at `5728b2fb7e`; the PC, Raspberry Pi, RISC-V and hosted targets do). `getentropy()` fails with `EIO`.
+- **Including the module is not enough.** m68k has no hardware back-end, so the resource would run on its software collector alone, which by its own description is not a strong source. `GetEntropy()` would still report success, and consumers that now refuse to start would accept it.
+- **Impact:** TLS, WebSocket masks, keys, tokens and certificates. aros-websockets refuses to create a context, aros-mcp has no TLS there, and a Matter port needs secure entropy. The `arc4random()` family does not refuse: without the resource it silently falls back to xorshift, so programs that rely on it there get weak numbers.
+- **To resolve:** a qualified source for the target, or an explicit way to provide a seed, and a contract that lets a consumer tell a strong source from a weak one. Projects keep failing closed until then; test-only seeds must not reach a delivered program.
+- **Tracked in:** aros-matter ISSUE-0011 (resource contract, consumers and m68k), aros-mcp ISSUE-0020 and [aros-websockets](https://github.com/JJDSNT/aros-websockets/blob/main/AI_context/research/W1-evidence.md). No implementation is authorized by this entry.
