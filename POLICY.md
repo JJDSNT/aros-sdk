@@ -144,3 +144,17 @@ Owner direction (2026-12-18): make the shared SDK available to remote Linux host
 - Publishing a release does not change `current`, create another active pair or authorize a consumer migration; explicit promotion remains governed by section 5. Remote copies are read-only reference inputs with isolated writable run layers. An asset missing or incompatible with the host is a clear failure or a reason to request a separately approved new pair, not a trigger to silently build GCC or AROS.
 
 See [DISTRIBUTION.md](DISTRIBUTION.md) for the first release plan, manifest contract, workflow and acceptance checks. This is a planned distribution facility, not evidence that the existing binaries have been uploaded.
+
+## 9. Defects are corrected at their root cause
+
+Owner decision (2026-12-23). A permanent principle for the projects in the `JJDSNT/aros-*` repositories; it does not impose policy on upstream AROS or on complementary projects outside that scope.
+
+**Engineering effort goes first to the layer responsible for a defect.** A correction in the stack, the C runtime or a driver serves every consumer; a workaround serves one and has to be maintained.
+
+- **Attribute with evidence.** Separate defects of AROS infrastructure, of the upstream component, of our own code and of the test environment. Without conclusive evidence the origin is recorded as undetermined.
+- **A workaround is an exception.** It is justified when a delivery needs it, and stays small, in proportion to its benefit, qualified and separate from the rest. Record with it the root cause, the affected revision, the evidence and the condition for its removal. When it starts to need refinement, compare that effort with correcting the cause.
+- **Register the root cause where it will be corrected:** the tracker or roadmap of the project that owns that layer (for AROSTCP, `docs/arostcp/roadmap.md` in aros-mdns), or the [cross-cutting AROS gaps](README.md#cross-cutting-aros-gaps) when none does. Include a reproduction and the acceptance criteria. The consumer links to it instead of keeping a second description.
+- **After the correction** is available and qualified, the consumer is qualified again and the workaround removed. That happens when the consumer adopts the corrected environment (section 5) and triggers nothing by itself.
+- **A delivery does not depend on correcting everything upstream.** A proven defect in another layer does not block a port when its consequences and limits are documented. It is no excuse for a regression of our own, a hidden failure, or weaker integrity or security.
+
+This principle sets direction, not priorities or authorization: changes to AROS or to another repository, and submissions upstream, are still authorized separately.
