@@ -22,6 +22,7 @@ Binaries and images also stay out of git. The project will distribute already-bu
 |---|---|
 | [POLICY.md](POLICY.md) | The environment: one active pair per target, update triggers, toolchain evolution, integrated qualification, promotion and housekeeping |
 | [WORKFLOW.md](WORKFLOW.md) | How agents work: isolation, incremental builds, git safety, PR checks, creating what does not exist yet |
+| [AUTODOCS.md](AUTODOCS.md) | Public API documentation conventions, extractor-specific requirements and coverage qualification |
 | [DISTRIBUTION.md](DISTRIBUTION.md) | Plan for publishing, verifying and restoring already-built SDK pairs as reusable release assets; hosted-x86_64 first |
 | `WORKSPACES.md` (local) | Who uses each worktree, build, image and host resource. **Read and update it before acting.** Created from [WORKSPACES.example.md](WORKSPACES.example.md) by `tools/init-workspaces.sh` |
 | [notes/](notes/) | Surveys and evaluations that inform the policy, such as the [toolchain survey](notes/2026-12-13-toolchain-survey.md) |

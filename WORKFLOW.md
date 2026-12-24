@@ -83,6 +83,13 @@ A branch open in another worktree is worked on in that worktree, if it is yours,
 
 **Why (2026-12-12):** a `git switch` failed because the branch was open in another worktree, and the following `git rebase`, separated by `;`, rebased another PR's branch. Only the local copy was affected, and it was restored.
 
+## Public interface documentation
+
+For new or changed public interfaces and retrospective documentation audits,
+follow [AUTODOCS.md](AUTODOCS.md). Verify the generated documentation against
+the actual public contract, rather than counting source comments. Use the
+project's existing tracker for gaps; no upstream changes are implied.
+
 ## Before opening or updating an upstream AROS PR
 
 Upstream gates PRs on Codacy (cppcheck and flawfinder). Run the check in the branch's worktree, against the PR base, before **every** push:
