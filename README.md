@@ -27,6 +27,12 @@ Binaries and images also stay out of git. The project will distribute already-bu
 | `WORKSPACES.md` (local) | Who uses each worktree, build, image and host resource. **Read and update it before acting.** Created from [WORKSPACES.example.md](WORKSPACES.example.md) by `tools/init-workspaces.sh` |
 | [notes/](notes/) | Surveys and evaluations that inform the policy, such as the [toolchain survey](notes/2026-12-13-toolchain-survey.md) |
 
+**Source ownership:** initiative repositories are self-contained and authoritative.
+The `JJDSNT/AROS` fork and its branches are disposable integration/submission
+infrastructure, never the sole home of initiative code or patches. See
+[policy section 10](POLICY.md#10-initiative-repositories-are-self-contained-the-aros-fork-is-disposable)
+and the [contribution workflow](WORKFLOW.md#initiative-source-of-truth-and-aros-fork-lifecycle).
+
 ## New installation
 
 On a Linux host with the packages that AROS needs to build:

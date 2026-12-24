@@ -59,9 +59,50 @@ Follow [DISTRIBUTION.md](DISTRIBUTION.md) and [policy section 8](POLICY.md#8-dis
 
 - Never use `/tmp`, `/var/tmp` or other volatile directories as the sole storage for source changes, patches, test scripts, diagnostic logs, qualification evidence or artifacts needed to resume work. Temporary directories are fine for disposable, reproducible intermediates.
 - Keep recoverable work in agent-owned, registered persistent workspaces. Store evidence and non-regenerable files outside directories removed by clean targets, following [POLICY.md](POLICY.md#6-storage).
-- Commit and push meaningful checkpoints to the appropriate project branches regularly, especially before quota exhaustion, session interruption or environment restart. Preserve experimental work separately from qualified mainline changes.
+- Commit and push meaningful checkpoints to the appropriate initiative repository branches regularly, especially before quota exhaustion, session interruption or environment restart. Preserve experimental work separately from qualified mainline changes. An AROS fork ref is not a substitute for a recoverable project checkpoint.
 - Record the current state, successful and failed experiments, reproduction commands, relevant revisions, outstanding tasks and the next step in the project's operational tracker. Recovery must not depend on conversation history or temporary files.
 - Keep large generated artifacts and useful build caches in persistent local storage within the storage budget; record their paths, identities and rebuild recipes rather than committing binaries unnecessarily.
+
+## Initiative source of truth and AROS fork lifecycle
+
+Follow [POLICY.md section 10](POLICY.md#10-initiative-repositories-are-self-contained-the-aros-fork-is-disposable).
+The ability to reconstruct a contribution without the AROS fork is mandatory.
+
+1. **At the origin:** locate the responsible initiative and its existing
+   tracker, patches/source and generation conventions. Record the official
+   upstream base, dependencies, purpose, test and acceptance criteria.
+   Commit and publish recoverable source/checkpoints to that initiative's
+   authorized repository/branches; do not use a fork branch as project storage.
+2. **At integration:** derive the AROS work branch by applying the initiative's
+   versioned patch series or reproducible generation procedure to the specified
+   upstream base. Register and use the agent-owned worktree and qualify with
+   the approved SDK. Preserve test evidence in the initiative.
+3. **Before submitting or updating a PR:** compare the contribution with
+   its originating repository. Any correction or review change first becomes
+   durable there (including tests and docs), and is then propagated to the
+   AROS branch. Verify the resulting changes are equivalent to the intended
+   source and run the appropriate checks. Ask separately for upstream
+   submission authorization. Do not silently rewrite active PR branches.
+4. **Recovery gate:** from a clean official upstream checkout and a clone of
+   the initiative, reconstruct the change without requiring `JJDSNT/AROS`
+   refs, using pinned dependencies and recorded commands. Verify the patch
+   applies, compare the resulting changed files, and run relevant qualification.
+   Record any limitation that prevents completing this gate. No new full SDK
+   build is implied; reuse the qualified pair and registered isolated resources.
+5. **On resuming older work:** inspect relevant local and remote AROS branches
+   for unique code or review changes; recover them to the origin before
+   advancing or cleaning up. Don't assume that a published fork commit is
+   backed up in the initiative.
+6. **On closure:** retain the contribution and evidence at its origin, and
+   record upstream acceptance or remaining differences. Once no longer
+   needed and safe to remove, clean up integration branches/worktrees under
+   the existing registry rules. Preserve active PR refs and do not delete
+   the fork itself without explicit authorization.
+
+Example: a change to text.datatype originating in aros-markdown_datatype is
+maintained and corrected in the Markdown initiative's upstream contribution
+materials. Its AROS `text-marked-text` branch is derived from them for review;
+it is not the authoritative storage location for that contribution.
 
 ## Before rebase, commit or push: check where you are
 
@@ -155,4 +196,4 @@ Tests use an overlay on `<pair>/guest/`. A pair without `guest/` is not integrat
 
 ## When a piece of work is finished
 
-Keep the evidence and what is needed to reproduce the work in the project's repository (its `AI_context/`); a central pair's evidence stays in the pair (`qualification/`). When the PR is merged or closed, remove the local branch and the work's temporary directories, and remove their rows from the registry: it lists only what exists.
+Keep the contribution itself, evidence and everything needed to reproduce the work in the initiative's own repository and existing tracker (such as `AI_context/` where present); a central pair's evidence stays in the pair (`qualification/`). Check the [recovery gate](#initiative-source-of-truth-and-aros-fork-lifecycle) before cleaning up. When the PR is merged or closed, remove the local branch and the work's temporary directories, and remove their rows from the registry: it lists only what exists.

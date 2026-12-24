@@ -158,3 +158,57 @@ Owner decision (2026-12-23). A permanent principle for the projects in the `JJDS
 - **A delivery does not depend on correcting everything upstream.** A proven defect in another layer does not block a port when its consequences and limits are documented. It is no excuse for a regression of our own, a hidden failure, or weaker integrity or security.
 
 This principle sets direction, not priorities or authorization: changes to AROS or to another repository, and submissions upstream, are still authorized separately.
+
+## 10. Initiative repositories are self-contained; the AROS fork is disposable
+
+Owner decision (2026-12-24). Applies to the `JJDSNT/aros-*` initiatives and
+their contributions to AROS.
+
+**The initiative repository is the source of truth for its work. The
+`JJDSNT/AROS` fork, its branches and local AROS worktrees are disposable
+integration and upstream-submission infrastructure, not project repositories.**
+An initiative must remain recoverable and reproducible if the fork is
+deleted and freshly recreated from official AROS upstream.
+
+- Keep the initiative's original code, changes to upstream components, patch
+  series or patch-generation recipes, tests, documentation, decisions and
+  qualification evidence in its own versioned repository, using its existing
+  tracking conventions. Valuable unfinished work belongs in a durable
+  branch of that repository, not exclusively in the AROS fork or a worktree.
+- Self-contained does not mean vendoring AROS or its dependencies. Use the
+  central qualified SDK and official upstream dependencies with explicit
+  revisions and reproducible acquisition/build instructions. A branch in
+  our disposable fork is never the sole source of required source code,
+  an unreleased fix, a dependency or a test. A commit hash, PR link or
+  GitHub compare URL pointing to that fork is useful evidence, not a
+  substitute for preserving the contribution in the initiative.
+- For changes intended for upstream AROS, keep the complete, applicable
+  changes in the responsible initiative repository, including necessary
+  build integration, tests and documentation. Record the upstream base
+  revision, ordered patch application (or equivalent reproducible generation)
+  and qualification. Derive the local AROS branch and the remote PR branch
+  from that source. Fixes, rebases and review-driven changes made in an
+  AROS working branch must be reflected back in the originating repository
+  before the work is considered durable or published again.
+- If a cross-cutting change has no existing initiative owner, identify a
+  responsible initiative or a dedicated versioned project repository before
+  leaving it as durable work. Register the gap in the
+  [cross-cutting inventory](README.md#cross-cutting-aros-gaps) if applicable.
+  The SDK is the shared environment/policy repository, not a dumping ground
+  for unrelated source patches.
+- Existing initiatives must audit fork-only work when resumed: preserve any
+  unique code, tests and pending review changes at their origin; replace
+  fork-only dependencies with reproducible inputs. Do not mark the audit
+  complete until a fresh upstream checkout can reconstruct the contribution
+  using the initiative repository and documented dependencies, without
+  fetching our fork branches. Record any unverified reconstruction as pending.
+- Keep active PR branches as long as needed for upstream review and preserve
+  review history and authorization requirements. Disposability is a
+  recovery requirement, not authorization to delete an active fork, worktree
+  or branch. Never delete unique work or disrupt open PRs. Upstream submissions
+  remain individually authorized.
+
+This rule complements sections 5, 6 and 9: the fork is a replaceable means of
+integration, not a second authority for initiative source code. See
+[WORKFLOW.md](WORKFLOW.md#initiative-source-of-truth-and-aros-fork-lifecycle)
+for the operational steps.
