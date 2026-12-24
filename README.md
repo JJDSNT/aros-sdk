@@ -91,6 +91,24 @@ Other targets have no pair yet.
   - The pair does not include `genmodule`, the host tool that generates AROS library code. A project that needs it outside the AROS tree takes it from an AROS build.
   - Building a pair from a new clone, on another machine, has not been tested end to end.
 
+- **Common initiative repository layout and contribution organization**
+  (idea registered 2026-12-24; to be elaborated, not approved). Evaluate
+  whether a shared directory vocabulary would make our initiative repositories
+  easier for people and agents to understand, maintain and audit.
+  Candidate names include `upstream/` for contributions intended for upstream,
+  `integration/` for integration-specific adaptations, `src/`, `tests/`,
+  `docs/`, `docs/evidence/` and `AI_context/` where applicable. These are examples
+  for discussion, not established conventions. Survey the existing initiatives
+  (including aros-markdown_datatype's `upstream/` and aros-jst-chipset's
+  `integration/`), consider overlapping roles and alternatives, and propose
+  a clear distinction between canonical contribution sources, generated
+  artifacts, operational tracking and evidence. Discuss benefits, exceptions,
+  migration costs and whether incremental adoption is worthwhile. Present a
+  proposal for the owner's decision before changing policy or reorganizing
+  any repository. The existing self-containment requirement in
+  [policy section 10](POLICY.md#10-initiative-repositories-are-self-contained-the-aros-fork-is-disposable)
+  already applies independently of directory names.
+
 ## Cross-cutting AROS gaps
 
 Gaps in AROS that affect several projects. Each is registered once here; the technical work stays where it is tracked.
