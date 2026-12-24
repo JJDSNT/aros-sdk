@@ -99,10 +99,20 @@ The ability to reconstruct a contribution without the AROS fork is mandatory.
    the existing registry rules. Preserve active PR refs and do not delete
    the fork itself without explicit authorization.
 
-Example: a change to text.datatype originating in aros-markdown_datatype is
-maintained and corrected in the Markdown initiative's upstream contribution
-materials. Its AROS `text-marked-text` branch is derived from them for review;
-it is not the authoritative storage location for that contribution.
+**Motivating counterexample (owner's audit, 2026-12-24):** the text.datatype
+contribution (`TDTM_GETMARKED`, branch `text-marked-text`, PR 2900) originated
+from aros-markdown_datatype, but the contribution code existed only in the
+AROS fork, not in the initiative repository. This is precisely the failure
+mode that section 10 prohibits; the existence of a fork branch and an open
+PR did not make the initiative self-contained.
+
+The required remediation is to recover and version the complete contribution
+at its origin in aros-markdown_datatype, including its tests, documentation
+and reconstruction instructions, and then derive the AROS integration branch
+from that source. Verify recovery from official upstream without the fork.
+This example records the audit finding and the required future workflow; it
+does not claim the remediation has been performed. Preserve the active PR
+and obtain separate authorization before updating it.
 
 ## Before rebase, commit or push: check where you are
 
